@@ -13,9 +13,13 @@ Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara 
 | Hareket | Boş alanda parmağını kaydır | WASD / ok tuşları |
 | İtki | ⚡ düğmesi | Boşluk / Shift |
 | Kütleçekim dalgası | 🌀 düğmesi | E |
-| Çekirdek menüsü | Gezegenine dokun | C |
-| Duraklat | ⏸ | P / Esc |
-| Ses | 🔊 | M |
+| Güçlendirme | Gezegenine ya da KP düğmesine dokun | C |
+| Ayarlar ve duraklatma | ⚙ düğmesi | P / Esc |
+| Yakınlaştırma | İki parmağını aç / kapat | Fare tekerleği |
+| Bilgi kartı | Sol üstteki ada dokun | |
+| Ses | ⚙ içinde | M |
+
+Oyun sırasında ekranda yalnızca ad şeridi, KP, ⚙, küçük radar ve iki hareket düğmesi durur. Radar, gezegen adları ve bilgi yazısı ⚙ içinden kapatılabilir.
 
 ## İçerik
 

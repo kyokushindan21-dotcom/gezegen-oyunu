@@ -13,6 +13,13 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Kozmik Evrim">
     <meta name="theme-color" content="#05060f">
+    <script>
+        // iPhone'un ana ekranından açıldıysa biçem dosyası ona göre davranır (aşağıda: üst boşluk, alt şerit)
+        if (navigator.standalone) {
+            document.documentElement.classList.add('iphone-uygulama');
+            if (window.CSS && CSS.supports('anchor-name', '--a')) document.documentElement.classList.add('ios26'); // iOS 26 ile geldi
+        }
+    </script>
     <meta name="claude:search" content="Kozmik Evrim: tarayıcıda oynanan Türkçe uzay büyüme oyunu. Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara deliğe evrilirsin. Dokunmatik joystick, güçlendirmeler, filo amiralleri, başarımlar ve otomatik kayıt içerir. Agar.io benzeri evrim oyunu.">
     <style>
         /* Tailwind yardımcı sınıfları (önceden derlendi, internet gerekmez) */
@@ -25,8 +32,6 @@
     sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
-    --color-orange-400: oklch(75% 0.183 55.934);
-    --color-amber-100: oklch(96.2% 0.059 95.617);
     --color-amber-200: oklch(92.4% 0.12 95.746);
     --color-amber-300: oklch(87.9% 0.169 91.605);
     --color-amber-400: oklch(82.8% 0.189 84.429);
@@ -42,7 +47,6 @@
     --color-indigo-300: oklch(78.5% 0.115 274.713);
     --color-indigo-400: oklch(67.3% 0.182 276.935);
     --color-indigo-500: oklch(58.5% 0.233 277.117);
-    --color-indigo-950: oklch(25.7% 0.09 281.288);
     --color-rose-200: oklch(89.2% 0.058 10.001);
     --color-rose-400: oklch(71.2% 0.194 13.428);
     --color-rose-500: oklch(64.5% 0.246 16.439);
@@ -77,16 +81,12 @@
     --font-weight-extrabold: 800;
     --tracking-tight: -0.025em;
     --tracking-wide: 0.025em;
-    --tracking-wider: 0.05em;
     --leading-snug: 1.375;
     --leading-relaxed: 1.625;
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
     --radius-3xl: 1.5rem;
-    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-    --default-transition-duration: 150ms;
-    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
   }
@@ -276,8 +276,8 @@
   .z-40 {
     z-index: 40;
   }
-  .mx-auto {
-    margin-inline: auto;
+  .col-span-2 {
+    grid-column: span 2 / span 2;
   }
   .mt-0\.5 {
     margin-top: calc(var(--spacing) * 0.5);
@@ -285,17 +285,20 @@
   .mt-1 {
     margin-top: var(--spacing);
   }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-2\.5 {
+    margin-top: calc(var(--spacing) * 2.5);
   }
   .mt-3 {
     margin-top: calc(var(--spacing) * 3);
   }
   .mt-4 {
     margin-top: calc(var(--spacing) * 4);
-  }
-  .mt-5 {
-    margin-top: calc(var(--spacing) * 5);
   }
   .mb-1 {
     margin-bottom: var(--spacing);
@@ -308,9 +311,6 @@
   }
   .mb-3 {
     margin-bottom: calc(var(--spacing) * 3);
-  }
-  .ml-0\.5 {
-    margin-left: calc(var(--spacing) * 0.5);
   }
   .block {
     display: block;
@@ -327,29 +327,20 @@
   .inline-flex {
     display: inline-flex;
   }
-  .h-1\.5 {
-    height: calc(var(--spacing) * 1.5);
-  }
   .h-14 {
     height: calc(var(--spacing) * 14);
   }
   .h-16 {
     height: calc(var(--spacing) * 16);
   }
-  .h-\[68px\] {
-    height: 68px;
+  .max-h-\[min\(86vh\,100\%\)\] {
+    max-height: min(86vh, 100%);
   }
-  .h-full {
-    height: 100%;
+  .max-h-\[min\(90vh\,100\%\)\] {
+    max-height: min(90vh, 100%);
   }
-  .max-h-\[86vh\] {
-    max-height: 86vh;
-  }
-  .max-h-\[90vh\] {
-    max-height: 90vh;
-  }
-  .w-12 {
-    width: calc(var(--spacing) * 12);
+  .max-h-full {
+    max-height: 100%;
   }
   .w-14 {
     width: calc(var(--spacing) * 14);
@@ -357,23 +348,8 @@
   .w-16 {
     width: calc(var(--spacing) * 16);
   }
-  .w-\[68px\] {
-    width: 68px;
-  }
-  .w-\[92\%\] {
-    width: 92%;
-  }
   .w-full {
     width: 100%;
-  }
-  .max-w-\[360px\] {
-    max-width: 360px;
-  }
-  .max-w-\[680px\] {
-    max-width: 680px;
-  }
-  .max-w-\[calc\(100\%-78px\)\] {
-    max-width: calc(100% - 78px);
   }
   .max-w-md {
     max-width: var(--container-md);
@@ -383,6 +359,9 @@
   }
   .min-w-0 {
     min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
   }
   .shrink {
     flex-shrink: 1;
@@ -435,6 +414,9 @@
   .justify-center {
     justify-content: center;
   }
+  .justify-end {
+    justify-content: flex-end;
+  }
   .gap-1 {
     gap: var(--spacing);
   }
@@ -470,9 +452,6 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .overflow-hidden {
-    overflow: hidden;
-  }
   .overflow-y-auto {
     overflow-y: auto;
   }
@@ -499,28 +478,10 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
-  .border-amber-400\/25 {
-    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 25%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-amber-400) 25%, transparent);
-    }
-  }
-  .border-amber-400\/30 {
-    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 30%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-amber-400) 30%, transparent);
-    }
-  }
   .border-amber-400\/35 {
     border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 35%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-amber-400) 35%, transparent);
-    }
-  }
-  .border-amber-400\/45 {
-    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 45%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-amber-400) 45%, transparent);
     }
   }
   .border-emerald-400 {
@@ -551,12 +512,6 @@
     border-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-sky-400) 30%, transparent);
-    }
-  }
-  .border-sky-400\/45 {
-    border-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 45%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      border-color: color-mix(in oklab, var(--color-sky-400) 45%, transparent);
     }
   }
   .border-slate-700 {
@@ -595,12 +550,6 @@
       background-color: color-mix(in oklab, var(--color-indigo-500) 20%, transparent);
     }
   }
-  .bg-indigo-950\/80 {
-    background-color: color-mix(in srgb, oklch(25.7% 0.09 281.288) 80%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-indigo-950) 80%, transparent);
-    }
-  }
   .bg-rose-500\/20 {
     background-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -626,12 +575,6 @@
     background-color: color-mix(in srgb, oklch(27.9% 0.041 260.031) 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-slate-800) 70%, transparent);
-    }
-  }
-  .bg-slate-800\/90 {
-    background-color: color-mix(in srgb, oklch(27.9% 0.041 260.031) 90%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-slate-800) 90%, transparent);
     }
   }
   .bg-slate-900\/70 {
@@ -678,15 +621,6 @@
     --tw-gradient-from: var(--color-sky-300);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
-  .from-sky-400 {
-    --tw-gradient-from: var(--color-sky-400);
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-  .via-amber-300 {
-    --tw-gradient-via: var(--color-amber-300);
-    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
-    --tw-gradient-stops: var(--tw-gradient-via-stops);
-  }
   .via-indigo-200 {
     --tw-gradient-via: var(--color-indigo-200);
     --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
@@ -694,10 +628,6 @@
   }
   .to-amber-200 {
     --tw-gradient-to: var(--color-amber-200);
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
-  .to-orange-400 {
-    --tw-gradient-to: var(--color-orange-400);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .bg-clip-text {
@@ -712,8 +642,8 @@
   .p-3 {
     padding: calc(var(--spacing) * 3);
   }
-  .p-4 {
-    padding: calc(var(--spacing) * 4);
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
   }
   .p-5 {
     padding: calc(var(--spacing) * 5);
@@ -769,6 +699,9 @@
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
   }
+  .pl-1 {
+    padding-left: var(--spacing);
+  }
   .text-center {
     text-align: center;
   }
@@ -811,9 +744,6 @@
   .text-\[10px\] {
     font-size: 10px;
   }
-  .text-\[11\.5px\] {
-    font-size: 11.5px;
-  }
   .text-\[11px\] {
     font-size: 11px;
   }
@@ -849,15 +779,8 @@
     --tw-tracking: var(--tracking-wide);
     letter-spacing: var(--tracking-wide);
   }
-  .tracking-wider {
-    --tw-tracking: var(--tracking-wider);
-    letter-spacing: var(--tracking-wider);
-  }
   .whitespace-nowrap {
     white-space: nowrap;
-  }
-  .text-amber-100 {
-    color: var(--color-amber-100);
   }
   .text-amber-200 {
     color: var(--color-amber-200);
@@ -886,12 +809,6 @@
   .text-slate-200 {
     color: var(--color-slate-200);
   }
-  .text-slate-200\/95 {
-    color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 95%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      color: color-mix(in oklab, var(--color-slate-200) 95%, transparent);
-    }
-  }
   .text-slate-300 {
     color: var(--color-slate-300);
   }
@@ -910,9 +827,6 @@
   .text-white {
     color: var(--color-white);
   }
-  .uppercase {
-    text-transform: uppercase;
-  }
   .ring {
     --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -924,28 +838,6 @@
   .filter {
     filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
   }
-  .transition-all {
-    transition-property: all;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
-  .transition-colors {
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
-  .duration-150 {
-    --tw-duration: 150ms;
-    transition-duration: 150ms;
-  }
-  .duration-300 {
-    --tw-duration: 300ms;
-    transition-duration: 300ms;
-  }
-  .ease-in-out {
-    --tw-ease: var(--ease-in-out);
-    transition-timing-function: var(--ease-in-out);
-  }
   @media (hover: hover) {
     .hover\:bg-amber-400:hover {
       background-color: var(--color-amber-400);
@@ -955,9 +847,6 @@
     }
   }
   @media (width >= 40rem) {
-    .sm\:w-16 {
-      width: calc(var(--spacing) * 16);
-    }
     .sm\:px-4 {
       padding-inline: calc(var(--spacing) * 4);
     }
@@ -1173,14 +1062,6 @@
   syntax: "*";
   inherits: false;
 }
-@property --tw-duration {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-ease {
-  syntax: "*";
-  inherits: false;
-}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -1230,8 +1111,6 @@
       --tw-drop-shadow-color: initial;
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
-      --tw-duration: initial;
-      --tw-ease: initial;
     }
   }
 }
@@ -1266,9 +1145,21 @@
             pointer-events: auto;
         }
 
-        .safe-top {
-            padding-top: max(10px, env(safe-area-inset-top));
-        }
+        /* Üst boşluk: çentik ve durum çubuğu. iOS 26 ana ekran uygulamalarında durum çubuğunun
+           36 nokta altına kadar her şeyi bulanıklaştırıyor, düğmeler onun altından başlar */
+        :root { --ust: max(10px, env(safe-area-inset-top)); }
+        .ios26 { --ust: max(10px, calc(env(safe-area-inset-top) + min(34px, env(safe-area-inset-top) * 9))); }
+        /* iOS 26, sayfa ekrandan kısaysa ana ekran uygulamasına durum çubuğu kadar eksik yer veriyor (WebKit 301108) */
+        .iphone-uygulama { min-height: min(100lvh, calc(100% + env(safe-area-inset-top))); overflow: visible; overscroll-behavior: none; }
+        .iphone-uygulama body { overflow: visible; }
+        /* Yine de eksik kalırsa sahne alt kenarda keskin bir çizgiyle kesilmesin */
+        .kisa-ekran body::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 80px; z-index: 5; pointer-events: none; background: linear-gradient(rgba(3, 6, 18, 0), #030612); }
+
+        .safe-top { padding-top: var(--ust); }
+        /* Pencerelerin arkasındaki örtü: içindeki pencere çentiğin ve bulanık bölgenin dışında kalır */
+        .ortu { padding: max(16px, var(--ust)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+        .ortu > .glass-panel { background: rgba(8, 13, 28, 0.95); }
+        #hudLayer.sakla { visibility: hidden; } /* pencere açıkken yalnızca pencere görünsün */
         #hudLayer { /* telefon yan çevrilince düğmeler çentiğin altında kalmasın */
             padding-left: env(safe-area-inset-left);
             padding-right: env(safe-area-inset-right);
@@ -1295,7 +1186,7 @@
         }
 
         .action-orb {
-            background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.35), rgba(15, 23, 42, 0.88));
+            background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.35), rgba(15, 23, 42, 0.6));
             border: 1.5px solid rgba(96, 165, 250, 0.55);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
             transition: transform 0.12s ease, opacity 0.15s ease;
@@ -1304,7 +1195,7 @@
             transform: scale(0.92);
         }
         .action-orb.boost-orb {
-            background: radial-gradient(circle at 30% 25%, rgba(251, 191, 36, 0.35), rgba(15, 23, 42, 0.88));
+            background: radial-gradient(circle at 30% 25%, rgba(251, 191, 36, 0.35), rgba(15, 23, 42, 0.6));
             border-color: rgba(251, 191, 36, 0.65);
         }
 
@@ -1341,14 +1232,49 @@
         }
         .modal-scroll { touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
         button:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
-        .ready-chip { border-color: rgba(253,224,71,.75) !important; color: #fef08a !important; animation: hazir 1.1s ease-in-out infinite alternate; }
-        @keyframes hazir { from { box-shadow: 0 0 0 rgba(253,224,71,0); } to { box-shadow: 0 0 12px rgba(253,224,71,.55); } }
-        .power-chip { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 700;
-            background: rgba(8, 13, 28, 0.82); border: 1px solid rgba(148, 163, 184, 0.35); color: #f1f5f9; }
+        .power-chip { display: flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 9999px; font-size: 11px; font-weight: 700;
+            background: rgba(8, 13, 28, 0.58); border: 1px solid rgba(148, 163, 184, 0.35); color: #f1f5f9; }
         .combo-chip { border-color: rgba(251, 191, 36, 0.7); color: #fde68a; }
         .invisible { visibility: hidden; }
+        .hud-chip-btn { flex: none; }
+        /* Oyun sırasında ekranda sürekli duran parçalar */
+        .hud-ad, .hud-kutu { height: 38px; border-radius: 14px; background: rgba(8, 13, 28, 0.58); border: 1px solid rgba(148, 163, 184, 0.2); color: #f8fafc; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+        .hud-ad { position: relative; display: flex; align-items: center; gap: 7px; max-width: 100%; padding: 0 12px 6px; }
+        .hud-sira { flex: none; font-size: 10.5px; font-weight: 600; color: #fcd34d; }
+        .hud-ad .hud-chip-btn { width: 28px; height: 28px; margin-right: -8px; border-color: transparent; background: none; }
+        .hud-ad .hud-chip-btn.speaking { background: rgba(56, 189, 248, 0.28); border-color: #7dd3fc; }
+        .hud-cizgi { position: absolute; left: 12px; right: 12px; bottom: 5px; height: 3px; border-radius: 9px; background: rgba(71, 85, 105, 0.65); overflow: hidden; }
+        .hud-cizgi > span { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #38bdf8, #fcd34d 60%, #fb923c); transition: width 0.15s; }
+        .hud-ad.hazir { border-color: rgba(253, 224, 71, 0.65); }
+        .hud-ad.hazir .hud-cizgi > span { background: #fde047; }
+        .hud-kutu:active, .hud-soru:active, .ayar:active { transform: scale(0.95); }
+        .hud-kp { padding: 0 11px; font-size: 11px; font-weight: 600; color: #cbd5e1; white-space: nowrap; }
+        .hud-kp strong { color: #fcd34d; font-size: 12.5px; margin-left: 1px; }
+        .hud-kp.acik { border-color: rgba(251, 191, 36, 0.8); color: #fde68a; }
+        .hud-kp.acik::before { content: '▲'; font-size: 9px; margin-right: 4px; color: #fcd34d; }
+        .hud-ayar { width: 40px; display: flex; align-items: center; justify-content: center; color: #e2e8f0; }
+        #radarYeri { width: 50px; height: 50px; }
+        .hud-soru { width: 40px; height: 40px; border-radius: 9999px; font-size: 19px; line-height: 1; background: linear-gradient(#fde68a, #f59e0b); box-shadow: 0 0 12px rgba(251, 191, 36, 0.35); cursor: pointer; } /* koyu kep açık zeminde seçilsin */
+        .mesaj { max-width: min(100%, 340px); padding: 5px 10px; border-radius: 12px; font-size: 11.5px; line-height: 1.42; color: #e2e8f0; background: rgba(8, 13, 28, 0.58); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); white-space: pre-line; animation: notifyIn 0.25s ease-out; }
+        .mesaj-haber { color: #fde68a; font-weight: 600; }
+        .mesaj-tehlike { color: #bae6fd; font-weight: 700; border: 1px solid rgba(56, 189, 248, 0.5); }
+
+        /* Ayarlar penceresi */
+        #pauseModal { align-items: center; }
+        @media (orientation: portrait) { #pauseModal { align-items: flex-end; } }
+        .ayar-pencere { max-width: 372px; animation: ayarGel 0.18s ease-out; }
+        @keyframes ayarGel { from { opacity: 0; transform: translateY(14px); } }
+        .ayar { display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 43px; padding: 3px 10px; border-radius: 14px; font-size: 12px; font-weight: 600; line-height: 1.2; text-align: left; color: #f1f5f9; background: rgba(30, 41, 59, 0.62); border: 1px solid rgba(148, 163, 184, 0.16); hyphens: manual; }
+        button.ayar { cursor: pointer; }
+        .ayar-orta { justify-content: center; text-align: center; padding: 3px 6px; }
+        .ayar-yakin { gap: 2px; padding: 3px 5px 3px 8px; }
+        .ayar-sayi { flex: 1; text-align: center; font-variant-numeric: tabular-nums; }
+        .anahtar { color: #94a3b8; }
+        .anahtar::after { content: ''; flex: none; width: 28px; height: 16px; margin-left: auto; border-radius: 9px; background: radial-gradient(circle at 8px 8px, #94a3b8 5.4px, transparent 6px) #0f172a; }
+        .anahtar.acik { color: #f1f5f9; border-color: rgba(56, 189, 248, 0.45); }
+        .anahtar.acik::after { background: radial-gradient(circle at 20px 8px, #fff 5.4px, transparent 6px) #0284c7; }
         .field { display: block; width: 100%; margin-top: 4px; padding: 11px 12px; font-size: 16px; color: #f1f5f9; background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 14px; user-select: auto; }
-        .hud-chip-btn.speaking { background: #0284c7; border-color: #7dd3fc; }
+        .hud-chip-btn.speaking { background: rgba(56, 189, 248, 0.28); border-color: #7dd3fc; }
         .atlas-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; }
         .notify { animation: notifyIn 0.25s ease-out; }
         @keyframes notifyIn { from { opacity: 0; transform: translateY(-8px); } }
@@ -1363,81 +1289,34 @@
 
     <!-- Oyun İçi Üst Arayüz (iPhone Dynamic Island Uyumlu) -->
     <div id="hudLayer" class="hidden fixed inset-0 z-10 pointer-events-none flex flex-col justify-between">
-        <div class="safe-top px-2.5 sm:px-4 w-full flex flex-col gap-1.5">
-            <!-- 1. Satır: En Üstte Sürekli Açık Kalıcı Gezegen Bilgi Şeridi -->
-            <div id="evoToast" role="button" tabindex="0" title="Bilgi kartını aç" class="glass-panel pointer-events-auto cursor-pointer rounded-2xl px-3 py-1.5 w-full max-w-[680px] mx-auto border border-amber-400/30 transition-colors duration-300">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5 min-w-0">
-                        <span class="text-amber-300 text-[11px] shrink-0">✦</span>
-                        <span id="hudStageName" class="text-[11.5px] font-bold text-amber-100 truncate">Kozmik Toz</span>
-                        <span id="evoToastTitle" class="hidden"></span>
-                    </div>
-                    <button id="speakBtn" type="button" class="hud-chip-btn shrink-0" style="width:28px;height:28px;margin-left:auto" title="Sesli dinle">🗣️</button>
-                    <span id="hudStageBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/25 shrink-0">1</span>
+        <div class="safe-top px-2.5 sm:px-4 w-full flex items-start justify-between gap-2">
+            <div class="min-w-0 flex-1 flex flex-col items-start gap-1.5">
+                <!-- Sen kimsin: ad, sıra, büyüme çizgisi. Dokununca bilgi kartı açılır -->
+                <div id="evoToast" role="button" tabindex="0" title="Bilgi kartını aç" class="hud-ad pointer-events-auto">
+                    <span id="hudStageName" class="truncate">Kozmik Toz</span>
+                    <span id="hudStageBadge" class="hud-sira">1</span>
+                    <button id="speakBtn" type="button" class="hud-chip-btn" title="Sesli dinle">🗣️</button>
+                    <span class="hud-cizgi"><span id="hudProgressBar" style="width: 8%;"></span></span>
                 </div>
-                <div id="evoToastFact" class="text-[10.5px] text-slate-200/95 leading-snug mt-0.5"></div>
+                <!-- Görev, güçlendirme ve kombo: yalnızca varken çıkan küçük işaretler -->
+                <div id="powerRow" class="flex flex-wrap items-center gap-1.5"></div>
+                <!-- Tek yazı alanı: tehlike, haber ve bilgi yazısından aynı anda yalnızca biri görünür -->
+                <div id="bhWarning" class="hidden mesaj mesaj-tehlike"></div>
+                <div id="notifyBox" class="hidden mesaj mesaj-haber"></div>
+                <div id="evoToastFact" class="hidden mesaj"></div>
             </div>
-
-            <!-- 2. Satır: Sol Yatay Kompakt Durum & Kontrol Çubukları + Sağ Radar Boşluğu -->
-            <div class="flex items-start justify-between gap-2 w-full">
-                <div class="flex flex-wrap items-center gap-1.5 max-w-[calc(100%-78px)] pointer-events-auto">
-                    <!-- Yatay Kompakt İlerleme, KP & Uydu Şeridi -->
-                    <div class="glass-panel rounded-full px-2.5 py-1 flex items-center gap-2 text-[10.5px] text-slate-300">
-                        <div class="w-12 sm:w-16 h-1.5 bg-slate-800/90 rounded-full overflow-hidden shrink-0">
-                            <div id="hudProgressBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-amber-300 to-orange-400 transition-all duration-150" style="width: 8%;"></div>
-                        </div>
-                        <span class="shrink-0">KP:<strong id="hudKP" class="text-amber-300 ml-0.5">0</strong></span>
-                        <span class="shrink-0">🌙<strong id="hudMoons" class="text-sky-300 ml-0.5">0</strong></span>
-                    </div>
-
-                    <!-- Yatay Kompakt Kontrol Düğmeleri -->
-                    <div class="glass-panel rounded-full px-1.5 py-0.5 flex items-center gap-1">
-                        <button id="openCoreBtn" type="button" title="Gezegen Çekirdeği" class="hud-chip-btn">⚙</button>
-                        <button id="zoomOutBtn" type="button" class="hud-chip-btn" title="Uzaklaştır">−</button>
-                        <button id="zoomInBtn" type="button" class="hud-chip-btn" title="Yakınlaştır">+</button>
-                        <button id="atlasBtn" type="button" class="hud-chip-btn" title="Keşif Atlası">🪐</button>
-                        <button id="guideBtn" type="button" class="hud-chip-btn" title="Evrim & Hikaye Rehberi">📖</button>
-                        <button id="soundBtn" type="button" class="hud-chip-btn" title="Ses Aç/Kapat">🔊</button>
-                        <button id="pauseBtn" type="button" class="hud-chip-btn" title="Duraklat">⏸</button>
-                    </div>
+            <div class="shrink-0 flex flex-col items-end gap-2">
+                <div class="flex items-center gap-1.5 pointer-events-auto">
+                    <button id="openCoreBtn" type="button" title="Gezegen Çekirdeği" class="hud-kutu hud-kp">KP <strong id="hudKP">0</strong></button>
+                    <button id="pauseBtn" type="button" title="Ayarlar" class="hud-kutu hud-ayar"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="8.7" stroke-width="3" stroke-dasharray="3.3 3.533" transform="rotate(-10.9 12 12)"/><circle cx="12" cy="12" r="5.6" stroke-width="3.6"/></svg></button>
                 </div>
-
-                <!-- Sağ Üst Radar Alanı (Tuvalde çizilir, burada yer tutucu) -->
-                <div class="w-[68px] h-[68px] shrink-0"></div>
-            </div>
-
-            <!-- Uyarılar & Oyunu Dondurmayan İnce Hikaye Şeridi -->
-            <div class="flex flex-col items-center gap-1 w-full">
-                <!-- Kara Delik / Görelilik Zaman Bükülmesi Uyarısı -->
-                <div id="bhWarning" class="hidden glass-panel rounded-full px-3 py-0.5 text-[10px] font-bold text-sky-200 border border-sky-400/45 bg-indigo-950/80">
-                    ⏳ ZAMAN BÜKÜLMESİ x1.0
-                </div>
-
-                <!-- Aktif güçlendirmeler ve kombo -->
-                <div id="powerRow" class="flex flex-wrap items-center justify-center gap-1.5"></div>
-                <!-- Olay / başarım bildirimi -->
-                <div id="notifyBox" class="hidden notify glass-panel rounded-2xl px-3 py-1.5 text-xs font-bold text-amber-200 text-center max-w-[360px]"></div>
-
-                <!-- Oyunu Dondurmayan İnce Hikaye Şeridi -->
-                <div id="storyBanner" class="hidden glass-panel pointer-events-auto rounded-2xl px-3 py-2 max-w-[360px] w-[92%] border border-indigo-400/30">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-1.5">
-                                <span id="storyChapterTag" class="text-[10px] font-bold uppercase tracking-wider text-indigo-300">BÖLÜM 1</span>
-                                <span id="storyTitle" class="text-[11px] font-bold text-white truncate">İlk Kıvılcım</span>
-                            </div>
-                            <p id="storyText" class="text-[10.5px] text-slate-300 leading-snug mt-0.5"></p>
-                            <div id="storyObjective" class="text-[10px] font-semibold text-amber-300 mt-1"></div>
-                        </div>
-                        <button id="closeStoryBanner" type="button" class="text-slate-400 hover:text-white text-xs px-1 py-0.5 shrink-0">✕</button>
-                    </div>
-                </div>
+                <div id="radarYeri"></div>
+                <button id="quizBtn" type="button" class="invisible pointer-events-auto hud-soru">🎓</button>
             </div>
         </div>
 
-        <!-- Alt Aksiyon Butonları (Sağ Alt) -->
-        <div class="safe-bottom px-4 w-full flex items-end justify-between">
-            <button id="quizBtn" type="button" class="invisible pointer-events-auto glass-panel rounded-2xl px-3 py-2 text-xs font-bold text-amber-200 border border-amber-400/45 cursor-pointer"></button>
+        <!-- Sağ alt: dalga ve itki -->
+        <div class="safe-bottom px-4 w-full flex items-end justify-end">
             <div class="flex items-center gap-3 pointer-events-auto">
                 <button id="pulseBtn" type="button" class="action-orb w-14 h-14 rounded-full flex flex-col items-center justify-center relative">
                     <span class="text-lg leading-none">🌀</span>
@@ -1452,10 +1331,10 @@
     </div>
 
     <!-- Başlangıç Menüsü -->
-    <div id="startOverlay" class="fixed inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/45">
-        <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border border-indigo-400/25">
+    <div id="startOverlay" class="ortu fixed inset-0 z-20 flex items-center justify-center bg-slate-950/45">
+        <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border border-indigo-400/25 max-h-full overflow-y-auto modal-scroll">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-semibold mb-3">
-                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v17.1 • <span id="menuStageCount">264</span> AŞAMA
+                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v18.0 • <span id="menuStageCount">264</span> AŞAMA
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-200 bg-clip-text text-transparent">
                 KOZMİK EVRİM
@@ -1476,7 +1355,7 @@
                     <div class="text-[10px] text-slate-400">Zaman bükülür</div>
                 </div>
                 <div class="bg-slate-900/70 rounded-xl p-2 border border-slate-700/50">
-                    <div class="text-base">⚙️</div>
+                    <div class="text-base">⬆️</div>
                     <div class="font-semibold text-white mt-0.5">Çekirdek</div>
                     <div class="text-[10px] text-slate-400">Gezegene tıkla</div>
                 </div>
@@ -1503,11 +1382,11 @@
     </div>
 
     <!-- Gezegen Çekirdeği Geliştirme Penceresi -->
-    <div id="coreModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/65">
-        <div class="glass-panel rounded-3xl p-5 max-w-md w-full border border-sky-400/30 max-h-[86vh] flex flex-col">
+    <div id="coreModal" class="hidden ortu fixed inset-0 z-30 flex items-center justify-center bg-slate-950/65">
+        <div class="glass-panel rounded-3xl p-5 max-w-md w-full border border-sky-400/30 max-h-[min(86vh,100%)] flex flex-col">
             <div class="flex items-center justify-between pb-3 border-b border-slate-700/60">
                 <div>
-                    <h2 class="text-base font-bold text-white">⚙ Gezegen Çekirdeği</h2>
+                    <h2 class="text-base font-bold text-white">⬆️ Gezegen Çekirdeği</h2>
                     <p class="text-[11px] text-slate-400">Kozmik Puan (KP) ile özelliklerini güçlendir</p>
                 </div>
                 <div class="flex items-center gap-2">
@@ -1522,8 +1401,8 @@
     </div>
 
     <!-- Evrim & Hikaye Rehberi Penceresi -->
-    <div id="guideModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/65">
-        <div class="glass-panel rounded-3xl p-5 max-w-md w-full border border-indigo-400/30 max-h-[86vh] flex flex-col">
+    <div id="guideModal" class="hidden ortu fixed inset-0 z-30 flex items-center justify-center bg-slate-950/65">
+        <div class="glass-panel rounded-3xl p-5 max-w-md w-full border border-indigo-400/30 max-h-[min(86vh,100%)] flex flex-col">
             <div class="flex items-center justify-between pb-3 border-b border-slate-700/60">
                 <div>
                     <h2 class="text-base font-bold text-white">📖 Tekillik Günlüğü & Evrim</h2>
@@ -1539,7 +1418,7 @@
                 <div class="bg-slate-900/75 rounded-2xl p-3 border border-slate-700/50 space-y-1.5">
                     <div class="font-bold text-amber-300">Kozmik Kurallar</div>
                     <p>• <strong>Serbest Joystick:</strong> Parmağını ekranın boş herhangi bir yerinde kaydırarak hareket et (masaüstünde WASD / Ok tuşları).</p>
-                    <p>• <strong>Gezegene Tıkla:</strong> Kendi gezegeninin üstüne dokunarak Çekirdek geliştirme menüsünü aç.</p>
+                    <p>• <strong>Gezegene Tıkla:</strong> Kendi gezegenine ya da üstteki KP düğmesine dokununca Çekirdek geliştirme menüsü açılır.</p>
                     <p>• <strong>Kalıntı Çarpışmaları:</strong> Turuncu kenar ışığı ve sismik ses, arkada toplanabilir kalıntı bırakan gezegen çarpışmasının yönünü gösterir.</p>
                     <p>• <strong>Parçalanma:</strong> Senden küçük cisimler çarpınca kırılır. Parçaları yörüngene girer, sonra birer birer düşüp seni büyütür.</p>
                     <p>• <strong>Büyüme ve Hikaye:</strong> Bar dolunca anlatıcının sözü bitene dek beklenir. Beklemek istemezsen 🗣️ düğmesine bas, hemen dönüşürsün.</p>
@@ -1548,7 +1427,9 @@
                     <p>• <strong>Kara Delikler & Görelilik:</strong> Yaklaştıkça dış evrende zaman hızlanır ve gelgit kuvveti seni parça parça çeker. Kara delikler birbirini yiyebilir.</p>
                     <p>• <strong>Devler:</strong> Senden kat kat büyük gerçek dünyalar yolunun üzerinde belirir. Yanlarından geçebilirsin, yüzeylerine çakılırsan kütle kaybedersin.</p>
                     <p>• <strong>Kütleçekim Sapanı:</strong> Bir devin çok yakınından hızla geçip uzaklaşırsan ondan hız kazanırsın. Voyager uzay araçları da gezegenlerden böyle hızlandı.</p>
-                    <p>• <strong>Atlas ve Sorular:</strong> 🪐 düğmesi keşfettiğin dünyaları gösterir. Üstteki bilgi şeridine dokununca şu anki cismin kartı açılır. Sol altta çıkan 🎓 soruları bilirsen KP kazanırsın.</p>
+                    <p>• <strong>Yakınlaştırma:</strong> İki parmağını boş alanda açarak yakınlaş, kapatarak uzaklaş. Aynı ayar ⚙ içinde de var.</p>
+                    <p>• <strong>Ekranı sade tut:</strong> Radarı, gezegen adlarını ve bilgi yazısını ⚙ içinden açıp kapatabilirsin.</p>
+                    <p>• <strong>Atlas ve Sorular:</strong> Sol üstteki adına dokununca şu anki cismin kartı açılır. Keşfettiğin dünyalar ⚙ içindeki 🪐 Atlas'ta durur. Sağda çıkan 🎓 soruları bilirsen KP kazanırsın.</p>
                     <p>• <strong>Gerçek Boyutlar:</strong> Aşamalar gerçek yarıçapa göre dizilidir. Çevrendeki cisimler de gerçek boy oranına yakın görünür, çok büyük farklar ekrana sığsın diye sınırlanır. Uzak ötegezegenlerin yüzeyi hiç görülmediği için onların görünümü bilimsel tahmindir.</p>
                     <p>• <strong>Güçlendirmeler:</strong> 🛡️ Kalkan hasarı engeller, 🧲 Mıknatıs uzaktan çeker, ✨ Çift Hasat kütle ve KP'yi ikiye katlar, ❄️ Donma evreni yavaşlatır.</p>
                     <p>• <strong>Kombo:</strong> Ara vermeden yuttukça KP çarpanın 3 kata kadar çıkar.</p>
@@ -1570,8 +1451,8 @@
     </div>
 
     <!-- Oyun Bitti Penceresi -->
-    <div id="gameOverModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/75">
-        <div class="glass-panel rounded-3xl p-6 max-w-sm w-full text-center border border-rose-400/35">
+    <div id="gameOverModal" class="hidden ortu fixed inset-0 z-30 flex items-center justify-center bg-slate-950/75">
+        <div class="glass-panel rounded-3xl p-6 max-w-sm w-full text-center border border-rose-400/35 max-h-full overflow-y-auto modal-scroll">
             <div class="text-3xl mb-2">☄️</div>
             <h2 class="text-xl font-extrabold text-white">KOZMİK DÖNGÜ SONA ERDİ</h2>
             <p id="gameOverReason" class="text-xs text-rose-200 mt-2 leading-relaxed"></p>
@@ -1596,8 +1477,8 @@
     </div>
 
     <!-- Keşif Atlası -->
-    <div id="atlasModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/65">
-        <div class="glass-panel rounded-3xl p-5 max-w-md w-full border border-sky-400/30 max-h-[86vh] flex flex-col">
+    <div id="atlasModal" class="hidden ortu fixed inset-0 z-30 flex items-center justify-center bg-slate-950/65">
+        <div class="glass-panel rounded-3xl p-5 max-w-md w-full border border-sky-400/30 max-h-[min(86vh,100%)] flex flex-col">
             <div class="flex items-center justify-between pb-3 border-b border-slate-700/60">
                 <div>
                     <h2 class="text-base font-bold text-white">🪐 Keşif Atlası</h2>
@@ -1611,8 +1492,8 @@
     </div>
 
     <!-- Gök cismi bilgi kartı -->
-    <div id="cardModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/75">
-        <div class="glass-panel rounded-3xl p-5 max-w-sm w-full border border-sky-400/30 max-h-[90vh] flex flex-col">
+    <div id="cardModal" class="hidden ortu fixed inset-0 z-40 flex items-center justify-center bg-slate-950/75">
+        <div class="glass-panel rounded-3xl p-5 max-w-sm w-full border border-sky-400/30 max-h-[min(90vh,100%)] flex flex-col">
             <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                     <h2 id="cardName" class="text-lg font-extrabold text-white"></h2>
@@ -1635,8 +1516,8 @@
     </div>
 
     <!-- Bilgi sorusu -->
-    <div id="quizModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/75">
-        <div class="glass-panel rounded-3xl p-5 max-w-sm w-full border border-amber-400/35">
+    <div id="quizModal" class="hidden ortu fixed inset-0 z-30 flex items-center justify-center bg-slate-950/75">
+        <div class="glass-panel rounded-3xl p-5 max-w-sm w-full border border-amber-400/35 max-h-full overflow-y-auto modal-scroll">
             <div class="flex items-center justify-between gap-2">
                 <div id="quizHead" class="text-xs font-bold text-amber-300"></div>
                 <button id="quizSpeakBtn" type="button" class="hud-chip-btn shrink-0" title="Sesli dinle">🗣️</button>
@@ -1649,8 +1530,8 @@
     </div>
 
     <!-- Dil ve sesli anlatım -->
-    <div id="langModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/75">
-        <div class="glass-panel rounded-3xl p-5 max-w-sm w-full border border-sky-400/30 max-h-[90vh] flex flex-col">
+    <div id="langModal" class="hidden ortu fixed inset-0 z-40 flex items-center justify-center bg-slate-950/75">
+        <div class="glass-panel rounded-3xl p-5 max-w-sm w-full border border-sky-400/30 max-h-[min(90vh,100%)] flex flex-col">
             <div class="flex items-center justify-between pb-3 border-b border-slate-700/60">
                 <h2 class="text-base font-bold text-white">🌐 Dil ve sesli anlatım</h2>
                 <button id="closeLangBtn" type="button" class="hud-chip-btn" title="Kapat">✕</button>
@@ -1670,15 +1551,32 @@
         </div>
     </div>
 
-    <!-- Duraklatma Penceresi -->
-    <div id="pauseModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/65">
-        <div class="glass-panel rounded-3xl p-6 max-w-sm w-full text-center border border-sky-400/30">
-            <h2 class="text-xl font-extrabold text-white">Duraklatıldı</h2>
-            <p id="pauseInfo" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
-            <button id="resumeBtn" type="button" class="btn-cosmic w-full mt-5 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer">DEVAM ET</button>
-            <button id="pauseLangBtn" type="button" class="w-full mt-3 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer bg-slate-800/70 border border-slate-700/60">🌐 Dil ve sesli anlatım</button>
-            <button id="labelBtn" type="button" class="w-full mt-3 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer bg-slate-800/70 border border-slate-700/60"></button>
-            <button id="toMenuBtn" type="button" class="w-full mt-3 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer bg-slate-800/70 border border-slate-700/60">Kaydet ve ana menüye dön</button>
+    <!-- Ayarlar: ⚙ düğmesiyle açılır, oyun durur. Telefonda altta durur ki sahne görünsün -->
+    <div id="pauseModal" class="hidden ortu fixed inset-0 z-30 flex justify-center bg-slate-950/45">
+        <div class="glass-panel ayar-pencere rounded-3xl p-3.5 w-full border border-sky-400/30 max-h-full overflow-y-auto modal-scroll">
+            <div class="flex items-center justify-between gap-2 pl-1">
+                <h2 class="text-base font-bold text-white">Ayarlar</h2>
+                <button id="closePauseBtn" type="button" class="hud-chip-btn" title="Kapat">✕</button>
+            </div>
+            <p id="pauseInfo" class="text-[11px] text-slate-400 leading-relaxed mt-1 px-1"></p>
+            <p id="pauseGoal" class="text-[11px] text-amber-200 leading-relaxed px-1"></p>
+            <div class="grid grid-cols-2 gap-1.5 mt-2.5">
+                <button id="soundBtn" type="button" class="ayar anahtar"><span>🔊</span><span>Ses</span></button>
+                <button id="factBtn" type="button" class="ayar anahtar"><span>📝</span><span>Bilgi yazısı</span></button>
+                <button id="labelBtn" type="button" class="ayar anahtar"><span>🏷️</span><span>Gezegen adları</span></button>
+                <button id="radarBtn" type="button" class="ayar anahtar"><span>📡</span><span>Radar</span></button>
+                <div class="ayar ayar-yakin"><span>🔍</span><button id="zoomOutBtn" type="button" class="hud-chip-btn" title="Uzaklaştır">−</button><span id="zoomText" class="ayar-sayi"></span><button id="zoomInBtn" type="button" class="hud-chip-btn" title="Yakınlaştır">+</button></div>
+                <button id="pauseLangBtn" type="button" class="ayar">🌐 Dil ve ses</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 mt-1.5">
+                <button id="settingsCoreBtn" type="button" class="ayar ayar-orta">⬆️ Güçlendir</button>
+                <button id="atlasBtn" type="button" class="ayar ayar-orta">🪐 Atlas</button>
+                <button id="guideBtn" type="button" class="ayar ayar-orta">📖 Rehber</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 mt-2.5">
+                <button id="toMenuBtn" type="button" class="ayar ayar-orta">Ana menü</button>
+                <button id="resumeBtn" type="button" class="btn-cosmic col-span-2 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer">DEVAM ET</button>
+            </div>
         </div>
     </div>
 
@@ -1717,6 +1615,7 @@
             }
             ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
             bgFrame = 0;
+            document.documentElement.classList.toggle('kisa-ekran', !!navigator.standalone && W < H && screen.height - H > 20);
         }
         let bgFrame = 0;
         window.addEventListener('resize', resizeCanvas);
@@ -1745,7 +1644,6 @@
         const hudStageBadge = document.getElementById('hudStageBadge');
         const hudProgressBar = document.getElementById('hudProgressBar');
         const hudKP = document.getElementById('hudKP');
-        const hudMoons = document.getElementById('hudMoons');
 
         const openCoreBtn = document.getElementById('openCoreBtn');
         const closeCoreBtn = document.getElementById('closeCoreBtn');
@@ -1758,16 +1656,8 @@
         const menuSoundBtn = document.getElementById('menuSoundBtn');
 
         const evoToastEl = document.getElementById('evoToast');
-        const evoToastTitle = document.getElementById('evoToastTitle');
         const evoToastFact = document.getElementById('evoToastFact');
         const bhWarningEl = document.getElementById('bhWarning');
-        const storyBanner = document.getElementById('storyBanner');
-        const storyChapterTag = document.getElementById('storyChapterTag');
-        const storyTitle = document.getElementById('storyTitle');
-        const storyText = document.getElementById('storyText');
-        const storyObjective = document.getElementById('storyObjective');
-        const closeStoryBanner = document.getElementById('closeStoryBanner');
-
         const pulseBtn = document.getElementById('pulseBtn');
         const pulseCdText = document.getElementById('pulseCdText');
         const boostBtn = document.getElementById('boostBtn');
@@ -1789,6 +1679,9 @@
         const pauseBtn = document.getElementById('pauseBtn');
         const pauseModal = document.getElementById('pauseModal');
         const pauseInfo = document.getElementById('pauseInfo');
+        const pauseGoal = document.getElementById('pauseGoal');
+        const zoomText = document.getElementById('zoomText');
+        const radarYeri = document.getElementById('radarYeri');
         const resumeBtn = document.getElementById('resumeBtn');
         const toMenuBtn = document.getElementById('toMenuBtn');
         const powerRow = document.getElementById('powerRow');
@@ -1808,7 +1701,7 @@
             "İlk Kıvılcım",
             "DALGA",
             "İTKİ",
-            "TEKİLLİK GÜNLÜĞÜ • v17.1 •",
+            "TEKİLLİK GÜNLÜĞÜ • v18.0 •",
             "AŞAMA",
             "KOZMİK EVRİM",
             "Bir kozmik toz zerresinden kendi ekseninde dönen gerçekçi dünyalara, yıldızlara ve zamanı büken kara deliklere evril. Gezegenine dokunup çekirdeğini geliştir, uzaylı filolarına meydan oku.",
@@ -1822,7 +1715,7 @@
             "📖 Evrim Rehberi",
             "🪐 Atlas",
             "🔊 Ses: Açık",
-            "⚙ Gezegen Çekirdeği",
+            "⬆️ Gezegen Çekirdeği",
             "Kozmik Puan (KP) ile özelliklerini güçlendir",
             "📖 Tekillik Günlüğü & Evrim",
             "İlerleyişin ve evren mekanikleri",
@@ -1831,7 +1724,7 @@
             "Serbest Joystick:",
             "Parmağını ekranın boş herhangi bir yerinde kaydırarak hareket et (masaüstünde WASD / Ok tuşları).",
             "Gezegene Tıkla:",
-            "Kendi gezegeninin üstüne dokunarak Çekirdek geliştirme menüsünü aç.",
+            "Kendi gezegenine ya da üstteki KP düğmesine dokununca Çekirdek geliştirme menüsü açılır.",
             "Kalıntı Çarpışmaları:",
             "Turuncu kenar ışığı ve sismik ses, arkada toplanabilir kalıntı bırakan gezegen çarpışmasının yönünü gösterir.",
             "Yoğunluk & Kütle Farkı:",
@@ -1843,7 +1736,7 @@
             "Kütleçekim Sapanı:",
             "Bir devin çok yakınından hızla geçip uzaklaşırsan ondan hız kazanırsın. Voyager uzay araçları da gezegenlerden böyle hızlandı.",
             "Atlas ve Sorular:",
-            "🪐 düğmesi keşfettiğin dünyaları gösterir. Üstteki bilgi şeridine dokununca şu anki cismin kartı açılır. Sol altta çıkan 🎓 soruları bilirsen KP kazanırsın.",
+            "Sol üstteki adına dokununca şu anki cismin kartı açılır. Keşfettiğin dünyalar ⚙ içindeki 🪐 Atlas'ta durur. Sağda çıkan 🎓 soruları bilirsen KP kazanırsın.",
             "Gerçek Boyutlar:",
             "Aşamalar gerçek yarıçapa göre dizilidir. Çevrendeki cisimler de gerçek boy oranına yakın görünür, çok büyük farklar ekrana sığsın diye sınırlanır. Uzak ötegezegenlerin yüzeyi hiç görülmediği için onların görünümü bilimsel tahmindir.",
             "Güçlendirmeler:",
@@ -1896,7 +1789,7 @@
             "Uzayda gezegenler birbirine çarpıp kalıntı tarlaları bırakıyor. Turuncu kenar ışığını takip edip enkaz topla.",
             "Hedef: 4 adet gezegen kalıntısı topla",
             "Çekirdek Uyanışı",
-            "Kendi gezegenine dokunarak veya ⚙ tuşundan Çekirdek menüsünü açıp ilk geliştirmeni yap.",
+            "Kendi gezegenine ya da üstteki KP düğmesine dokunup ilk geliştirmeni yap.",
             "Hedef: 1 Çekirdek geliştirmesi satın al",
             "Cüce Dünya",
             "Artık kütleçekimin kendi şeklini küreye çevirecek kadar güçlü. Yoğun metalik cisimlere dikkat et!",
@@ -2524,7 +2417,20 @@
             "Büyüme ve Hikaye:",
             "Bar dolunca anlatıcının sözü bitene dek beklenir. Beklemek istemezsen 🗣️ düğmesine bas, hemen dönüşürsün.",
             "Gök Olayları:",
-            "Kuyrukluyıldız, süpernova, tutulma ve başka gösteriler ara ara çıkar. Kuyruğun içinden geç, bulutsuya gir, uzay araçlarına yaklaş: hepsi ödül verir."
+            "Kuyrukluyıldız, süpernova, tutulma ve başka gösteriler ara ara çıkar. Kuyruğun içinden geç, bulutsuya gir, uzay araçlarına yaklaş: hepsi ödül verir.",
+            "Ayarlar",
+            "Ses",
+            "Bilgi yazısı",
+            "Gezegen adları",
+            "Radar",
+            "🌐 Dil ve ses",
+            "⬆️ Güçlendir",
+            "📖 Rehber",
+            "Ana menü",
+            "Yakınlaştırma:",
+            "İki parmağını boş alanda açarak yakınlaş, kapatarak uzaklaş. Aynı ayar ⚙ içinde de var.",
+            "Ekranı sade tut:",
+            "Radarı, gezegen adlarını ve bilgi yazısını ⚙ içinden açıp kapatabilirsin."
         ];
         const LANG_TEXT = {
         en: [
@@ -2534,7 +2440,7 @@
             "First Spark",
             "WAVE",
             "BOOST",
-            "SINGULARITY LOG • v17.1 •",
+            "SINGULARITY LOG • v18.0 •",
             "STAGES",
             "COSMIC EVOLUTION",
             "Grow from a speck of cosmic dust into realistic spinning worlds, stars and black holes that bend time. Tap your planet to upgrade its core and take on alien fleets.",
@@ -2548,7 +2454,7 @@
             "📖 Evolution Guide",
             "🪐 Atlas",
             "🔊 Sound: On",
-            "⚙ Planet Core",
+            "⬆️ Planet Core",
             "Spend Cosmic Points (KP) to get stronger",
             "📖 Singularity Log & Evolution",
             "Your progress and how the universe works",
@@ -2557,7 +2463,7 @@
             "Free joystick:",
             "Swipe anywhere on empty space to move (WASD / arrow keys on desktop).",
             "Tap your planet:",
-            "Touch your own planet to open the Core upgrade menu.",
+            "Touch your own planet or the KP button at the top to open the Core upgrade menu.",
             "Collision debris:",
             "An orange glow at the screen edge and a deep rumble show the direction of a planetary collision that left debris to collect.",
             "Density & mass:",
@@ -2569,7 +2475,7 @@
             "Gravity slingshot:",
             "Fly fast and very close past a giant, then pull away, and it gives you speed. The Voyager spacecraft sped up past planets the same way.",
             "Atlas and questions:",
-            "The 🪐 button shows the worlds you have discovered. Tap the info bar at the top to open the card of your current world. Answer the 🎓 questions at the bottom left to earn KP.",
+            "Tap your name at the top left to open the card of your current world. The worlds you have discovered are in 🪐 Atlas inside ⚙. Answer the 🎓 questions on the right to earn KP.",
             "Real sizes:",
             "Stages are ordered by real radius. Bodies around you are shown close to their true size ratio, limited where the difference would not fit the screen. No one has ever seen the surface of distant exoplanets, so their look is a scientific guess.",
             "Power-ups:",
@@ -2622,7 +2528,7 @@
             "Planets are crashing in space and leaving fields of debris. Follow the orange glow at the edge and collect the wreckage.",
             "Goal: Collect 4 pieces of planetary debris",
             "The Core Awakens",
-            "Touch your own planet or press ⚙ to open the Core menu and buy your first upgrade.",
+            "Touch your own planet or the KP button at the top and buy your first upgrade.",
             "Goal: Buy 1 Core upgrade",
             "Dwarf World",
             "Your gravity is now strong enough to pull you into a sphere. Watch out for dense metallic bodies!",
@@ -3250,7 +3156,20 @@
             "Growth & Story:",
             "When the bar is full, the game waits for the narrator to finish. If you'd rather not wait, press 🗣️ and you evolve at once.",
             "Sky Events:",
-            "Comets, supernovae, eclipses and more appear from time to time. Fly through the tail, enter the nebula, approach spacecraft: each one rewards you."
+            "Comets, supernovae, eclipses and more appear from time to time. Fly through the tail, enter the nebula, approach spacecraft: each one rewards you.",
+            "Settings",
+            "Sound",
+            "Info text",
+            "Planet names",
+            "Radar",
+            "🌐 Language & voice",
+            "⬆️ Upgrade",
+            "📖 Guide",
+            "Main menu",
+            "Zoom:",
+            "Spread two fingers on empty space to zoom in, pinch to zoom out. You can also do it in ⚙.",
+            "Keep the screen clear:",
+            "Turn the radar, planet names and info text on or off in ⚙."
         ],
         ja: [
             "宇宙のちり",
@@ -3259,7 +3178,7 @@
             "最初の火花",
             "波動",
             "加速",
-            "特異点の記録 • v17.1 •",
+            "特異点の記録 • v18.0 •",
             "段階",
             "宇宙進化",
             "小さな宇宙のちりから、自転するリアルな惑星、恒星、そして時間をゆがめるブラックホールへと進化しよう。自分の惑星をタップしてコアを強化し、宇宙人の艦隊に立ち向かおう。",
@@ -3273,7 +3192,7 @@
             "📖 進化ガイド",
             "🪐 図鑑",
             "🔊 音: オン",
-            "⚙ 惑星コア",
+            "⬆️ 惑星コア",
             "コズミックポイント(KP)で能力を強化",
             "📖 特異点の記録と進化",
             "進み具合と宇宙のしくみ",
@@ -3282,7 +3201,7 @@
             "自由スティック:",
             "画面の空いている場所をスワイプして移動(パソコンではWASDキー・矢印キー)。",
             "惑星をタップ:",
-            "自分の惑星に触れるとコア強化メニューが開きます。",
+            "自分の惑星か上のKPボタンに触れると、コア強化メニューが開きます。",
             "衝突のかけら:",
             "画面の端のオレンジ色の光と低い地鳴りは、かけらを残した惑星衝突の方向を示します。",
             "密度と質量:",
@@ -3294,7 +3213,7 @@
             "重力スイングバイ:",
             "巨大天体のすぐそばを高速で通り抜けると、速度をもらえます。探査機ボイジャーも惑星でこうして加速しました。",
             "図鑑とクイズ:",
-            "🪐ボタンで発見した天体を見られます。上の情報バーをタップすると今の天体のカードが開きます。左下の🎓クイズに正解するとKPがもらえます。",
+            "左上の名前をタップすると今の天体のカードが開きます。発見した天体は⚙の中の🪐図鑑で見られます。右に出る🎓クイズに正解するとKPがもらえます。",
             "本当の大きさ:",
             "段階は実際の半径の順に並んでいます。まわりの天体も実際の比率に近い大きさで表示し、差が大きすぎる場合だけ画面に収まるよう制限しています。遠い系外惑星の表面は誰も見たことがないので、見た目は科学的な想像です。",
             "パワーアップ:",
@@ -3347,7 +3266,7 @@
             "宇宙では惑星同士がぶつかり、かけらの野原を残しています。画面の端のオレンジ色の光を追って残がいを集めよう。",
             "目標: 惑星のかけらを4個集める",
             "コアの目覚め",
-            "自分の惑星に触れるか⚙ボタンでコアメニューを開き、最初の強化をしよう。",
+            "自分の惑星か上のKPボタンに触れて、最初の強化をしよう。",
             "目標: コアを1回強化する",
             "小さな世界",
             "重力が強くなり、自分を丸い形に保てるようになった。密度の高い金属の天体に注意!",
@@ -3975,7 +3894,20 @@
             "成長と物語:",
             "バーがいっぱいになると、語りが終わるまで待ちます。待ちたくないときは🗣️を押すとすぐに進化します。",
             "天文現象:",
-            "彗星、超新星、日食などがときどき現れます。尾を通り抜け、星雲に入り、探査機に近づこう。どれもごほうびがあります。"
+            "彗星、超新星、日食などがときどき現れます。尾を通り抜け、星雲に入り、探査機に近づこう。どれもごほうびがあります。",
+            "設定",
+            "音",
+            "解説の文字",
+            "天体の名前",
+            "レーダー",
+            "🌐 言語と音声",
+            "⬆️ 強化",
+            "📖 ガイド",
+            "メニューへ",
+            "ズーム:",
+            "空いている場所で2本の指を広げると拡大、閉じると縮小。⚙の中でも変えられます。",
+            "画面をすっきり:",
+            "レーダー、天体の名前、解説の文字は⚙でオン・オフできます。"
         ],
         de: [
             "Kosmischer Staub",
@@ -3984,7 +3916,7 @@
             "Der erste Funke",
             "WELLE",
             "SCHUB",
-            "LOGBUCH DER SINGULARITÄT • v17.1 •",
+            "LOGBUCH DER SINGULARITÄT • v18.0 •",
             "STUFEN",
             "KOSMISCHE EVOLUTION",
             "Werde vom kosmischen Staubkorn zu realistischen Welten, zu Sternen und zu Schwarzen Löchern, die die Zeit krümmen. Tippe auf deinen Planeten, um den Kern zu verbessern, und stelle dich fremden Flotten.",
@@ -3998,7 +3930,7 @@
             "📖 Leitfaden",
             "🪐 Atlas",
             "🔊 Ton: An",
-            "⚙ Planetenkern",
+            "⬆️ Planetenkern",
             "Verbessere dich mit Kosmischen Punkten (KP)",
             "📖 Logbuch & Evolution",
             "Dein Fortschritt und wie das Universum funktioniert",
@@ -4007,7 +3939,7 @@
             "Freier Joystick:",
             "Wische irgendwo auf freier Fläche, um dich zu bewegen (am Computer WASD / Pfeiltasten).",
             "Planet antippen:",
-            "Berühre deinen eigenen Planeten, um das Kernmenü zu öffnen.",
+            "Berühre deinen eigenen Planeten oder oben den Knopf KP, um das Kernmenü zu öffnen.",
             "Trümmer:",
             "Orangefarbenes Leuchten am Bildrand und ein tiefes Grollen zeigen die Richtung einer Kollision, die sammelbare Trümmer hinterlässt.",
             "Dichte & Masse:",
@@ -4019,7 +3951,7 @@
             "Gravitationsschleuder:",
             "Fliege schnell und ganz dicht an einem Riesen vorbei, dann gibt er dir Tempo. So wurden auch die Voyager-Sonden an Planeten schneller.",
             "Atlas und Fragen:",
-            "Der Knopf 🪐 zeigt deine entdeckten Welten. Tippe oben auf die Infoleiste, um die Karte deiner jetzigen Welt zu öffnen. Beantworte die 🎓-Fragen unten links und verdiene KP.",
+            "Tippe oben links auf deinen Namen, um die Karte deiner jetzigen Welt zu öffnen. Deine entdeckten Welten findest du in ⚙ unter 🪐 Atlas. Beantworte rechts die 🎓-Fragen und verdiene KP.",
             "Echte Größen:",
             "Die Stufen sind nach echtem Radius geordnet. Körper um dich herum erscheinen fast im wahren Größenverhältnis; sehr große Unterschiede werden begrenzt, damit alles ins Bild passt. Die Oberfläche ferner Exoplaneten hat noch niemand gesehen, ihr Aussehen ist eine wissenschaftliche Vermutung.",
             "Extras:",
@@ -4072,7 +4004,7 @@
             "Im All prallen Planeten aufeinander und hinterlassen Trümmerfelder. Folge dem orangefarbenen Leuchten am Rand und sammle die Reste.",
             "Ziel: Sammle 4 Planetentrümmer",
             "Der Kern erwacht",
-            "Berühre deinen Planeten oder drücke ⚙, öffne das Kernmenü und kaufe deine erste Verbesserung.",
+            "Berühre deinen Planeten oder oben den Knopf KP und kaufe deine erste Verbesserung.",
             "Ziel: Kaufe 1 Kernverbesserung",
             "Zwergwelt",
             "Deine Schwerkraft ist jetzt stark genug, um dich zur Kugel zu formen. Achte auf dichte Metallkörper!",
@@ -4700,7 +4632,20 @@
             "Wachstum & Geschichte:",
             "Ist der Balken voll, wartet das Spiel, bis die Erzählung endet. Willst du nicht warten, drücke 🗣️ und du verwandelst dich sofort.",
             "Himmelsereignisse:",
-            "Kometen, Supernovae, Finsternisse und mehr erscheinen ab und zu. Flieg durch den Schweif, in den Nebel, nah an Raumsonden: Alles wird belohnt."
+            "Kometen, Supernovae, Finsternisse und mehr erscheinen ab und zu. Flieg durch den Schweif, in den Nebel, nah an Raumsonden: Alles wird belohnt.",
+            "Einstellungen",
+            "Ton",
+            "Infotexte",
+            "Planeten­namen",
+            "Radar",
+            "🌐 Sprache & Stimme",
+            "⬆️ Verbessern",
+            "📖 Anleitung",
+            "Hauptmenü",
+            "Zoom:",
+            "Ziehe zwei Finger auf freier Fläche auseinander, um heranzuzoomen, und zusammen, um herauszuzoomen. Das geht auch in ⚙.",
+            "Freier Bildschirm:",
+            "Radar, Planetennamen und Infotexte schaltest du in ⚙ ein oder aus."
         ],
         es: [
             "Polvo cósmico",
@@ -4709,7 +4654,7 @@
             "La primera chispa",
             "ONDA",
             "IMPULSO",
-            "DIARIO DE LA SINGULARIDAD • v17.1 •",
+            "DIARIO DE LA SINGULARIDAD • v18.0 •",
             "ETAPAS",
             "EVOLUCIÓN CÓSMICA",
             "Pasa de mota de polvo cósmico a mundos realistas, estrellas y agujeros negros que curvan el tiempo. Toca tu planeta para mejorar su núcleo y desafía a las flotas alienígenas.",
@@ -4723,7 +4668,7 @@
             "📖 Guía de evolución",
             "🪐 Atlas",
             "🔊 Sonido: Sí",
-            "⚙ Núcleo del planeta",
+            "⬆️ Núcleo del planeta",
             "Mejora tus poderes con Puntos Cósmicos (KP)",
             "📖 Diario y evolución",
             "Tu progreso y cómo funciona el universo",
@@ -4732,7 +4677,7 @@
             "Control libre:",
             "Desliza el dedo por cualquier zona vacía para moverte (en el ordenador, WASD o flechas).",
             "Toca tu planeta:",
-            "Toca tu propio planeta para abrir el menú del Núcleo.",
+            "Toca tu propio planeta o el botón KP de arriba para abrir el menú del Núcleo.",
             "Restos de colisiones:",
             "Un brillo naranja en el borde y un temblor grave señalan una colisión que dejó restos para recoger.",
             "Densidad y masa:",
@@ -4744,7 +4689,7 @@
             "Honda gravitatoria:",
             "Pasa rápido y muy cerca de un gigante y ganarás velocidad. Las sondas Voyager aceleraron así junto a los planetas.",
             "Atlas y preguntas:",
-            "El botón 🪐 muestra los mundos que has descubierto. Toca la barra de arriba para abrir la ficha de tu mundo actual. Responde las preguntas 🎓 de abajo a la izquierda y gana KP.",
+            "Toca tu nombre, arriba a la izquierda, para abrir la ficha de tu mundo actual. Los mundos que has descubierto están en 🪐 Atlas, dentro de ⚙. Responde las preguntas 🎓 de la derecha y gana KP.",
             "Tamaños reales:",
             "Las etapas siguen el orden del radio real. Los cuerpos de alrededor se ven casi a su escala real, con un límite cuando la diferencia no cabe en pantalla. Nadie ha visto la superficie de los exoplanetas lejanos: su aspecto es una suposición científica.",
             "Mejoras temporales:",
@@ -4797,7 +4742,7 @@
             "Los planetas chocan en el espacio y dejan campos de restos. Sigue el brillo naranja del borde y recógelos.",
             "Objetivo: Recoge 4 restos de planetas",
             "El núcleo despierta",
-            "Toca tu planeta o pulsa ⚙ para abrir el menú del Núcleo y compra tu primera mejora.",
+            "Toca tu planeta o el botón KP de arriba y compra tu primera mejora.",
             "Objetivo: Compra 1 mejora del Núcleo",
             "Mundo enano",
             "Tu gravedad ya basta para darte forma de esfera. ¡Cuidado con los cuerpos metálicos densos!",
@@ -5425,7 +5370,20 @@
             "Crecimiento e historia:",
             "Con la barra llena, se espera a que termine la narración. Si no quieres esperar, pulsa 🗣️ y evolucionas al instante.",
             "Fenómenos celestes:",
-            "De vez en cuando aparecen cometas, supernovas, eclipses y más. Atraviesa la cola, entra en la nebulosa, acércate a las naves: todo da recompensa."
+            "De vez en cuando aparecen cometas, supernovas, eclipses y más. Atraviesa la cola, entra en la nebulosa, acércate a las naves: todo da recompensa.",
+            "Ajustes",
+            "Sonido",
+            "Textos de datos",
+            "Nombres de planetas",
+            "Radar",
+            "🌐 Idioma y voz",
+            "⬆️ Mejorar",
+            "📖 Guía",
+            "Menú principal",
+            "Zoom:",
+            "Separa dos dedos en una zona vacía para acercarte y júntalos para alejarte. También puedes hacerlo en ⚙.",
+            "Pantalla despejada:",
+            "Activa o desactiva el radar, los nombres y los textos en ⚙."
         ],
         fr: [
             "Poussière cosmique",
@@ -5434,7 +5392,7 @@
             "La première étincelle",
             "ONDE",
             "ÉLAN",
-            "JOURNAL DE LA SINGULARITÉ • v17.1 •",
+            "JOURNAL DE LA SINGULARITÉ • v18.0 •",
             "ÉTAPES",
             "ÉVOLUTION COSMIQUE",
             "Pars d'un grain de poussière cosmique et deviens un monde réaliste, une étoile, puis un trou noir qui courbe le temps. Touche ta planète pour améliorer son noyau et défie les flottes extraterrestres.",
@@ -5448,7 +5406,7 @@
             "📖 Guide de l'évolution",
             "🪐 Atlas",
             "🔊 Son : activé",
-            "⚙ Noyau de la planète",
+            "⬆️ Noyau de la planète",
             "Améliore tes pouvoirs avec les points cosmiques (KP)",
             "📖 Journal et évolution",
             "Ta progression et le fonctionnement de l'univers",
@@ -5457,7 +5415,7 @@
             "Direction libre :",
             "Glisse le doigt n'importe où dans le vide pour te déplacer (WASD ou flèches sur ordinateur).",
             "Touche ta planète :",
-            "Touche ta propre planète pour ouvrir le menu du Noyau.",
+            "Touche ta propre planète ou le bouton KP en haut pour ouvrir le menu du Noyau.",
             "Débris de collision :",
             "Une lueur orange au bord et un grondement indiquent la direction d'une collision qui a laissé des débris à ramasser.",
             "Densité et masse :",
@@ -5469,7 +5427,7 @@
             "Fronde gravitationnelle :",
             "Passe vite et tout près d'un géant, puis éloigne-toi : il te donne de la vitesse. Les sondes Voyager ont accéléré ainsi près des planètes.",
             "Atlas et questions :",
-            "Le bouton 🪐 montre les mondes découverts. Touche la barre du haut pour ouvrir la fiche de ton monde actuel. Réponds aux questions 🎓 en bas à gauche pour gagner des KP.",
+            "Touche ton nom en haut à gauche pour ouvrir la fiche de ton monde actuel. Les mondes découverts sont dans 🪐 Atlas, sous ⚙. Réponds aux questions 🎓 à droite pour gagner des KP.",
             "Vraies tailles :",
             "Les étapes suivent l'ordre du rayon réel. Les corps autour de toi sont presque à l'échelle, avec une limite quand l'écart ne tient pas à l'écran. Personne n'a vu la surface des exoplanètes lointaines : leur aspect est une hypothèse scientifique.",
             "Bonus :",
@@ -5522,7 +5480,7 @@
             "Des planètes se percutent dans l'espace et laissent des champs de débris. Suis la lueur orange au bord et ramasse-les.",
             "Objectif : ramasser 4 débris de planètes",
             "L'éveil du noyau",
-            "Touche ta planète ou appuie sur ⚙ pour ouvrir le menu du Noyau et achète ta première amélioration.",
+            "Touche ta planète ou le bouton KP en haut et achète ta première amélioration.",
             "Objectif : acheter 1 amélioration du Noyau",
             "Monde nain",
             "Ta gravité suffit maintenant à te donner une forme de sphère. Attention aux corps métalliques denses !",
@@ -6150,7 +6108,20 @@
             "Croissance et récit :",
             "Quand la barre est pleine, le jeu attend la fin du récit. Pour ne pas attendre, appuie sur 🗣️ et tu évolues aussitôt.",
             "Phénomènes célestes :",
-            "Comètes, supernovas, éclipses et autres apparaissent parfois. Traverse la queue, entre dans la nébuleuse, approche les sondes : tout est récompensé."
+            "Comètes, supernovas, éclipses et autres apparaissent parfois. Traverse la queue, entre dans la nébuleuse, approche les sondes : tout est récompensé.",
+            "Réglages",
+            "Son",
+            "Textes d'info",
+            "Noms des planètes",
+            "Radar",
+            "🌐 Langue et voix",
+            "⬆️ Améliorer",
+            "📖 Guide",
+            "Menu principal",
+            "Zoom :",
+            "Écarte deux doigts dans le vide pour zoomer, rapproche-les pour dézoomer. C'est aussi possible dans ⚙.",
+            "Écran dégagé :",
+            "Active ou désactive le radar, les noms et les textes dans ⚙."
         ]
         };
         const LANG_INFO = {
@@ -7350,7 +7321,7 @@
             },
             {
                 title: 'Çekirdek Uyanışı',
-                text: 'Kendi gezegenine dokunarak veya ⚙ tuşundan Çekirdek menüsünü açıp ilk geliştirmeni yap.',
+                text: 'Kendi gezegenine ya da üstteki KP düğmesine dokunup ilk geliştirmeni yap.',
                 objective: 'Hedef: 1 Çekirdek geliştirmesi satın al',
                 rewardKP: 25,
                 check: () => game.stats.upgradesBought >= 1
@@ -7536,7 +7507,7 @@
                 else localStorage.setItem(key, JSON.stringify(val));
             } catch (_) {}
         }
-        const meta = Object.assign({ bestStage: 0, bestKP: 0, ach: {}, seen: {}, labels: true, sound: true, lang: '', narr: 'tap', voices: {}, rate: 0.95 }, readStore(META_KEY) || {});
+        const meta = Object.assign({ bestStage: 0, bestKP: 0, ach: {}, seen: {}, labels: true, radar: true, texts: null, sound: true, lang: '', narr: 'tap', voices: {}, rate: 0.95 }, readStore(META_KEY) || {});
         if (!meta.ach || typeof meta.ach !== 'object') meta.ach = {};
         if (!meta.seen || typeof meta.seen !== 'object') meta.seen = {};
         function saveMeta() { writeStore(META_KEY, meta); }
@@ -7560,26 +7531,17 @@
         function refreshPlanetInfoBar() {
             const p = game.player;
             if (!p) return;
-            const st = getStage(p.stage);
-            hudStageName.textContent = N(st.name);
-            hudStageBadge.textContent = p.stage < STAGES.length ? `${p.stage + 1}/${STAGES.length}` : `∞+${p.stage - STAGES.length + 1}`;
+            setText(hudStageName, N(getStage(p.stage).name));
+            setText(hudStageBadge, p.stage < STAGES.length ? `${p.stage + 1}/${STAGES.length}` : `∞+${p.stage - STAGES.length + 1}`);
             evoToastFact.textContent = stageSummary(p.stage);
-            evoToastFact.classList.remove('hidden');
-            evoToastEl.classList.remove('hidden');
         }
 
-        function showEvoToast(title, fact, duration) {
-            hudStageName.textContent = title.replace(/^✦\s*/, '');
-            evoToastTitle.textContent = title;
-            if (fact) {
-                evoToastFact.textContent = fact;
-                evoToastFact.classList.remove('hidden');
-            } else {
-                evoToastFact.textContent = '';
-                evoToastFact.classList.add('hidden');
-            }
-            evoToastEl.classList.remove('hidden');
-            game.evoToastTimer = duration || 0;
+        // Bilgi yazısı yeni dünyada kısa süre görünür, sonra ekran yine oyuna kalır.
+        // Anlatıcı kendiliğinden okuyorsa yazı kapalı başlar; oyuncu ayarlardan seçerse onun dediği olur.
+        const textsOn = () => typeof meta.texts === 'boolean' ? meta.texts : meta.narr !== 'auto' || (lang !== 'tr' && !Narrator.synth);
+        let factT = 0;
+        function showFact(always) {
+            factT = always || textsOn() ? Math.min(6.5, Math.max(3.5, evoToastFact.textContent.length / (lang === 'ja' ? 12 : 24))) : 0;
         }
 
         function hexToRgb(hex) {
@@ -8620,8 +8582,6 @@
             timeDilation: 1.0,
             kp: 0,
             storyIdx: 0,
-            storyTimer: 0,
-            evoToastTimer: 0,
             upgrades: newUpgrades(),
             stats: newStats(),
             kinds: {},
@@ -8765,8 +8725,6 @@
             game.timeDilation = 1.0;
             game.kp = 0;
             game.storyIdx = 0;
-            game.storyTimer = 0;
-            game.evoToastTimer = 0;
             game.upgrades = newUpgrades();
             game.stats = newStats();
             game.kinds = {};
@@ -8829,8 +8787,8 @@
             discover(game.player.stage);
             updateHUD();
             refreshPlanetInfoBar();
-            if (game.storyIdx < STORY_CHAPTERS.length) showStoryChapter(game.storyIdx);
-            else storyBanner.classList.add('hidden');
+            showFact(true);
+            goalT = 6; // hedef, açılış görüntüsünden sonra
         }
 
         // Kayıt: aşama, kütle, KP, geliştirmeler ve görev ilerlemesi
@@ -8904,16 +8862,17 @@
             } else if (notifyQueue.length < 4) notifyQueue.push([text, secs || 2.8]);
         }
 
+        // Tek yazı alanı: önce tehlike, sonra haber, en son bilgi yazısı. Öne geçen, arkadakinin süresini yemez.
         function updateNotify(dt) {
-            if (notifyTimer > 0) {
-                notifyTimer -= dt;
-                if (notifyTimer <= 0) notifyBox.classList.add('hidden');
-            } else if (notifyQueue.length) {
+            if (notifyTimer > 0) notifyTimer -= dt;
+            else if (notifyQueue.length) {
                 const [text, secs] = notifyQueue.shift();
                 notifyBox.textContent = text;
-                notifyBox.classList.remove('hidden');
                 notifyTimer = secs;
-            }
+            } else if (factT > 0) factT -= dt;
+            const danger = !bhWarningEl.classList.contains('hidden');
+            notifyBox.classList.toggle('hidden', danger || notifyTimer <= 0);
+            evoToastFact.classList.toggle('hidden', danger || notifyTimer > 0 || factT <= 0);
         }
 
         function checkAchievements() {
@@ -8967,7 +8926,7 @@
         function closeSheet(el) {
             el.classList.add('hidden');
             Narrator.stop();
-            if (game.state === 'paused' && [atlasModal, cardModal, quizModal, guideModal, coreModal, pauseModal].every(m => m.classList.contains('hidden')) && langModal.classList.contains('hidden')) game.state = 'playing';
+            afterClose();
         }
 
         function openAtlas() {
@@ -9435,8 +9394,51 @@
             fillVoices();
             openSheet(langModal);
         }
+        // --- Ayarlar: tek düğme, tek pencere ---
+        const factBtn = $id('factBtn'), radarBtn = $id('radarBtn'), labelBtn = $id('labelBtn');
+        const PANELS = [atlasModal, cardModal, quizModal, langModal, guideModal, coreModal, pauseModal];
+        let backToSettings = false;
+        function showSettings() {
+            for (const [b, on] of [[soundBtn, SoundEngine.enabled], [factBtn, textsOn()], [labelBtn, meta.labels], [radarBtn, meta.radar]]) {
+                b.classList.toggle('acik', on);
+                b.setAttribute('aria-pressed', on);
+            }
+            zoomText.textContent = game.userZoomMult.toLocaleString(LANG_INFO[lang][1], { style: 'percent' });
+            radarYeri.classList.toggle('hidden', !meta.radar);
+        }
+        const playTime = () => Math.floor(game.time / 60) + ':' + String(Math.floor(game.time % 60)).padStart(2, '0');
+        function showPausePanel() {
+            const ch = STORY_CHAPTERS[game.storyIdx];
+            pauseInfo.textContent = `${N(getStage(game.player.stage).name)} • 🌙 ${game.player.moons.length} • ${playTime()}`;
+            pauseGoal.textContent = '';
+            for (const t of [ch && '🎯 ' + T(ch.objective), quest && '⭐ ' + quest.text]) {
+                if (t) pauseGoal.appendChild(document.createElement('div')).textContent = t;
+            }
+            showSettings();
+            pauseModal.classList.remove('hidden');
+        }
+        // Ayarlardan açılan pencere kapanınca ayarlara, oyundan açılan kapanınca oyuna dönülür
+        const fromSettings = (open) => () => {
+            backToSettings = true;
+            pauseModal.classList.add('hidden');
+            open();
+        };
+        function afterClose() {
+            if (game.state !== 'paused' || PANELS.some(m => !m.classList.contains('hidden'))) return;
+            if (backToSettings) showPausePanel();
+            else game.state = 'playing';
+            backToSettings = false;
+        }
+        function setZoom(z) {
+            game.userZoomMult = Math.max(0.45, Math.min(2.2, z));
+            if (game.state !== 'paused') return;
+            game.introT = 0; // ayar penceresinde değişince sahne hemen göstersin
+            game.camera.zoom = computeBaseZoom() * game.userZoomMult;
+            idleFrame = 0;
+            showSettings();
+        }
         function showSoundLabels() {
-            soundBtn.textContent = SoundEngine.enabled ? '🔊' : '🔇';
+            showSettings();
             menuSoundBtn.textContent = SoundEngine.enabled ? '🔊 ' + T('Ses: Açık') : '🔇 ' + T('Ses: Kapalı');
         }
         // Dil değişince kodla yazılan bütün metinler yenilenir
@@ -9446,12 +9448,9 @@
             $id('menuLangBtn').textContent = '🌐 ' + LANG_INFO[lang][0];
             $id('menuStageCount').textContent = STAGES.length;
             $id('guideStagesTitle').textContent = T('{0} Aşamalık Evrim Yolu', STAGES.length);
-            $id('labelBtn').textContent = '🏷️ ' + (meta.labels ? T('Gezegen adları: Açık') : T('Gezegen adları: Kapalı'));
-            if (quizReady) quizBtn.textContent = '🎓 ' + T('Soru: +{0} KP', quizReward());
             if (game.player) {
                 refreshPlanetInfoBar();
                 updateHUD();
-                if (game.storyIdx < STORY_CHAPTERS.length && !storyBanner.classList.contains('hidden')) showStoryChapter(game.storyIdx);
             }
         }
 
@@ -9463,6 +9462,7 @@
             if (quizFiles) Narrator.playFiles(quizFiles, device);
             else device();
         }
+        let quizTold = false;
         let quizTimer = 60, quizReady = null, quizBag = [];
         function shuffle(a) {
             for (let i = a.length - 1; i > 0; i--) {
@@ -9546,12 +9546,13 @@
                 const def = QUESTS[Math.floor(Math.random() * QUESTS.length)];
                 const n = def.n();
                 quest = { text: def.text(n), stat: def.stat, n, from: game.stats[def.stat], left: 90, kp: 15 + Math.round(game.player.stage * 0.35) };
+                notify('🎯 ' + quest.text, 2.8);
                 return;
             }
             quest.left -= dt;
             if (game.stats[quest.stat] - quest.from >= quest.n) {
                 game.kp += quest.kp;
-                notify('🎯 ' + T('Görev tamam: {0} (+{1} KP)', quest.text, quest.kp));
+                addFloat(game.player.x, game.player.y - game.player.visualRadius * 2, `🎯 ✓ +${quest.kp} KP`, '#fde047');
                 SoundEngine.playUpgrade();
                 quest = null;
                 questTimer = 10;
@@ -9566,8 +9567,10 @@
                 quizTimer -= dt;
                 if (quizTimer <= 0) {
                     quizReady = makeQuiz();
-                    quizBtn.textContent = '🎓 ' + T('Soru: +{0} KP', quizReward());
                     quizBtn.classList.remove('invisible');
+                    quizBtn.title = T('Soru: +{0} KP', quizReward());
+                    if (!quizTold) notify('🎓 ' + T('Soru: +{0} KP', quizReward()), 2.8);
+                    quizTold = true;
                 }
             }
         }
@@ -9575,12 +9578,11 @@
         let powerRowKey = '';
         function updatePowerRow() {
             const chips = [];
-            if (game.combo >= 5) chips.push(['combo-chip', T('KOMBO {0} • x{1} KP', game.combo, comboMult())]);
+            if (game.combo >= 5) chips.push(['combo-chip', `🔥 ${game.combo} • x${comboMult()}`]);
             for (const k of POWER_KEYS) {
                 if (game.powers[k] > 0) chips.push(['', `${POWER_DEFS[k].icon} ${Math.ceil(game.powers[k])}s`]);
             }
-            if (game.player.mass >= getStage(game.player.stage + 1).reqMass - 1e-6) chips.unshift(['ready-chip', '✨ ' + T('Dönüşüme hazır')]);
-            if (quest) chips.unshift(['', `🎯 ${quest.text} ${quest.n > 1 ? Math.min(quest.n, game.stats[quest.stat] - quest.from) + '/' + quest.n : ''}`]);
+            if (quest) chips.unshift(['', `🎯 ${Math.min(quest.n, game.stats[quest.stat] - quest.from)}/${quest.n}`]); // tam yazısı başlarken ve ayarlarda
             const key = chips.join('|');
             if (key === powerRowKey) return;
             powerRowKey = key;
@@ -9596,15 +9598,10 @@
         // =====================================================================
         // 9. HİKAYE, BİLDİRİM VE ÇEKİRDEK ARAYÜZ YÖNETİMİ
         // =====================================================================
+        let goalT = 0;
         function showStoryChapter(idx) {
-            if (idx >= STORY_CHAPTERS.length) return;
             const ch = STORY_CHAPTERS[idx];
-            storyChapterTag.textContent = T('BÖLÜM {0}/{1}', idx + 1, STORY_CHAPTERS.length);
-            storyTitle.textContent = T(ch.title);
-            storyText.textContent = T(ch.text);
-            storyObjective.textContent = `${T(ch.objective)} (+${ch.rewardKP} KP)`;
-            storyBanner.classList.remove('hidden');
-            game.storyTimer = 7.0;
+            if (ch) notify(`🎯 ${T(ch.objective)} (+${ch.rewardKP} KP)`, 3.5);
         }
 
         function checkStoryProgress() {
@@ -9614,16 +9611,8 @@
                 game.kp += ch.rewardKP;
                 game.storyIdx++;
                 SoundEngine.playUpgrade();
-                if (game.storyIdx < STORY_CHAPTERS.length) {
-                    showStoryChapter(game.storyIdx);
-                } else {
-                    storyChapterTag.textContent = T('TEBRİKLER');
-                    storyTitle.textContent = T('Evrenin Tekilliği');
-                    storyText.textContent = T('Tüm hikaye bölümlerini tamamladın! Sonsuz evrende büyümeye devam edebilirsin.');
-                    storyObjective.textContent = T('Serbest Evrim Açık');
-                    storyBanner.classList.remove('hidden');
-                    game.storyTimer = 7.0;
-                }
+                if (game.storyIdx < STORY_CHAPTERS.length) showStoryChapter(game.storyIdx);
+                else notify('🏆 ' + T('Tüm hikaye bölümlerini tamamladın! Sonsuz evrende büyümeye devam edebilirsin.'), 5);
             }
         }
 
@@ -9632,17 +9621,13 @@
             if (!p) return;
             const st = getStage(p.stage);
             const nextSt = getStage(p.stage + 1);
-            if (game.evoToastTimer <= 0) {
-                setText(hudStageName, N(st.name));
-                setText(hudStageBadge, p.stage < STAGES.length ? `${p.stage + 1}/${STAGES.length}` : `∞+${p.stage - STAGES.length + 1}`);
-            }
-
             const prevReq = st.reqMass;
             const span = Math.max(1, nextSt.reqMass - prevReq);
             const pct = Math.max(4, Math.min(100, ((p.mass - prevReq) / span) * 100)).toFixed(0) + '%';
             if (hudProgressBar.style.width !== pct) hudProgressBar.style.width = pct;
             setText(hudKP, Math.floor(game.kp));
-            setText(hudMoons, p.moons.length);
+            evoToastEl.classList.toggle('hazir', p.mass >= nextSt.reqMass - 1e-6);
+            openCoreBtn.classList.toggle('acik', UPGRADE_DEFS.some(u => game.upgrades[u.key] < u.max && game.kp >= upgradeCost(u)));
 
             setText(boostText, p.boostLocked ? T('DOLUYOR') : `${Math.round(p.boostEnergy)}%`);
             const cooling = p.pulseCd > 0.1;
@@ -9652,13 +9637,14 @@
             updatePowerRow();
         }
 
+        const upgradeCost = (u) => Math.round(u.baseCost * Math.pow(1.65, game.upgrades[u.key]));
         function renderUpgradeModal() {
             coreKP.textContent = Math.floor(game.kp);
             upgradeList.innerHTML = '';
             UPGRADE_DEFS.forEach((u) => {
                 const lvl = game.upgrades[u.key];
                 const maxed = lvl >= u.max;
-                const cost = Math.round(u.baseCost * Math.pow(1.65, lvl));
+                const cost = upgradeCost(u);
                 const canBuy = !maxed && game.kp >= cost;
 
                 const row = document.createElement('div');
@@ -9695,7 +9681,7 @@
         }
 
         function openCoreModal() {
-            if (game.state !== 'playing') return;
+            if (game.state !== 'playing' && !backToSettings) return;
             game.state = 'paused';
             clearInput();
             renderUpgradeModal();
@@ -9704,7 +9690,7 @@
 
         function closeCoreModal() {
             coreModal.classList.add('hidden');
-            if (game.state === 'paused') game.state = 'playing';
+            afterClose();
         }
 
         function openGuideModal() {
@@ -9716,6 +9702,7 @@
                 const ch = STORY_CHAPTERS[game.storyIdx];
                 guideStoryInfo.innerHTML = `<strong>${T('Bölüm {0}: {1}', game.storyIdx + 1, T(ch.title))}</strong><br>${T(ch.text)}<br><span class="text-amber-300 font-semibold">${T(ch.objective)}</span>`;
             }
+            if (game.player && game.state === 'paused') guideStoryInfo.innerHTML += `<div class="text-slate-400 mt-1">${T('{0} cisim yutuldu • en iyi kombo {1} • süre {2}', game.stats.eaten, game.stats.maxCombo, playTime())}</div>`;
             guideAchTitle.textContent = `🏆 ${T('Başarımlar')} (${ACHIEVEMENTS.filter(a => meta.ach[a.id]).length}/${ACHIEVEMENTS.length})`;
             guideAchList.innerHTML = ACHIEVEMENTS.map(a =>
                 `<div class="${meta.ach[a.id] ? 'text-amber-200' : 'text-slate-400'}">${meta.ach[a.id] ? '✅' : '🔒'} <strong>${T(a.name)}:</strong> ${T(a.desc)}</div>`).join('');
@@ -9733,7 +9720,7 @@
 
         function closeGuideModal() {
             guideModal.classList.add('hidden');
-            if (game.state === 'paused') game.state = 'playing';
+            afterClose();
         }
 
         function openPauseModal() {
@@ -9743,14 +9730,13 @@
             game.state = 'paused';
             clearInput();
             saveRun();
-            const m = Math.floor(game.time / 60), sec = Math.floor(game.time % 60);
-            pauseInfo.textContent = `${N(getStage(game.player.stage).name)} • ${T('{0} cisim yutuldu • en iyi kombo {1} • süre {2}', game.stats.eaten, game.stats.maxCombo, m + ':' + String(sec).padStart(2, '0'))}`;
-            pauseModal.classList.remove('hidden');
+            showPausePanel();
         }
 
         function closePauseModal() {
             pauseModal.classList.add('hidden');
-            if (game.state === 'paused') game.state = 'playing';
+            backToSettings = false;
+            afterClose();
         }
 
         function goToMenu() {
@@ -9902,8 +9888,6 @@
                 if (!g.seen && d < g.radius + span * 0.3 && game.introT <= 0) {
                     g.seen = true;
                     discover(g.stage);
-                    const r = realRatio(g.stage, p.stage);
-                    notify('🪐 ' + (r > 1 ? T('{0}: gerçekte senden {1} geniş', N(getStage(g.stage).name), formatTimes(r)) : T('{0} yakınından geçiyorsun', N(getStage(g.stage).name))));
                 }
                 // Hafif kütleçekim: yakın geçişte yolunu büker
                 if (d < g.radius * 2) {
@@ -10415,7 +10399,6 @@
             const kindOf = (t) => (t === 'terra' || t === 'eyeball' ? 'terra' : t);
             if (kindOf(curSt.type) !== kindOf(getStage(prevStage).type) && KIND_INFO[curSt.type] && !game.kinds[curSt.type]) {
                 game.kinds[curSt.type] = 1;
-                notify('✨ ' + T('Yeni tür: {0}', T(KIND_INFO[curSt.type][0])));
             }
             shockwaves.push({ x: p.x, y: p.y, r: prevRadius, maxR: prevRadius * 5, life: 0.7, maxLife: 0.7, color: curSt.c3 });
             for (let i = 0; i < 10; i++) {
@@ -10430,8 +10413,9 @@
             p.sprNext = {};
 
             SoundEngine.playEvolution();
-            game.evoToastTimer = 0;
             refreshPlanetInfoBar();
+            showFact();
+            if (!REDUCED_MOTION && evoToastEl.animate) evoToastEl.animate([{}, { boxShadow: '0 0 20px 3px rgba(253, 224, 71, 0.75)', borderColor: '#fde047' }, {}], 1300);
             Narrator.autoStage(p.stage);
             checkStoryProgress();
             saveTimer = 0;
@@ -10449,7 +10433,7 @@
             p.radius = st.radius;
             p.poly = makeShape(p.stage);
             p.morphTimer = 0;
-            if (game.evoToastTimer <= 0) refreshPlanetInfoBar();
+            refreshPlanetInfoBar();
         }
 
         // Tek temas tek hasar verir: kalkan ve kısa dokunulmazlık süresi burada denetlenir
@@ -11643,7 +11627,7 @@
             const d = SKY[id];
             if (d.start) d.start(sky);
             game.skySeen[id] = 1;
-            notify(d.icon + ' ' + T(sky.key || d.key), 5, true);
+            notify(d.icon + ' ' + T(sky.key || d.key), 3.6, true);
             Narrator.tellEvent(sky.say || 'olay-' + id);
         }
         function endSky() {
@@ -11703,14 +11687,7 @@
                 }
             }
 
-            if (game.storyTimer > 0) {
-                game.storyTimer -= dt;
-                if (game.storyTimer <= 0) storyBanner.classList.add('hidden');
-            }
-            if (game.evoToastTimer > 0) {
-                game.evoToastTimer -= dt;
-                if (game.evoToastTimer <= 0) refreshPlanetInfoBar();
-            }
+            if (goalT > 0 && (goalT -= dt) <= 0) showStoryChapter(game.storyIdx);
 
             if (p.morphTimer > 0) {
                 p.morphTimer = Math.max(0, p.morphTimer - dt);
@@ -11922,7 +11899,7 @@
                         } else {
                             shatter(b, gain);
                             if (b.radius > p.visualRadius * 0.3 && !game.told.has('olay-parca')) {
-                                if (!game.skySeen.parca) notify('💥 ' + T('Parçaladın! Parçalar yörüngeye girip sana katılacak'), 4.5);
+                                if (!game.skySeen.parca) notify('💥 ' + T('Parçaladın! Parçalar yörüngeye girip sana katılacak'), 3.5);
                                 game.skySeen.parca = 1;
                                 Narrator.tellEvent('olay-parca', 30000);
                             }
@@ -12292,7 +12269,7 @@
                     for (let k = 0; k < 100; k++) spawnBody(true);
                     spawnPersistentDebris(p.x + p.visualRadius * 3.2, p.y, p.visualRadius * 0.85, p.stage, 9, p.visualRadius * 2.5);
                     SoundEngine.playPulse();
-                    showEvoToast('🌀 ' + T('Solucan Deliği Sıçraması!'), T('Uzay-zaman köprüsünden geçerek yeni ve zengin bir galaksi sektörüne ulaştın.'), 3.4);
+                    notify('🌀 ' + T('Solucan Deliği Sıçraması!') + '\n' + T('Uzay-zaman köprüsünden geçerek yeni ve zengin bir galaksi sektörüne ulaştın.'), 4, true);
                     wormholes.splice(i, 1);
                     continue;
                 }
@@ -12832,6 +12809,8 @@
             const z = game.camera.zoom;
             return [W * 0.5 + (x - game.camera.x) * z, H * 0.5 + (y - game.camera.y) * z];
         }
+        // Tuvaldeki adlar üst şeridin ve yazı kutusunun altına girmesin
+        const underHud = (x, y) => y < hudAlt + 14 || (y < hudAlt + 95 && x < W * 0.8 && (notifyTimer > 0 || factT > 0));
         function drawScreenHints() {
             ctx.save();
             ctx.textAlign = 'center';
@@ -12870,7 +12849,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
                     }
                     const ly = y - b.radius * game.camera.zoom - 10;
                     // Üst üste binecek ismi yazma, en yakındaki öncelikli
-                    if (placed.some(q => Math.abs(q[0] - x) < 165 && Math.abs(q[1] - ly) < 15)) continue;
+                    if (underHud(x, ly) || placed.some(q => Math.abs(q[0] - x) < 165 && Math.abs(q[1] - ly) < 15)) continue;
                     placed.push([x, ly]);
                     ctx.globalAlpha = Math.min(0.9, (1 - Math.max(0, d) / lim) * 2);
                     ctx.strokeText(b.label, x, ly);
@@ -12878,12 +12857,12 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
                     ctx.fillText(b.label, x, ly);
                 }
             }
-            // Devlerin adı ve gerçek boyu
-            for (const g of giants) {
+            // Devlerin adı, gerçek boyu ve senden kaç kat büyük olduğu
+            if (meta.labels) for (const g of giants) {
                 const [x, y] = toScreen(g.x, g.y);
                 const r = g.radius * game.camera.zoom;
                 const ly = y + r + 16;
-                if (x < -r * 0.4 || x > W + r * 0.4 || ly < 170 || ly > H - 90) continue;
+                if (x < -r * 0.4 || x > W + r * 0.4 || underHud(x, ly - 14) || ly > H - 90) continue;
                 const st = getStage(g.stage);
                 const lx = Math.max(80, Math.min(W - 80, x));
                 ctx.globalAlpha = 0.85;
@@ -12896,9 +12875,16 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
                 ctx.fillText(label, lx, ly);
                 if (g.rogue) continue;
                 ctx.font = '500 11px -apple-system, "Segoe UI", sans-serif';
-                ctx.strokeText(st.kmText || (st.kmText = formatKm(st.km)), lx, ly + 15);
+                if (g.sizeFor !== game.player.stage + lang) {
+                    g.sizeFor = game.player.stage + lang;
+                    const rr = realRatio(g.stage, game.player.stage);
+                    g.size = formatKm(st.km) + (rr > 1.15 ? ' • ' + T('{0} büyük', formatTimes(rr)) : '');
+                    g.sizeW = ctx.measureText(g.size).width / 2 + 8;
+                }
+                const sx = Math.max(g.sizeW, Math.min(W - g.sizeW, x));
+                ctx.strokeText(g.size, sx, ly + 15);
                 ctx.fillStyle = '#94a3b8';
-                ctx.fillText(st.kmText || (st.kmText = formatKm(st.km)), lx, ly + 15);
+                ctx.fillText(g.size, sx, ly + 15);
             }
             ctx.globalAlpha = 0.9;
             const pointer = (x, y, color) => {
@@ -13289,34 +13275,34 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
             const cx = W * 0.5, cy = H * 0.5;
             for (const cg of collisionGlows) {
                 const k = cg.life / cg.maxLife;
-                const ex = cx + Math.cos(cg.angle) * (W * 0.46);
-                const ey = cy + Math.sin(cg.angle) * (H * 0.46);
+                const ex = cx + Math.cos(cg.angle) * (W * 0.5);
+                const ey = cy + Math.sin(cg.angle) * (H * 0.5);
                 ctx.save();
-                const er = Math.min(W, H) * 0.26;
+                const er = Math.min(W, H) * 0.2;
                 ctx.globalAlpha = k;
                 ctx.drawImage(glowStamp('edge', [[0, 'rgba(251,146,60,0.34)'], [1, 'rgba(251,146,60,0)']]), ex - er, ey - er, er * 2, er * 2);
                 ctx.restore();
             }
         }
 
-        let radarTop = 58, radarTopAge = 0;
+        let radarX = 0, radarY = 0, hudAlt = 60, hudAge = 0;
         function drawRadar() {
             const p = game.player;
-            if (!p) return;
-            const r = 30;
             // Konum ölçümü pahalıdır, yarım saniyede bir yenilenir
-            if (radarTopAge-- <= 0) {
-                radarTopAge = 30;
-                const b = evoToastEl.getBoundingClientRect().bottom;
-                radarTop = b > 0 ? b + 8 : 58;
+            if (hudAge-- <= 0) {
+                hudAge = 30;
+                if (window.innerWidth !== W || window.innerHeight !== H) resizeCanvas(); // iPhone ekran boyunu geç tamamlayabilir
+                const q = radarYeri.getBoundingClientRect();
+                hudAlt = openCoreBtn.getBoundingClientRect().bottom;
+                radarX = q.left + q.width / 2;
+                radarY = q.top + q.height / 2;
             }
-            const topAnchor = radarTop;
-            const cx = W - r - 12;
-            const cy = topAnchor + r;
+            if (!p || !meta.radar || game.state !== 'playing') return;
+            const r = 24, cx = radarX, cy = radarY;
             const radarRange = (Math.hypot(W, H) / computeBaseZoom()) * 1.5;
 
             ctx.save();
-            ctx.fillStyle = 'rgba(8, 13, 28, 0.72)';
+            ctx.fillStyle = 'rgba(8, 13, 28, 0.5)';
             ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -13341,10 +13327,10 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
                 const dy = (b.y - p.y) / radarRange * r;
                 if (dx * dx + dy * dy > (r - 3) * (r - 3)) continue;
                 const bst = getStage(b.stage);
-                ctx.fillStyle = bst.type === 'blackhole' ? '#a855f7'
-                    : (canPlayerEat(b) ? '#38bdf8' : '#f87171');
+                const eat = canPlayerEat(b); // yutulabilenler silik, tehlikeliler belirgin
+                ctx.fillStyle = bst.type === 'blackhole' ? '#a855f7' : eat ? 'rgba(56, 189, 248, 0.6)' : '#f87171';
                 ctx.beginPath();
-                ctx.arc(cx + dx, cy + dy, bst.type === 'blackhole' ? 2.4 : 1.5, 0, Math.PI * 2);
+                ctx.arc(cx + dx, cy + dy, bst.type === 'blackhole' ? 2.4 : eat ? 0.95 : 1.5, 0, Math.PI * 2);
                 ctx.fill();
             }
 
@@ -13384,7 +13370,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
         }
 
         function drawDynamicJoystick() {
-            if (!input.joyActive) return;
+            if (!input.joyActive || (pinch && pinch.from)) return;
             ctx.save();
             ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
             ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
@@ -13543,7 +13529,9 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
         // =====================================================================
         // 13. KULLANICI GİRİŞLERİ (SERBEST JOYSTICK + GEZEGENE TIKLAMA + KLAVYE)
         // =====================================================================
+        let pinch = null;
         function clearInput() {
+            pinch = null;
             input.keys = {};
             input.joyActive = false;
             input.joyId = null;
@@ -13558,8 +13546,8 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
             input.joyId = id;
             input.joyOriginX = x;
             input.joyOriginY = y;
-            input.joyCurrX = x;
-            input.joyCurrY = y;
+            input.joyCurrX = input.rawX = x;
+            input.joyCurrY = input.rawY = y;
             input.dirX = 0;
             input.dirY = 0;
             input.tapStartTime = performance.now();
@@ -13603,31 +13591,61 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
             }
         }
 
+        const dropJoy = () => {
+            input.joyActive = false;
+            input.joyId = null;
+            input.dirX = 0;
+            input.dirY = 0;
+        };
+        // İki parmakla yakınlaştırma: ikinci parmak da boş alandaysa ve aralık belirgin değişirse başlar
+        const pinchGap = () => Math.max(20, Math.hypot(pinch.x - input.rawX, pinch.y - input.rawY));
         canvas.addEventListener('pointerdown', (e) => {
             if (game.state !== 'playing') return;
             SoundEngine.init();
-            if (!input.joyActive) {
-                startJoy(e.pointerId, e.clientX, e.clientY);
+            if (!input.joyActive) startJoy(e.pointerId, e.clientX, e.clientY);
+            else if (!pinch) {
+                pinch = { id: e.pointerId, x: e.clientX, y: e.clientY, from: 0 };
+                pinch.gap = pinchGap();
             }
         });
         window.addEventListener('pointermove', (e) => {
-            if (input.joyActive && e.pointerId === input.joyId) {
-                moveJoy(e.clientX, e.clientY);
+            const joy = input.joyActive && e.pointerId === input.joyId;
+            if (joy) {
+                input.rawX = e.clientX;
+                input.rawY = e.clientY;
+            } else if (pinch && e.pointerId === pinch.id) {
+                pinch.x = e.clientX;
+                pinch.y = e.clientY;
+            } else return;
+            if (pinch) {
+                const gap = pinchGap();
+                if (!pinch.from && Math.abs(gap - pinch.gap) > 24) {
+                    pinch.from = game.userZoomMult;
+                    pinch.gap = gap;
+                    input.dirX = input.dirY = 0;
+                }
+                if (pinch.from) return setZoom(pinch.from * gap / pinch.gap);
             }
+            if (joy) moveJoy(e.clientX, e.clientY);
         });
-        window.addEventListener('pointerup', (e) => {
-            if (input.joyActive && e.pointerId === input.joyId) {
-                endJoy(e.clientX, e.clientY);
+        const liftFinger = (e) => {
+            const joy = input.joyActive && e.pointerId === input.joyId;
+            if (pinch && (joy || e.pointerId === pinch.id)) {
+                const zoomed = pinch.from;
+                pinch = null;
+                if (zoomed) {
+                    if (joy) return dropJoy();
+                    startJoy(input.joyId, input.rawX, input.rawY); // kalan parmak yön vermeyi sürdürür
+                    input.tapStartTime = -1e9;                     // ve kalkınca dokunma sayılmaz
+                    return;
+                }
             }
-        });
-        window.addEventListener('pointercancel', (e) => {
-            if (input.joyActive && e.pointerId === input.joyId) {
-                input.joyActive = false;
-                input.joyId = null;
-                input.dirX = 0;
-                input.dirY = 0;
-            }
-        });
+            if (!joy) return;
+            if (e.type === 'pointercancel') dropJoy();
+            else endJoy(e.clientX, e.clientY);
+        };
+        window.addEventListener('pointerup', liftFinger);
+        window.addEventListener('pointercancel', liftFinger);
 
         window.addEventListener('keydown', (e) => {
             if (e.code === 'Escape' || e.code === 'KeyP') {
@@ -13669,7 +13687,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
         canvas.addEventListener('wheel', (e) => {
             e.preventDefault();
             const k = Math.exp(-e.deltaY * 0.0012);
-            game.userZoomMult = Math.max(0.45, Math.min(2.2, game.userZoomMult * k));
+            setZoom(game.userZoomMult * k);
         }, { passive: false });
 
         function beginPlay(save) {
@@ -13690,7 +13708,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
         pauseBtn.addEventListener('click', openPauseModal);
         resumeBtn.addEventListener('click', closePauseModal);
         toMenuBtn.addEventListener('click', goToMenu);
-        $id('atlasBtn').addEventListener('click', openAtlas);
+        $id('atlasBtn').addEventListener('click', fromSettings(openAtlas));
         $id('menuAtlasBtn').addEventListener('click', openAtlas);
         $id('closeAtlasBtn').addEventListener('click', () => closeSheet(atlasModal));
         $id('closeCardBtn').addEventListener('click', () => closeSheet(cardModal));
@@ -13713,7 +13731,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
             langSelect.appendChild(o);
         }
         $id('menuLangBtn').addEventListener('click', openLang);
-        $id('pauseLangBtn').addEventListener('click', openLang);
+        $id('pauseLangBtn').addEventListener('click', fromSettings(openLang));
         $id('closeLangBtn').addEventListener('click', () => closeSheet(langModal));
         langSelect.addEventListener('change', () => {
             Narrator.stop();
@@ -13745,29 +13763,35 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
         if (Narrator.synth && Narrator.synth.addEventListener) Narrator.synth.addEventListener('voiceschanged', () => { if (!langModal.classList.contains('hidden')) fillVoices(); });
         if (!meta.voices || typeof meta.voices !== 'object') meta.voices = {};
         showNarr();
-        const labelBtn = $id('labelBtn');
-        const showLabelState = () => { labelBtn.textContent = '🏷️ ' + (meta.labels ? T('Gezegen adları: Açık') : T('Gezegen adları: Kapalı')); };
         labelBtn.addEventListener('click', () => {
             meta.labels = !meta.labels;
             saveMeta();
-            showLabelState();
+            idleFrame = 0;
+            showSettings();
         });
-        showLabelState();
+        radarBtn.addEventListener('click', () => {
+            meta.radar = !meta.radar;
+            saveMeta();
+            showSettings();
+        });
+        factBtn.addEventListener('click', () => {
+            meta.texts = !textsOn();
+            saveMeta();
+            showFact(); // açınca şu anki dünyanınki hemen görünsün, kapatınca gitsin
+            showSettings();
+        });
+        $id('closePauseBtn').addEventListener('click', closePauseModal);
+        $id('settingsCoreBtn').addEventListener('click', fromSettings(openCoreModal));
         openCoreBtn.addEventListener('click', openCoreModal);
         closeCoreBtn.addEventListener('click', closeCoreModal);
-        guideBtn.addEventListener('click', openGuideModal);
+        guideBtn.addEventListener('click', fromSettings(openGuideModal));
         menuGuideBtn.addEventListener('click', openGuideModal);
         closeGuideBtn.addEventListener('click', closeGuideModal);
         soundBtn.addEventListener('click', () => SoundEngine.toggle());
         menuSoundBtn.addEventListener('click', () => SoundEngine.toggle());
-        closeStoryBanner.addEventListener('click', () => storyBanner.classList.add('hidden'));
 
-        zoomInBtn.addEventListener('click', () => {
-            game.userZoomMult = Math.min(2.2, game.userZoomMult * 1.2);
-        });
-        zoomOutBtn.addEventListener('click', () => {
-            game.userZoomMult = Math.max(0.45, game.userZoomMult / 1.2);
-        });
+        zoomInBtn.addEventListener('click', () => setZoom(game.userZoomMult * 1.2));
+        zoomOutBtn.addEventListener('click', () => setZoom(game.userZoomMult / 1.2));
 
         // pointerdown: joystick parmağı ekrandayken ikinci parmakta "click" oluşmaz
         pulseBtn.addEventListener('pointerdown', (e) => {
@@ -13807,7 +13831,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
         // 14. ANA OYUN DÖNGÜSÜ
         // =====================================================================
         let lastTs = performance.now();
-        let idleFrame = 0;
+        let idleFrame = 0, hudOn = true;
         let slowSum = 0, slowCount = 0;
         function tuneQuality(raw) {
             if (raw > 400) return; // sekme değişimi vb.
@@ -13834,6 +13858,11 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
 
             const raw = ts - prevTs;
             drawCard(dt);
+            if (hudOn !== (game.state === 'playing')) {
+                hudOn = !hudOn;
+                hudLayer.classList.toggle('sakla', !hudOn);
+                idleFrame = 0;
+            }
             if (game.state === 'menu') {
                 renderMenuScene(dt);
             } else if (game.state === 'playing') {
