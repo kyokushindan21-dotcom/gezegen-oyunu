@@ -28,14 +28,19 @@ Oyun sırasında ekranda yalnızca ad şeridi, KP, ⚙, küçük radar ve iki ha
 - Gerçek eksen eğikliği, halka, renk ve şekiller (uzak ötegezegenlerin yüzeyi tahminidir)
 - 6 dil: Türkçe, İngilizce, Japonca, Almanca, İspanyolca, Fransızca
 - Sesli anlatıcı: Türkçede bütün cisimler ve sorular kayıtlı masalcı sesiyle (VoxCPM2 ile üretildi, Apache-2.0); öbür dillerde çoğunlukla cihazın kendi sesiyle
-- Gerçekçi çarpışma: küçük cisimler parçalanır, parçaları yörüngeye girip gezegene katılır
-- 12 gök olayı: göktaşı yağmuru, dev kuyrukluyıldız, güneş fırtınası ve kutup ışıkları, süpernova, bulutsu, kütleçekim dalgası, tutulma, pulsar, başıboş gezegen, uzay araçları ve diğerleri
+- Gerçekçi çarpışma: küçük cisimler parçalanır, parçaları yörüngeye girip gezegene katılır. Düşman ya da savaş yok
+- 33 gök olayı: güneş parçaları, yıldız kümesi, birleşen kara delikler, kilonova, parçalanan yıldız, gökada çarpışması, Einstein halkası, kozmik ağ, Ay'ın doğumu, İo'nun yanardağları, Enceladus'un gayzerleri ve diğerleri. Büyüdükçe yenileri açılır, görülenler ara ara geri döner
+- Yoldan geçen 7 gerçek uzay aracı: Voyager 1, Hubble, James Webb, Cassini, New Horizons, Parker ve Uluslararası Uzay İstasyonu
+- Olay defteri: görülen olaylar birikir, yolculuklar arasında silinmez
+- Günün görevleri: her gün üç yeni görev ve gün serisi
+- Kara delikte ışığın bükülmesi, gökada çarpışması, mercek ve kozmik ağ gerçek denklemlerle hesaplanır
+- Devlerin çevresinde gerçek uyduları, gerçek boy oranıyla döner
 - Büyüme hızı hikayelere göre ayarlanır, anlatım hep o anki dünyayı anlatır
 - Keşif atlası, bilgi kartları ve 32 bilgi sorusu
 - Kütleçekim sapanı ve yan görevler
 - 6 geliştirme, 4 geçici güçlendirme ve kombo sistemi
-- 60, 120, 180 ve 240. aşamalarda filo amiralleri
-- 18 başarım, rekor ve otomatik kayıt (kayıt yalnızca o tarayıcıda durur)
+- 60, 120, 180 ve 240. aşamalarda büyük anlar: çok özel gök olayları ve bol KP
+- 22 başarım, rekor ve otomatik kayıt (kayıt yalnızca o tarayıcıda durur)
 
 ## Telefona ekleme
 
