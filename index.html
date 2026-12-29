@@ -1433,7 +1433,7 @@
     <div id="startOverlay" class="fixed inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/45">
         <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border border-indigo-400/25">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-semibold mb-3">
-                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v16.0 • <span id="menuStageCount">264</span> AŞAMA
+                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v16.1 • <span id="menuStageCount">264</span> AŞAMA
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-200 bg-clip-text text-transparent">
                 KOZMİK EVRİM
@@ -1770,7 +1770,7 @@
             "İlk Kıvılcım",
             "DALGA",
             "İTKİ",
-            "TEKİLLİK GÜNLÜĞÜ • v16.0 •",
+            "TEKİLLİK GÜNLÜĞÜ • v16.1 •",
             "AŞAMA",
             "KOZMİK EVRİM",
             "Bir kozmik toz zerresinden kendi ekseninde dönen gerçekçi dünyalara, yıldızlara ve zamanı büken kara deliklere evril. Gezegenine dokunup çekirdeğini geliştir, uzaylı filolarına meydan oku.",
@@ -2463,7 +2463,7 @@
             "First Spark",
             "WAVE",
             "BOOST",
-            "SINGULARITY LOG • v16.0 •",
+            "SINGULARITY LOG • v16.1 •",
             "STAGES",
             "COSMIC EVOLUTION",
             "Grow from a speck of cosmic dust into realistic spinning worlds, stars and black holes that bend time. Tap your planet to upgrade its core and take on alien fleets.",
@@ -3155,7 +3155,7 @@
             "最初の火花",
             "波動",
             "加速",
-            "特異点の記録 • v16.0 •",
+            "特異点の記録 • v16.1 •",
             "段階",
             "宇宙進化",
             "小さな宇宙のちりから、自転するリアルな惑星、恒星、そして時間をゆがめるブラックホールへと進化しよう。自分の惑星をタップしてコアを強化し、宇宙人の艦隊に立ち向かおう。",
@@ -3847,7 +3847,7 @@
             "Der erste Funke",
             "WELLE",
             "SCHUB",
-            "LOGBUCH DER SINGULARITÄT • v16.0 •",
+            "LOGBUCH DER SINGULARITÄT • v16.1 •",
             "STUFEN",
             "KOSMISCHE EVOLUTION",
             "Werde vom kosmischen Staubkorn zu realistischen Welten, zu Sternen und zu Schwarzen Löchern, die die Zeit krümmen. Tippe auf deinen Planeten, um den Kern zu verbessern, und stelle dich fremden Flotten.",
@@ -4539,7 +4539,7 @@
             "La primera chispa",
             "ONDA",
             "IMPULSO",
-            "DIARIO DE LA SINGULARIDAD • v16.0 •",
+            "DIARIO DE LA SINGULARIDAD • v16.1 •",
             "ETAPAS",
             "EVOLUCIÓN CÓSMICA",
             "Pasa de mota de polvo cósmico a mundos realistas, estrellas y agujeros negros que curvan el tiempo. Toca tu planeta para mejorar su núcleo y desafía a las flotas alienígenas.",
@@ -5231,7 +5231,7 @@
             "La première étincelle",
             "ONDE",
             "ÉLAN",
-            "JOURNAL DE LA SINGULARITÉ • v16.0 •",
+            "JOURNAL DE LA SINGULARITÉ • v16.1 •",
             "ÉTAPES",
             "ÉVOLUTION COSMIQUE",
             "Pars d'un grain de poussière cosmique et deviens un monde réaliste, une étoile, puis un trou noir qui courbe le temps. Touche ta planète pour améliorer son noyau et défie les flottes extraterrestres.",
@@ -8320,6 +8320,8 @@
             game.upgrades = newUpgrades();
             game.stats = newStats();
             game.kinds = {};
+            game.spoken = new Set(); // bu yolculukta anlatılan cisimler
+            game.told = new Set(); // bu yolculukta duyulan hikayeler
             game.powers = { shield: 0, magnet: 0, double: 0, freeze: 0 };
             game.combo = 0;
             game.comboTimer = 0;
@@ -8380,7 +8382,8 @@
             if (!p || (game.state !== 'playing' && game.state !== 'paused')) return;
             writeStore(SAVE_KEY, {
                 stage: p.stage, mass: p.mass, moons: p.moons.length, kp: game.kp, storyIdx: game.storyIdx,
-                upgrades: game.upgrades, stats: game.stats, bossIdx: game.bossIdx, reviveUsed: game.reviveUsed, time: game.time
+                upgrades: game.upgrades, stats: game.stats, bossIdx: game.bossIdx, reviveUsed: game.reviveUsed, time: game.time,
+                spoken: [...game.spoken], told: [...game.told]
             });
             updateRecords();
         }
@@ -8404,6 +8407,9 @@
             game.bossIdx = Math.min(BOSSES.length, Math.floor(num(d.bossIdx)));
             game.reviveUsed = !!d.reviveUsed;
             game.time = num(d.time);
+            // Eski kayıtlarda bu bilgi yok: geçilmiş aşamalar anlatılmış sayılır
+            game.spoken = new Set(Array.isArray(d.spoken) ? d.spoken.filter(Number.isInteger) : Array.from({ length: p.stage }, (_, i) => i));
+            game.told = new Set(Array.isArray(d.told) ? d.told.filter(f => typeof f === 'string') : []);
             UPGRADE_DEFS.forEach((u) => {
                 game.upgrades[u.key] = Math.min(u.max, Math.floor(num(d.upgrades && d.upgrades[u.key])));
             });
@@ -8644,8 +8650,8 @@
         // ---------------------------------------------------------------------
         // Önceden kaydedilmiş doğal anlatımlar: ses/<dil>/<ad>.mp3 (Türkçe: VoxCPM2, Apache-2.0; Japonca ve İngilizce: Chatterbox, MIT)
         // Türkçede her cismin kaydı var; bazıları iki parça: önce adı, sonra ortak hikayesi
-        const RECORDED_TR = {"Kozmik Toz":["kozmik-toz"],"Silikat Çakılı":["silikat-cakili"],"Karbonlu Kondrit":["karbonlu-kondrit"],"Demir Göktaşı":["demir-goktasi"],"Buzul Parçası":["buzul-parcasi"],"Dimorphos":["dimorphos"],"Oumuamua (Yıldızlararası)":["oumuamua-yildizlararasi"],"Itokawa":["itokawa"],"Apophis 99942":["apophis-99942"],"Bennu Asteroiti":["bennu-asteroiti"],"Didymos":["didymos"],"2I/Borisov":["2i-borisov"],"Ryugu":["ryugu"],"Shoemaker-Levy 9":["shoemaker-levy-9"],"67P/Churyumov":["67p-churyumov"],"NEOWISE":["neowise"],"Halley Kuyrukluyıldızı":["halley-kuyrukluyildizi"],"Gaspra 951":["gaspra-951"],"Deimos":["deimos"],"Eros 433":["eros-433"],"Arrokoth (Ultima Thule)":["arrokoth-ultima-thule"],"Phobos":["phobos"],"Ida 243":["ida-243"],"Hale-Bopp":["hale-bopp"],"Lutetia 21":["lutetia-21"],"Amalthea":["amalthea"],"Phoebe":["phoebe"],"Psyche 16 (Metal)":["psyche-16-metal"],"Hyperion":["hyperion"],"Nereid":["nereid"],"Mimas (Ölüm Yıldızı)":["mimas-olum-yildizi"],"Proteus":["proteus"],"Hygiea 10":["hygiea-10"],"Miranda":["miranda"],"Enceladus":["enceladus"],"Pallas 2":["pallas-2"],"Vesta 4":["vesta-4"],"Varuna":["varuna"],"Ixion":["ixion"],"Salacia":["salacia"],"Sedna":["sedna"],"Orcus":["orcus"],"Ceres":["ceres"],"Tethys":["tethys"],"Quaoar":["quaoar"],"Dione":["dione"],"Ariel":["ariel"],"Umbriel":["umbriel"],"Charon":["charon"],"Gonggong":["gonggong"],"Makemake":["makemake"],"Iapetus (İki Yüzlü)":["iapetus-iki-yuzlu"],"Oberon":["oberon"],"Rhea":["rhea"],"Haumea":["haumea"],"Titania":["titania"],"Eris":["eris"],"Plüton":["pluton"],"Triton":["triton"],"Europa":["europa"],"Ay (Luna)":["ay-luna"],"İo (Volkanik)":["io-volkanik"],"Kepler-37b":["ad-kepler-37b","ortak-kepler"],"Draugr (Pulsar Gezegeni)":["draugr-pulsar-gezegeni"],"Callisto":["callisto"],"Merkür":["merkur"],"Titan":["titan"],"Kepler-444b":["ad-kepler-444b","ortak-kepler"],"Ganymede":["ganymede"],"Kepler-444c":["ad-kepler-444c","ortak-kepler"],"Kepler-444d":["ad-kepler-444d","ortak-kepler"],"Kepler-444e":["ad-kepler-444e","ortak-kepler"],"Proxima Centauri d":["ad-proxima-centauri-d","ortak-yakin"],"TRAPPIST-1h":["ad-trappist-1h","ortak-trappist"],"Kepler-444f":["ad-kepler-444f","ortak-kepler"],"TRAPPIST-1d":["ad-trappist-1d","ortak-trappist"],"YZ Ceti b":["ad-yz-ceti-b","ortak-yzceti"],"TRAPPIST-1e":["trappist-1e"],"Venüs":["venus"],"TOI-700 e":["ad-toi-700-e","ortak-tess"],"Dünya (Terra)":["dunya-terra"],"Proxima Centauri b":["proxima-centauri-b"],"Teegarden c":["ad-teegarden-c","ortak-teegarden"],"YZ Ceti d":["ad-yz-ceti-d","ortak-yzceti"],"GJ 1002 b":["ad-gj-1002-b","ortak-yakin"],"TRAPPIST-1f":["ad-trappist-1f","ortak-trappist"],"YZ Ceti c":["ad-yz-ceti-c","ortak-yzceti"],"Teegarden b":["ad-teegarden-b","ortak-teegarden"],"Kepler-1649c":["ad-kepler-1649c","ortak-kepler"],"TOI-700 d":["ad-toi-700-d","ortak-tess"],"Wolf 1069 b":["ad-wolf-1069-b","ortak-kilitli"],"TRAPPIST-1c":["ad-trappist-1c","ortak-trappist"],"GJ 1002 c":["ad-gj-1002-c","ortak-yakin"],"Ross 128 b":["ad-ross-128-b","ortak-yasanabilir"],"TRAPPIST-1b":["ad-trappist-1b","ortak-trappist"],"GJ 887 e (2026)":["ad-gj-887-e-2026","ortak-yakin"],"TRAPPIST-1g":["ad-trappist-1g","ortak-trappist"],"GJ 1061 d":["ad-gj-1061-d","ortak-yakin"],"Kepler-186f":["kepler-186f"],"GJ 1132 b":["ad-gj-1132-b","ortak-yakin"],"Kepler-78b":["ortak-kepler"],"LHS 3844 b":["ad-lhs-3844-b","ortak-tess"],"TOI-406 b (2024)":["ad-toi-406-b-2024","ortak-tess"],"Kepler-442b":["kepler-442b"],"Kepler-1229b":["ad-kepler-1229b","ortak-kepler"],"Kepler-62f":["ortak-kepler"],"TOI-561 b":["ad-toi-561-b","ortak-tess"],"Kepler-10b":["ad-kepler-10b","ortak-kepler"],"Gliese 581 g":["ad-gliese-581-g","ortak-yakin"],"Poltergeist (Pulsar)":["poltergeist-pulsar"],"Phobetor (Pulsar)":["phobetor-pulsar"],"Kepler-36b":["ad-kepler-36b","ortak-kepler"],"Luyten b":["ad-luyten-b","ortak-yasanabilir"],"K2-141b (Kaya Yağmuru)":["k2-141b-kaya-yagmuru"],"Kepler-138 d":["ad-kepler-138-d","ortak-kepler"],"Kepler-296e":["ad-kepler-296e","ortak-kepler"],"TOI-715 b":["ad-toi-715-b","ortak-tess"],"HD 219134 b":["ad-hd-219134-b","ortak-isik"],"CoRoT-7b (Lav Okyanusu)":["corot-7b-lav-okyanusu"],"Kapteyn b":["ad-kapteyn-b","ortak-yakin"],"Kepler-62e":["ad-kepler-62e","ortak-kepler"],"Kepler-452b":["kepler-452b"],"Wolf 1061c":["ad-wolf-1061c","ortak-yasanabilir"],"TOI-1452 b (Su Dünyası)":["toi-1452-b-su-dunyasi"],"LHS 1140 b":["ad-lhs-1140-b","ortak-kilitli"],"TOI-2285 b":["ad-toi-2285-b","ortak-tess"],"Gliese 667Cc":["ad-gliese-667cc","ortak-yakin"],"Tau Ceti e":["ad-tau-ceti-e","ortak-tauceti"],"HD 85512 b":["ad-hd-85512-b","ortak-isik"],"Kepler-11b":["ad-kepler-11b","ortak-kepler"],"Tau Ceti f":["ad-tau-ceti-f","ortak-tauceti"],"Kepler-283c":["ad-kepler-283c","ortak-kepler"],"55 Cancri e (Janssen)":["55-cancri-e-janssen"],"TOI-406 c (2024)":["ad-toi-406-c-2024","ortak-tess"],"Kepler-22b":["kepler-22b"],"HD 97658 b":["ad-hd-97658-b","ortak-isik"],"TOI-270 d":["ad-toi-270-d","ortak-tess"],"OGLE-2005-BLG-390Lb":["ogle-2005-blg-390lb"],"GJ 357 d":["ad-gj-357-d","ortak-yakin"],"Gliese 180 c":["ad-gliese-180-c","ortak-yakin"],"Kepler-11f":["ad-kepler-11f","ortak-kepler"],"HD 40307 g":["ad-hd-40307-g","ortak-isik"],"K2-18 b (Hycean)":["k2-18-b-hycean"],"GJ 1214 b (Okyanusya)":["gj-1214-b-okyanusya"],"Kepler-11c":["ad-kepler-11c","ortak-kepler"],"Kepler-11d":["ad-kepler-11d","ortak-kepler"],"Dulcinea (Mu Arae c)":["ortak-gazdevi"],"TOI-849 b (Çıplak Çekirdek)":["toi-849-b-ciplak-cekirdek"],"Kepler-36c":["ad-kepler-36c","ortak-kepler"],"Neptün":["neptun"],"Uranüs":["uranus"],"GJ 436 b (Yanan Buz)":["gj-436-b-yanan-buz"],"Kepler-11e":["ad-kepler-11e","ortak-kepler"],"HAT-P-11 b":["ad-hat-p-11-b","ortak-isik"],"GJ 3470 b":["ad-gj-3470-b","ortak-yakin"],"LTT 9779 b (Ayna Dünya)":["ltt-9779-b-ayna-dunya"],"DS Tucanae Ab (2026)":["ad-ds-tucanae-ab-2026","ortak-gazdevi"],"HAT-P-26 b":["ad-hat-p-26-b","ortak-isik"],"Kepler-51 b":["ad-kepler-51-b","ortak-kepler"],"Harriot (55 Cancri f)":["ad-harriot-55-cancri-f","ortak-gazdevi"],"Smertrios (HD 149026b)":["ortak-gazdevi"],"Kepler-16 b (Tatooine)":["kepler-16-b-tatooine"],"Brahe (55 Cancri c)":["ad-brahe-55-cancri-c","ortak-gazdevi"],"Kepler-51 c":["ad-kepler-51-c","ortak-kepler"],"Satürn":["saturn"],"Kepler-51 d":["ad-kepler-51-d","ortak-kepler"],"WD 1856 b (2026 JWST)":["wd-1856-b-2026-jwst"],"WASP-107 b (Pamuk Dev)":["wasp-107-b-pamuk-dev"],"GJ 504 b (Pembe Dev)":["gj-504-b-pembe-dev"],"Jüpiter":["jupiter"],"J1407 b (Süper Halka)":["j1407-b-super-halka"],"TIC 172900988 b":["ad-tic-172900988-b","ortak-gazdevi"],"Gliese 229 B (Kahverengi Cüce)":["gliese-229-b-kahverengi-cuce"],"WASP-43 b":["ad-wasp-43-b","ortak-sicakdev"],"TOI-3757 b (Marshmallow)":["toi-3757-b-marshmallow"],"Hypatia (Iota Dra b)":["ad-hypatia-iota-dra-b","ortak-gazdevi"],"Arion (18 Del b)":["ad-arion-18-del-b","ortak-gazdevi"],"Amateru (Eps Tau b)":["ortak-gazdevi"],"Meztli (HD 104985b)":["ad-meztli-hd-104985b","ortak-gazdevi"],"Tadmor (Gamma Cep b)":["ad-tadmor-gamma-cep-b","ortak-gazdevi"],"Spe (14 And b)":["ad-spe-14-and-b","ortak-gazdevi"],"Arkas (41 Lyn b)":["ad-arkas-41-lyn-b","ortak-gazdevi"],"Lipperhey (55 Cancri d)":["ad-lipperhey-55-cancri-d","ortak-gazdevi"],"Rocinante (Mu Arae d)":["ad-rocinante-mu-arae-d","ortak-gazdevi"],"HR 8799 e":["ad-hr-8799-e","ortak-foto"],"TOI-4201 b":["ad-toi-4201-b","ortak-tess"],"Majriti (Ups And d)":["ad-majriti-ups-and-d","ortak-gazdevi"],"Thestias (Pollux b)":["ad-thestias-pollux-b","ortak-gazdevi"],"WASP-96 b":["ad-wasp-96-b","ortak-sicakdev"],"Sancho (Mu Arae e)":["ad-sancho-mu-arae-e","ortak-gazdevi"],"HR 8799 b":["ad-hr-8799-b","ortak-foto"],"HR 8799 c":["ad-hr-8799-c","ortak-foto"],"Quijote (Mu Arae b)":["ad-quijote-mu-arae-b","ortak-gazdevi"],"HR 8799 d":["ad-hr-8799-d","ortak-foto"],"TrES-2b (Karanlık Dev)":["tres-2b-karanlik-dev"],"Samh (Ups And c)":["ad-samh-ups-and-c","ortak-gazdevi"],"Aegir (Eps Eri b)":["ad-aegir-eps-eri-b","ortak-gazdevi"],"WASP-18 b":["ad-wasp-18-b","ortak-sicakdev"],"Galileo (55 Cancri b)":["ad-galileo-55-cancri-b","ortak-gazdevi"],"Saffar (Ups And b)":["ad-saffar-ups-and-b","ortak-gazdevi"],"Dimidium (51 Pegasi b)":["dimidium-51-pegasi-b"],"WASP-39 b":["ad-wasp-39-b","ortak-sicakdev"],"Teide 1 (Alt-Yıldız)":["teide-1-alt-yildiz"],"HD 209458 b (Osiris)":["hd-209458-b-osiris"],"Beta Pictoris b":["beta-pictoris-b"],"Kepler-7 b":["ad-kepler-7-b","ortak-kepler"],"WASP-121 b":["ad-wasp-121-b","ortak-sicakdev"],"WASP-76 b (Demir Yağmuru)":["wasp-76-b-demir-yagmuru"],"WASP-17 b":["ad-wasp-17-b","ortak-sicakdev"],"KELT-9 b (En Sıcak Dev)":["kelt-9-b-en-sicak-dev"],"WASP-12 b (Yutulan Dev)":["wasp-12-b-yutulan-dev"],"HD 100546 b (Genç Dev)":["hd-100546-b-genc-dev"],"EBLM J0555-57Ab":["eblm-j0555-57ab"],"TRAPPIST-1 Yıldızı":["trappist-1-yildizi"],"Wolf 359":["wolf-359"],"Proxima Centauri":["proxima-centauri"],"Barnard Yıldızı":["barnard-yildizi"],"Luyten Yıldızı":["luyten-yildizi"],"61 Cygni A":["61-cygni-a"],"Epsilon Eridani":["epsilon-eridani"],"Tau Ceti":["tau-ceti"],"Alpha Centauri B":["alpha-centauri-b"],"Güneş (Sol)":["gunes-sol"],"Alpha Centauri A":["alpha-centauri-a"],"Halka Dünya (Fantastik)":["halka-dunya-fantastik"],"Dyson Küresi (Tip II)":["dyson-kuresi-tip-ii"],"Matryoshka Beyni (Tip III)":["matryoshka-beyni-tip-iii"],"Sirius A":["sirius-a"],"Altair":["altair"],"Fomalhaut":["fomalhaut"],"Procyon A":["procyon-a"],"Vega":["vega"],"Spica (Mavi Dev)":["spica-mavi-dev"],"Pollux (Turuncu Dev)":["pollux-turuncu-dev"],"Capella A":["capella-a"],"Arcturus":["arcturus"],"R136a1 (Hiperdev)":["r136a1-hiperdev"],"Aldebaran (Kızıl Dev)":["aldebaran-kizil-dev"],"Canopus":["canopus"],"Rigel (Mavi Süperdev)":["rigel-mavi-superdev"],"Deneb":["deneb"],"Antares":["antares"],"Betelgeuse":["betelgeuse"],"UY Scuti (Üstdev)":["uy-scuti-ustdev"],"VY Canis Majoris":["vy-canis-majoris"],"Stephenson 2-18":["stephenson-2-18"],"Sirius B (Beyaz Cüce)":["sirius-b-beyaz-cuce"],"Nötron Yıldızı":["notron-yildizi"],"Yengeç Pulsarı":["yengec-pulsari"],"Vela Pulsarı":["vela-pulsari"],"SGR 1806-20 (Magnetar)":["sgr-1806-20-magnetar"],"Kuark Yıldızı (Fantastik)":["kuark-yildizi-fantastik"],"Karanlık Madde Yıldızı":["karanlik-madde-yildizi"],"Beyaz Delik (Fantastik)":["beyaz-delik-fantastik"],"Gaia BH1":["gaia-bh1"],"Cygnus X-1":["cygnus-x-1"],"Gaia BH3":["gaia-bh3"],"Sagittarius A*":["sagittarius-a"],"M87* (Powehi)":["m87-powehi"],"TON 618 (Ultrakütleli)":["ton-618-ultrakutleli"],"Phoenix A*":["phoenix-a"],"Kuantum Tekilliği (Omega)":["kuantum-tekilligi-omega"]};
-        const RECORDED_QUIZ = false, RECORDED_ENDLESS = false;
+        const RECORDED_TR = {"Kozmik Toz":["kozmik-toz"],"Silikat Çakılı":["silikat-cakili"],"Karbonlu Kondrit":["karbonlu-kondrit"],"Demir Göktaşı":["demir-goktasi"],"Buzul Parçası":["buzul-parcasi"],"Dimorphos":["dimorphos"],"Oumuamua (Yıldızlararası)":["oumuamua-yildizlararasi"],"Itokawa":["itokawa"],"Apophis 99942":["apophis-99942"],"Bennu Asteroiti":["bennu-asteroiti"],"Didymos":["didymos"],"2I/Borisov":["2i-borisov"],"Ryugu":["ryugu"],"Shoemaker-Levy 9":["shoemaker-levy-9"],"67P/Churyumov":["67p-churyumov"],"NEOWISE":["neowise"],"Halley Kuyrukluyıldızı":["halley-kuyrukluyildizi"],"Gaspra 951":["gaspra-951"],"Deimos":["deimos"],"Eros 433":["eros-433"],"Arrokoth (Ultima Thule)":["arrokoth-ultima-thule"],"Phobos":["phobos"],"Ida 243":["ida-243"],"Hale-Bopp":["hale-bopp"],"Lutetia 21":["lutetia-21"],"Amalthea":["amalthea"],"Phoebe":["phoebe"],"Psyche 16 (Metal)":["psyche-16-metal"],"Hyperion":["hyperion"],"Nereid":["nereid"],"Mimas (Ölüm Yıldızı)":["mimas-olum-yildizi"],"Proteus":["proteus"],"Hygiea 10":["hygiea-10"],"Miranda":["miranda"],"Enceladus":["enceladus"],"Pallas 2":["pallas-2"],"Vesta 4":["vesta-4"],"Varuna":["varuna"],"Ixion":["ixion"],"Salacia":["salacia"],"Sedna":["sedna"],"Orcus":["orcus"],"Ceres":["ceres"],"Tethys":["tethys"],"Quaoar":["quaoar"],"Dione":["dione"],"Ariel":["ariel"],"Umbriel":["umbriel"],"Charon":["charon"],"Gonggong":["gonggong"],"Makemake":["makemake"],"Iapetus (İki Yüzlü)":["iapetus-iki-yuzlu"],"Oberon":["oberon"],"Rhea":["rhea"],"Haumea":["haumea"],"Titania":["titania"],"Eris":["eris"],"Plüton":["pluton"],"Triton":["triton"],"Europa":["europa"],"Ay (Luna)":["ay-luna"],"İo (Volkanik)":["io-volkanik"],"Kepler-37b":["ad-kepler-37b","ortak-kepler"],"Draugr (Pulsar Gezegeni)":["draugr-pulsar-gezegeni"],"Callisto":["callisto"],"Merkür":["merkur"],"Titan":["titan"],"Kepler-444b":["ad-kepler-444b","ortak-kepler"],"Ganymede":["ganymede"],"Kepler-444c":["ad-kepler-444c","ortak-kepler"],"Mars":["mars"],"Kepler-444d":["ad-kepler-444d","ortak-kepler"],"Kepler-444e":["ad-kepler-444e","ortak-kepler"],"Proxima Centauri d":["ad-proxima-centauri-d","ortak-yakin"],"TRAPPIST-1h":["ad-trappist-1h","ortak-trappist"],"Kepler-444f":["ad-kepler-444f","ortak-kepler"],"TRAPPIST-1d":["ad-trappist-1d","ortak-trappist"],"YZ Ceti b":["ad-yz-ceti-b","ortak-yzceti"],"TRAPPIST-1e":["trappist-1e"],"Venüs":["venus"],"TOI-700 e":["ad-toi-700-e","ortak-tess"],"Dünya (Terra)":["dunya-terra"],"Proxima Centauri b":["proxima-centauri-b"],"Teegarden c":["ad-teegarden-c","ortak-teegarden"],"YZ Ceti d":["ad-yz-ceti-d","ortak-yzceti"],"GJ 1002 b":["ad-gj-1002-b","ortak-yakin"],"TRAPPIST-1f":["ad-trappist-1f","ortak-trappist"],"YZ Ceti c":["ad-yz-ceti-c","ortak-yzceti"],"Teegarden b":["ad-teegarden-b","ortak-teegarden"],"Kepler-1649c":["ad-kepler-1649c","ortak-kepler"],"TOI-700 d":["ad-toi-700-d","ortak-tess"],"Wolf 1069 b":["ad-wolf-1069-b","ortak-kilitli"],"TRAPPIST-1c":["ad-trappist-1c","ortak-trappist"],"GJ 1002 c":["ad-gj-1002-c","ortak-yakin"],"Ross 128 b":["ad-ross-128-b","ortak-yasanabilir"],"TRAPPIST-1b":["ad-trappist-1b","ortak-trappist"],"GJ 887 e (2026)":["ad-gj-887-e-2026","ortak-yakin"],"TRAPPIST-1g":["ad-trappist-1g","ortak-trappist"],"GJ 1061 d":["ad-gj-1061-d","ortak-yakin"],"Kepler-186f":["kepler-186f"],"GJ 1132 b":["ad-gj-1132-b","ortak-yakin"],"Kepler-78b":["ad-kepler-78b","ortak-kepler"],"LHS 3844 b":["ad-lhs-3844-b","ortak-tess"],"TOI-406 b (2024)":["ad-toi-406-b-2024","ortak-tess"],"Kepler-442b":["kepler-442b"],"Kepler-1229b":["ad-kepler-1229b","ortak-kepler"],"Kepler-62f":["ad-kepler-62f","ortak-kepler"],"TOI-561 b":["ad-toi-561-b","ortak-tess"],"Kepler-10b":["ad-kepler-10b","ortak-kepler"],"Gliese 581 g":["ad-gliese-581-g","ortak-yakin"],"Poltergeist (Pulsar)":["poltergeist-pulsar"],"Phobetor (Pulsar)":["phobetor-pulsar"],"Kepler-36b":["ad-kepler-36b","ortak-kepler"],"Luyten b":["ad-luyten-b","ortak-yasanabilir"],"K2-141b (Kaya Yağmuru)":["k2-141b-kaya-yagmuru"],"Kepler-138 d":["ad-kepler-138-d","ortak-kepler"],"Kepler-296e":["ad-kepler-296e","ortak-kepler"],"TOI-715 b":["ad-toi-715-b","ortak-tess"],"HD 219134 b":["ad-hd-219134-b","ortak-isik"],"CoRoT-7b (Lav Okyanusu)":["corot-7b-lav-okyanusu"],"Kapteyn b":["ad-kapteyn-b","ortak-yakin"],"Kepler-62e":["ad-kepler-62e","ortak-kepler"],"Kepler-452b":["kepler-452b"],"Wolf 1061c":["ad-wolf-1061c","ortak-yasanabilir"],"TOI-1452 b (Su Dünyası)":["toi-1452-b-su-dunyasi"],"LHS 1140 b":["ad-lhs-1140-b","ortak-kilitli"],"TOI-2285 b":["ad-toi-2285-b","ortak-tess"],"Gliese 667Cc":["ad-gliese-667cc","ortak-yakin"],"Tau Ceti e":["ad-tau-ceti-e","ortak-tauceti"],"HD 85512 b":["ad-hd-85512-b","ortak-isik"],"Kepler-11b":["ad-kepler-11b","ortak-kepler"],"Tau Ceti f":["ad-tau-ceti-f","ortak-tauceti"],"Kepler-283c":["ad-kepler-283c","ortak-kepler"],"55 Cancri e (Janssen)":["55-cancri-e-janssen"],"TOI-406 c (2024)":["ad-toi-406-c-2024","ortak-tess"],"Kepler-22b":["kepler-22b"],"HD 97658 b":["ad-hd-97658-b","ortak-isik"],"TOI-270 d":["ad-toi-270-d","ortak-tess"],"OGLE-2005-BLG-390Lb":["ogle-2005-blg-390lb"],"GJ 357 d":["ad-gj-357-d","ortak-yakin"],"Gliese 180 c":["ad-gliese-180-c","ortak-yakin"],"Kepler-11f":["ad-kepler-11f","ortak-kepler"],"HD 40307 g":["ad-hd-40307-g","ortak-isik"],"K2-18 b (Hycean)":["k2-18-b-hycean"],"GJ 1214 b (Okyanusya)":["gj-1214-b-okyanusya"],"Kepler-11c":["ad-kepler-11c","ortak-kepler"],"Kepler-11d":["ad-kepler-11d","ortak-kepler"],"Dulcinea (Mu Arae c)":["ad-dulcinea-mu-arae-c","ortak-gazdevi"],"TOI-849 b (Çıplak Çekirdek)":["toi-849-b-ciplak-cekirdek"],"Kepler-36c":["ad-kepler-36c","ortak-kepler"],"Neptün":["neptun"],"Uranüs":["uranus"],"GJ 436 b (Yanan Buz)":["gj-436-b-yanan-buz"],"Kepler-11e":["ad-kepler-11e","ortak-kepler"],"HAT-P-11 b":["ad-hat-p-11-b","ortak-isik"],"GJ 3470 b":["ad-gj-3470-b","ortak-yakin"],"LTT 9779 b (Ayna Dünya)":["ltt-9779-b-ayna-dunya"],"DS Tucanae Ab (2026)":["ad-ds-tucanae-ab-2026","ortak-gazdevi"],"HAT-P-26 b":["ad-hat-p-26-b","ortak-isik"],"Kepler-51 b":["ad-kepler-51-b","ortak-kepler"],"Harriot (55 Cancri f)":["ad-harriot-55-cancri-f","ortak-gazdevi"],"Smertrios (HD 149026b)":["ad-smertrios-hd-149026b","ortak-gazdevi"],"Kepler-16 b (Tatooine)":["kepler-16-b-tatooine"],"Brahe (55 Cancri c)":["ad-brahe-55-cancri-c","ortak-gazdevi"],"Kepler-51 c":["ad-kepler-51-c","ortak-kepler"],"Satürn":["saturn"],"Kepler-51 d":["ad-kepler-51-d","ortak-kepler"],"WD 1856 b (2026 JWST)":["wd-1856-b-2026-jwst"],"WASP-107 b (Pamuk Dev)":["wasp-107-b-pamuk-dev"],"GJ 504 b (Pembe Dev)":["gj-504-b-pembe-dev"],"Jüpiter":["jupiter"],"J1407 b (Süper Halka)":["j1407-b-super-halka"],"TIC 172900988 b":["ad-tic-172900988-b","ortak-gazdevi"],"Gliese 229 B (Kahverengi Cüce)":["gliese-229-b-kahverengi-cuce"],"WASP-43 b":["ad-wasp-43-b","ortak-sicakdev"],"TOI-3757 b (Marshmallow)":["toi-3757-b-marshmallow"],"Hypatia (Iota Dra b)":["ad-hypatia-iota-dra-b","ortak-gazdevi"],"Arion (18 Del b)":["ad-arion-18-del-b","ortak-gazdevi"],"Amateru (Eps Tau b)":["ad-amateru-eps-tau-b","ortak-gazdevi"],"Meztli (HD 104985b)":["ad-meztli-hd-104985b","ortak-gazdevi"],"Tadmor (Gamma Cep b)":["ad-tadmor-gamma-cep-b","ortak-gazdevi"],"HD 189733 b (Cam Yağmuru)":["hd-189733-b-cam-yagmuru"],"Spe (14 And b)":["ad-spe-14-and-b","ortak-gazdevi"],"Arkas (41 Lyn b)":["ad-arkas-41-lyn-b","ortak-gazdevi"],"Lipperhey (55 Cancri d)":["ad-lipperhey-55-cancri-d","ortak-gazdevi"],"Rocinante (Mu Arae d)":["ad-rocinante-mu-arae-d","ortak-gazdevi"],"HR 8799 e":["ad-hr-8799-e","ortak-foto"],"TOI-4201 b":["ad-toi-4201-b","ortak-tess"],"Majriti (Ups And d)":["ad-majriti-ups-and-d","ortak-gazdevi"],"Thestias (Pollux b)":["ad-thestias-pollux-b","ortak-gazdevi"],"WASP-96 b":["ad-wasp-96-b","ortak-sicakdev"],"Sancho (Mu Arae e)":["ad-sancho-mu-arae-e","ortak-gazdevi"],"HR 8799 b":["ad-hr-8799-b","ortak-foto"],"HR 8799 c":["ad-hr-8799-c","ortak-foto"],"Quijote (Mu Arae b)":["ad-quijote-mu-arae-b","ortak-gazdevi"],"HR 8799 d":["ad-hr-8799-d","ortak-foto"],"TrES-2b (Karanlık Dev)":["tres-2b-karanlik-dev"],"Samh (Ups And c)":["ad-samh-ups-and-c","ortak-gazdevi"],"Aegir (Eps Eri b)":["ad-aegir-eps-eri-b","ortak-gazdevi"],"WASP-18 b":["ad-wasp-18-b","ortak-sicakdev"],"Galileo (55 Cancri b)":["ad-galileo-55-cancri-b","ortak-gazdevi"],"Saffar (Ups And b)":["ad-saffar-ups-and-b","ortak-gazdevi"],"Dimidium (51 Pegasi b)":["dimidium-51-pegasi-b"],"WASP-39 b":["ad-wasp-39-b","ortak-sicakdev"],"Teide 1 (Alt-Yıldız)":["teide-1-alt-yildiz"],"HD 209458 b (Osiris)":["hd-209458-b-osiris"],"Beta Pictoris b":["beta-pictoris-b"],"Kepler-7 b":["ad-kepler-7-b","ortak-kepler"],"WASP-121 b":["ad-wasp-121-b","ortak-sicakdev"],"WASP-76 b (Demir Yağmuru)":["wasp-76-b-demir-yagmuru"],"WASP-17 b":["ad-wasp-17-b","ortak-sicakdev"],"KELT-9 b (En Sıcak Dev)":["kelt-9-b-en-sicak-dev"],"WASP-12 b (Yutulan Dev)":["wasp-12-b-yutulan-dev"],"HD 100546 b (Genç Dev)":["hd-100546-b-genc-dev"],"EBLM J0555-57Ab":["eblm-j0555-57ab"],"TRAPPIST-1 Yıldızı":["trappist-1-yildizi"],"Wolf 359":["wolf-359"],"Proxima Centauri":["proxima-centauri"],"Barnard Yıldızı":["barnard-yildizi"],"Luyten Yıldızı":["luyten-yildizi"],"61 Cygni A":["61-cygni-a"],"Epsilon Eridani":["epsilon-eridani"],"Tau Ceti":["tau-ceti"],"Alpha Centauri B":["alpha-centauri-b"],"Güneş (Sol)":["gunes-sol"],"Alpha Centauri A":["alpha-centauri-a"],"Halka Dünya (Fantastik)":["halka-dunya-fantastik"],"Dyson Küresi (Tip II)":["dyson-kuresi-tip-ii"],"Matryoshka Beyni (Tip III)":["matryoshka-beyni-tip-iii"],"Sirius A":["sirius-a"],"Altair":["altair"],"Fomalhaut":["fomalhaut"],"Procyon A":["procyon-a"],"Vega":["vega"],"Spica (Mavi Dev)":["spica-mavi-dev"],"Pollux (Turuncu Dev)":["pollux-turuncu-dev"],"Capella A":["capella-a"],"Arcturus":["arcturus"],"R136a1 (Hiperdev)":["r136a1-hiperdev"],"Aldebaran (Kızıl Dev)":["aldebaran-kizil-dev"],"Canopus":["canopus"],"Rigel (Mavi Süperdev)":["rigel-mavi-superdev"],"Deneb":["deneb"],"Antares":["antares"],"Betelgeuse":["betelgeuse"],"UY Scuti (Üstdev)":["uy-scuti-ustdev"],"VY Canis Majoris":["vy-canis-majoris"],"Stephenson 2-18":["stephenson-2-18"],"Sirius B (Beyaz Cüce)":["sirius-b-beyaz-cuce"],"Nötron Yıldızı":["notron-yildizi"],"Yengeç Pulsarı":["yengec-pulsari"],"Vela Pulsarı":["vela-pulsari"],"SGR 1806-20 (Magnetar)":["sgr-1806-20-magnetar"],"Kuark Yıldızı (Fantastik)":["kuark-yildizi-fantastik"],"Karanlık Madde Yıldızı":["karanlik-madde-yildizi"],"Beyaz Delik (Fantastik)":["beyaz-delik-fantastik"],"Gaia BH1":["gaia-bh1"],"Cygnus X-1":["cygnus-x-1"],"Gaia BH3":["gaia-bh3"],"Sagittarius A*":["sagittarius-a"],"M87* (Powehi)":["m87-powehi"],"TON 618 (Ultrakütleli)":["ton-618-ultrakutleli"],"Phoenix A*":["phoenix-a"],"Kuantum Tekilliği (Omega)":["kuantum-tekilligi-omega"]};
+        const RECORDED_QUIZ = true, RECORDED_ENDLESS = true;
         const RECORDED_LANGS = ['tr', 'ja', 'en'];
         const RECORDED = { 'Dünya (Terra)': 'dunya', 'Ay (Luna)': 'ay', 'Satürn': 'saturn', 'Güneş (Sol)': 'gunes' };
 
@@ -8733,7 +8739,7 @@
                         this.setState(false);
                         const w = this.waiting;
                         this.waiting = null;
-                        if (w !== null && game.state === 'playing') this.sayStage(w);
+                        if (w !== null && game.state === 'playing') this.tellStage(w);
                         return;
                     }
                     const u = new SpeechSynthesisUtterance(lines[i]);
@@ -8779,7 +8785,7 @@
                     this.setState(false);
                     const w = this.waiting;
                     this.waiting = null;
-                    if (w !== null && game.state === 'playing') this.sayStage(w);
+                    if (w !== null && game.state === 'playing') this.tellStage(w);
                 };
                 const playPart = () => {
                     const now = part;
@@ -8804,20 +8810,37 @@
                 this.setState(true);
                 playPart();
             },
+            // Düğmeyle: her zaman baştan sona okur
             sayStage(i) {
+                game.spoken.add(i);
+                for (const f of this.filesOf(i) || [getStageFact(i)]) game.told.add(f);
                 this.playRecorded(i, () => this.sayStageDevice(i));
             },
-            sayStageDevice(i) {
+            // Kendiliğinden: küçülüp yeniden büyüyünce aynı cismi ve daha önce duyulan hikayeyi tekrarlamaz
+            tellStage(i) {
+                if (game.spoken.has(i)) return;
+                game.spoken.add(i);
+                const files = this.filesOf(i);
+                if (!files) {
+                    const fact = getStageFact(i), known = game.told.has(fact);
+                    game.told.add(fact);
+                    return this.sayStageDevice(i, known);
+                }
+                const fresh = files.filter(f => !game.told.has(f));
+                for (const f of fresh) game.told.add(f);
+                if (fresh.length) this.playFiles(fresh, () => this.sayStageDevice(i));
+            },
+            sayStageDevice(i, nameOnly) {
                 const st = getStage(i);
-                this.say([N(st.name) + '.', stageSummary(i)]);
+                this.say([N(st.name) + '.', nameOnly ? '' : stageSummary(i)]);
             },
             // Art arda dönüşümlerde sözünü kesmez, bitince yalnızca en son dünyayı anlatır
             autoStage(i) {
-                if (meta.narr !== 'auto') return;
+                if (meta.narr !== 'auto' || game.spoken.has(i)) return;
                 this.prefetch(this.filesOf(i));
                 this.prefetch(this.filesOf(i + 1));
                 if (this.speaking) this.waiting = i;
-                else this.sayStage(i);
+                else this.tellStage(i);
             },
             toggle(fn) {
                 if (this.speaking) this.stop();
@@ -11985,7 +12008,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
             meta.rate = +rateRange.value || 0.95;
             saveMeta();
         });
-        $id('voiceTestBtn').addEventListener('click', () => Narrator.toggle(() => Narrator.sayStage(IDX_EARTH)));
+        $id('voiceTestBtn').addEventListener('click', () => Narrator.toggle(() => Narrator.playRecorded(IDX_EARTH, () => Narrator.sayStageDevice(IDX_EARTH))));
         if (Narrator.synth && Narrator.synth.addEventListener) Narrator.synth.addEventListener('voiceschanged', () => { if (!langModal.classList.contains('hidden')) fillVoices(); });
         if (!meta.voices || typeof meta.voices !== 'object') meta.voices = {};
         showNarr();

@@ -1,6 +1,6 @@
 # Kozmik Evrim
 
-Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara deliğe evrildiğin Türkçe tarayıcı oyunu. Tek dosyadır; kurulum ve internet gerektirmez.
+Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara deliğe evrildiğin Türkçe tarayıcı oyunu. Kurulum gerektirmez. Oyun `index.html` dosyasıdır, anlatım kayıtları `ses` klasöründedir.
 
 ## Oynamak için
 
@@ -23,7 +23,7 @@ Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara 
 - Yanından geçilen dev dünyalar: Satürn, Jüpiter, Güneş, Betelgeuse ve diğerleri
 - Gerçek eksen eğikliği, halka, renk ve şekiller (uzak ötegezegenlerin yüzeyi tahminidir)
 - 6 dil: Türkçe, İngilizce, Japonca, Almanca, İspanyolca, Fransızca
-- Gezegenleri ve soruları sesli okuyan anlatıcı (cihazın kendi sesleriyle)
+- Sesli anlatıcı: Türkçede bütün cisimler ve sorular kayıtlı masalcı sesiyle (VoxCPM2 ile üretildi, Apache-2.0); öbür dillerde çoğunlukla cihazın kendi sesiyle
 - Keşif atlası, bilgi kartları ve 32 bilgi sorusu
 - Kütleçekim sapanı ve yan görevler
 - 6 geliştirme, 4 geçici güçlendirme ve kombo sistemi
