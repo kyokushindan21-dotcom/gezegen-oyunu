@@ -64,7 +64,7 @@ if __name__ == "__main__":
         same_voice = lambda f: None
     for j, k in enumerate(sorted(CLIPS)):
         r = old(k)
-        if j % TOTAL == I and r and "sim" not in r and k not in mine:
+        if j % TOTAL == I and r and "sim" not in r and k not in todo:
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"ses/anlatim/tr/{k}.mp3", "e.wav"], check=True)
             try:
                 r["sim"] = same_voice("e.wav")
