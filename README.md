@@ -22,6 +22,8 @@ Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara 
 - Gerçek yarıçapa göre dizilmiş 264 evrim aşaması ve 10 bölümlük hikaye
 - Yanından geçilen dev dünyalar: Satürn, Jüpiter, Güneş, Betelgeuse ve diğerleri
 - Gerçek eksen eğikliği, halka, renk ve şekiller (uzak ötegezegenlerin yüzeyi tahminidir)
+- Keşif atlası, bilgi kartları ve 32 bilgi sorusu
+- Kütleçekim sapanı ve yan görevler
 - 6 geliştirme, 4 geçici güçlendirme ve kombo sistemi
 - 60, 120, 180 ve 240. aşamalarda filo amiralleri
-- 12 başarım, rekor ve otomatik kayıt (kayıt yalnızca o tarayıcıda durur)
+- 16 başarım, rekor ve otomatik kayıt (kayıt yalnızca o tarayıcıda durur)

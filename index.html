@@ -22,6 +22,9 @@
     --color-amber-300: oklch(87.9% 0.169 91.605);
     --color-amber-400: oklch(82.8% 0.189 84.429);
     --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
     --color-sky-200: oklch(90.1% 0.058 230.902);
     --color-sky-300: oklch(82.8% 0.111 230.318);
     --color-sky-400: oklch(74.6% 0.16 232.661);
@@ -33,6 +36,7 @@
     --color-indigo-950: oklch(25.7% 0.09 281.288);
     --color-rose-200: oklch(89.2% 0.058 10.001);
     --color-rose-400: oklch(71.2% 0.194 13.428);
+    --color-rose-500: oklch(64.5% 0.246 16.439);
     --color-slate-200: oklch(92.9% 0.013 255.508);
     --color-slate-300: oklch(86.9% 0.022 252.894);
     --color-slate-400: oklch(70.4% 0.04 256.788);
@@ -232,6 +236,9 @@
   .pointer-events-none {
     pointer-events: none;
   }
+  .invisible {
+    visibility: hidden;
+  }
   .fixed {
     position: fixed;
   }
@@ -249,6 +256,9 @@
   }
   .z-30 {
     z-index: 30;
+  }
+  .z-40 {
+    z-index: 40;
   }
   .mx-auto {
     margin-inline: auto;
@@ -315,6 +325,9 @@
   }
   .max-h-\[86vh\] {
     max-height: 86vh;
+  }
+  .max-h-\[90vh\] {
+    max-height: 90vh;
   }
   .w-12 {
     width: calc(var(--spacing) * 12);
@@ -400,9 +413,6 @@
   .justify-center {
     justify-content: center;
   }
-  .justify-end {
-    justify-content: flex-end;
-  }
   .gap-1 {
     gap: var(--spacing);
   }
@@ -485,6 +495,15 @@
       border-color: color-mix(in oklab, var(--color-amber-400) 35%, transparent);
     }
   }
+  .border-amber-400\/45 {
+    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-400) 45%, transparent);
+    }
+  }
+  .border-emerald-400 {
+    border-color: var(--color-emerald-400);
+  }
   .border-indigo-400\/25 {
     border-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 25%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -496,6 +515,9 @@
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-indigo-400) 30%, transparent);
     }
+  }
+  .border-rose-400 {
+    border-color: var(--color-rose-400);
   }
   .border-rose-400\/35 {
     border-color: color-mix(in srgb, oklch(71.2% 0.194 13.428) 35%, transparent);
@@ -539,6 +561,12 @@
       background-color: color-mix(in oklab, var(--color-amber-500) 20%, transparent);
     }
   }
+  .bg-emerald-500\/20 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 20%, transparent);
+    }
+  }
   .bg-indigo-500\/20 {
     background-color: color-mix(in srgb, oklch(58.5% 0.233 277.117) 20%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -549,6 +577,12 @@
     background-color: color-mix(in srgb, oklch(25.7% 0.09 281.288) 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-indigo-950) 80%, transparent);
+    }
+  }
+  .bg-rose-500\/20 {
+    background-color: color-mix(in srgb, oklch(64.5% 0.246 16.439) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-rose-500) 20%, transparent);
     }
   }
   .bg-sky-500\/20 {
@@ -704,6 +738,9 @@
   .pr-1 {
     padding-right: var(--spacing);
   }
+  .pb-1 {
+    padding-bottom: var(--spacing);
+  }
   .pb-2 {
     padding-bottom: calc(var(--spacing) * 2);
   }
@@ -712,6 +749,12 @@
   }
   .text-center {
     text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
   }
   .text-3xl {
     font-size: var(--text-3xl);
@@ -799,6 +842,9 @@
   }
   .text-amber-300 {
     color: var(--color-amber-300);
+  }
+  .text-emerald-200 {
+    color: var(--color-emerald-200);
   }
   .text-indigo-200 {
     color: var(--color-indigo-200);
@@ -1180,6 +1226,8 @@
         .power-chip { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 700;
             background: rgba(8, 13, 28, 0.82); border: 1px solid rgba(148, 163, 184, 0.35); color: #f1f5f9; }
         .combo-chip { border-color: rgba(251, 191, 36, 0.7); color: #fde68a; }
+        .invisible { visibility: hidden; }
+        .atlas-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; }
         .notify { animation: notifyIn 0.25s ease-out; }
         @keyframes notifyIn { from { opacity: 0; transform: translateY(-8px); } }
         @media (prefers-reduced-motion: reduce) { .notify { animation: none; } }
@@ -1195,7 +1243,7 @@
     <div id="hudLayer" class="hidden fixed inset-0 z-10 pointer-events-none flex flex-col justify-between">
         <div class="safe-top px-2.5 sm:px-4 w-full flex flex-col gap-1.5">
             <!-- 1. Satır: En Üstte Sürekli Açık Kalıcı Gezegen Bilgi Şeridi -->
-            <div id="evoToast" class="glass-panel pointer-events-none rounded-2xl px-3 py-1.5 w-full max-w-[680px] mx-auto border border-amber-400/30 transition-colors duration-300">
+            <div id="evoToast" role="button" tabindex="0" title="Bilgi kartını aç" class="glass-panel pointer-events-auto cursor-pointer rounded-2xl px-3 py-1.5 w-full max-w-[680px] mx-auto border border-amber-400/30 transition-colors duration-300">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-amber-300 text-[11px] shrink-0">✦</span>
@@ -1224,6 +1272,7 @@
                         <button id="openCoreBtn" type="button" title="Gezegen Çekirdeği" class="hud-chip-btn">⚙</button>
                         <button id="zoomOutBtn" type="button" class="hud-chip-btn" title="Uzaklaştır">−</button>
                         <button id="zoomInBtn" type="button" class="hud-chip-btn" title="Yakınlaştır">+</button>
+                        <button id="atlasBtn" type="button" class="hud-chip-btn" title="Keşif Atlası">🪐</button>
                         <button id="guideBtn" type="button" class="hud-chip-btn" title="Evrim & Hikaye Rehberi">📖</button>
                         <button id="soundBtn" type="button" class="hud-chip-btn" title="Ses Aç/Kapat">🔊</button>
                         <button id="pauseBtn" type="button" class="hud-chip-btn" title="Duraklat">⏸</button>
@@ -1264,7 +1313,8 @@
         </div>
 
         <!-- Alt Aksiyon Butonları (Sağ Alt) -->
-        <div class="safe-bottom px-4 pb-2 w-full flex items-end justify-end">
+        <div class="safe-bottom px-4 pb-2 w-full flex items-end justify-between">
+            <button id="quizBtn" type="button" class="invisible pointer-events-auto glass-panel rounded-2xl px-3 py-2 text-xs font-bold text-amber-200 border border-amber-400/45 cursor-pointer"></button>
             <div class="flex items-center gap-3 pointer-events-auto">
                 <button id="pulseBtn" type="button" class="action-orb w-14 h-14 rounded-full flex flex-col items-center justify-center relative">
                     <span class="text-lg leading-none">🌀</span>
@@ -1282,7 +1332,7 @@
     <div id="startOverlay" class="fixed inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/45">
         <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border border-indigo-400/25">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-semibold mb-3">
-                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v13.1 • <span id="menuStageCount">264</span> AŞAMA
+                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v14.0 • <span id="menuStageCount">264</span> AŞAMA
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-200 bg-clip-text text-transparent">
                 KOZMİK EVRİM
@@ -1314,9 +1364,12 @@
             <button id="startBtn" type="button" class="btn-cosmic w-full mt-3 py-3.5 rounded-2xl text-white font-bold text-sm tracking-wide cursor-pointer">
                 HİKAYE MODUNA BAŞLA
             </button>
-            <div class="flex items-center justify-center gap-3 mt-3">
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
                 <button id="menuGuideBtn" type="button" class="text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-xl bg-slate-800/70 border border-slate-700/60 cursor-pointer">
                     📖 Evrim Rehberi
+                </button>
+                <button id="menuAtlasBtn" type="button" class="text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-xl bg-slate-800/70 border border-slate-700/60 cursor-pointer">
+                    🪐 Atlas
                 </button>
                 <button id="menuSoundBtn" type="button" class="text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-xl bg-slate-800/70 border border-slate-700/60 cursor-pointer">
                     🔊 Ses: Açık
@@ -1367,6 +1420,8 @@
                     <p>• <strong>Yoğunluk & Kütle Farkı:</strong> Küçük ama aşırı yoğun cisimler (metal çekirdekler, pulsarlar) büyük gaz devlerinden daha güçlüdür; yaklaşınca ince kırmızı uyarı halkasıyla belli olurlar.</p>
                     <p>• <strong>Kara Delikler & Görelilik:</strong> Yaklaştıkça dış evrende zaman hızlanır ve gelgit kuvveti seni parça parça çeker. Kara delikler birbirini yiyebilir.</p>
                     <p>• <strong>Devler:</strong> Senden kat kat büyük gerçek dünyalar yolunun üzerinde belirir. Yanlarından geçebilirsin, yüzeylerine çakılırsan kütle kaybedersin.</p>
+                    <p>• <strong>Kütleçekim Sapanı:</strong> Bir devin çok yakınından hızla geçip uzaklaşırsan ondan hız kazanırsın. Voyager uzay araçları da gezegenlerden böyle hızlandı.</p>
+                    <p>• <strong>Atlas ve Sorular:</strong> 🪐 düğmesi keşfettiğin dünyaları gösterir. Üstteki bilgi şeridine dokununca şu anki cismin kartı açılır. Sol altta çıkan 🎓 soruları bilirsen KP kazanırsın.</p>
                     <p>• <strong>Gerçek Boyutlar:</strong> Aşamalar gerçek yarıçapa göre dizilidir. Çevrendeki cisimler de gerçek boy oranına yakın görünür, çok büyük farklar ekrana sığsın diye sınırlanır. Uzak ötegezegenlerin yüzeyi hiç görülmediği için onların görünümü bilimsel tahmindir.</p>
                     <p>• <strong>Güçlendirmeler:</strong> 🛡️ Kalkan hasarı engeller, 🧲 Mıknatıs uzaktan çeker, ✨ Çift Hasat kütle ve KP'yi ikiye katlar, ❄️ Donma evreni yavaşlatır.</p>
                     <p>• <strong>Kombo:</strong> Ara vermeden yuttukça KP çarpanın 3 kata kadar çıkar.</p>
@@ -1413,12 +1468,62 @@
         </div>
     </div>
 
+    <!-- Keşif Atlası -->
+    <div id="atlasModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/65">
+        <div class="glass-panel rounded-3xl p-5 max-w-md w-full border border-sky-400/30 max-h-[86vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-700/60">
+                <div>
+                    <h2 class="text-base font-bold text-white">🪐 Keşif Atlası</h2>
+                    <p id="atlasCount" class="text-xs text-slate-400"></p>
+                </div>
+                <button id="closeAtlasBtn" type="button" class="hud-chip-btn" title="Kapat">✕</button>
+            </div>
+            <p class="text-xs text-slate-400 mt-2">Dönüştüğün, yuttuğun ve yanından geçtiğin dünyalar burada açılır. Bilgi için birine dokun.</p>
+            <div id="atlasList" class="modal-scroll overflow-y-auto mt-3 grid grid-cols-2 gap-1.5 pr-1"></div>
+        </div>
+    </div>
+
+    <!-- Gök cismi bilgi kartı -->
+    <div id="cardModal" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-slate-950/75">
+        <div class="glass-panel rounded-3xl p-5 max-w-sm w-full border border-sky-400/30 max-h-[90vh] flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                    <h2 id="cardName" class="text-lg font-extrabold text-white"></h2>
+                    <p id="cardKind" class="text-xs font-semibold text-amber-300"></p>
+                </div>
+                <button id="closeCardBtn" type="button" class="hud-chip-btn shrink-0" title="Kapat">✕</button>
+            </div>
+            <div class="modal-scroll overflow-y-auto mt-2 pr-1">
+                <canvas id="cardCanvas" class="w-full rounded-2xl" style="height:190px;background:#02040a"></canvas>
+                <p id="cardFact" class="text-sm text-slate-200 leading-relaxed mt-3"></p>
+                <div id="cardData" class="mt-3 space-y-1.5 text-xs text-slate-300"></div>
+                <div id="cardCompare">
+                    <div id="cardCompareTitle" class="text-xs font-bold text-sky-300 mt-3 mb-1"></div>
+                    <canvas id="compareCanvas" class="w-full rounded-2xl" style="height:110px;background:#02040a"></canvas>
+                </div>
+                <p id="cardKindInfo" class="text-xs text-slate-400 leading-relaxed mt-3"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bilgi sorusu -->
+    <div id="quizModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/75">
+        <div class="glass-panel rounded-3xl p-5 max-w-sm w-full border border-amber-400/35">
+            <div id="quizHead" class="text-xs font-bold text-amber-300"></div>
+            <h2 id="quizText" class="text-base font-bold text-white mt-2 leading-snug"></h2>
+            <div id="quizOptions" class="mt-4 space-y-2"></div>
+            <p id="quizResult" class="hidden text-sm text-slate-200 leading-relaxed mt-4"></p>
+            <button id="quizDoneBtn" type="button" class="hidden btn-cosmic w-full mt-4 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer">DEVAM ET</button>
+        </div>
+    </div>
+
     <!-- Duraklatma Penceresi -->
     <div id="pauseModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/65">
         <div class="glass-panel rounded-3xl p-6 max-w-sm w-full text-center border border-sky-400/30">
             <h2 class="text-xl font-extrabold text-white">Duraklatıldı</h2>
             <p id="pauseInfo" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
             <button id="resumeBtn" type="button" class="btn-cosmic w-full mt-5 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer">DEVAM ET</button>
+            <button id="labelBtn" type="button" class="w-full mt-3 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer bg-slate-800/70 border border-slate-700/60"></button>
             <button id="toMenuBtn" type="button" class="w-full mt-3 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer bg-slate-800/70 border border-slate-700/60">Kaydet ve ana menüye dön</button>
         </div>
     </div>
@@ -1431,7 +1536,7 @@
         // 1. TUVAL VE ARAYÜZ ELEMANLARI
         // =====================================================================
         const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
+        let ctx = canvas.getContext('2d'); // bilgi kartı çizilirken geçici olarak değişir
         let W = window.innerWidth;
         let H = window.innerHeight;
         const bgCanvas = document.getElementById('bgCanvas');
@@ -2549,6 +2654,75 @@
         };
         const POWER_KEYS = Object.keys(POWER_DEFS);
 
+        const KIND_INFO = {
+            meteor: ['Asteroit / küçük cisim', 'Kütleçekimi kendini küre yapmaya yetmeyecek kadar küçük, bu yüzden biçimi düzensizdir. Çoğu, gezegenler oluşurken artan malzemedir.'],
+            comet: ['Kuyrukluyıldız', 'Buz, toz ve kayadan oluşur. Güneş ışığı buzu gaza çevirir, Güneş rüzgârı da bu gazı iter. Kuyruk bu yüzden hep Güneş\'ten uzağa uzanır.'],
+            ice: ['Buzlu dünya', 'Yüzeyi su, azot veya metan buzuyla kaplıdır. Bazılarının kabuğunun altında sıvı okyanus olduğu düşünülür.'],
+            rocky: ['Kayalık dünya', 'Yüzeyi katı kayadır. Havası ince olanlarda çarpma kraterleri milyarlarca yıl silinmeden kalır.'],
+            lava: ['Lav dünyası', 'Yıldızına çok yakındır ya da içi çok sıcaktır. Yüzeyindeki kaya erimiş halde bulunur.'],
+            terra: ['Dünya benzeri aday', 'Yıldızından aldığı ısı, yüzeyinde sıvı suya izin verebilecek düzeydedir. Suyun gerçekten var olup olmadığı çoğu için bilinmiyor.'],
+            eyeball: ['Kütleçekim kilitli dünya', 'Yıldızına hep aynı yüzünü döner. Bir yarısı sürekli gündüz, öbür yarısı sürekli gecedir.'],
+            ocean: ['Okyanus dünyası adayı', 'Kütlesine göre hafiftir. Bu, içinde çok miktarda su olabileceğini düşündürür.'],
+            gas: ['Gaz ya da buz devi', 'Üzerinde durulabilecek katı bir yüzeyi yoktur. Derine indikçe gaz sıkışır ve sıvılaşır.'],
+            star: ['Yıldız', 'Çekirdeğinde hafif atomlar birleşerek enerji üretir. Rengi sıcaklığını gösterir: kırmızılar serin, maviler çok sıcaktır.'],
+            pulsar: ['Nötron yıldızı', 'Dev bir yıldızın patlamasından kalan, şehir büyüklüğünde ama Güneş\'ten ağır bir çekirdektir.'],
+            blackhole: ['Kara delik', 'Kütleçekimi öyle güçlüdür ki olay ufkunu geçen ışık bile geri dönemez. Parlak görünen kısım, çevresinde dönen sıcak gazdır.'],
+            dyson: ['Kurgusal yapı', 'Henüz yalnızca bir düşünce. Gökbilimciler böyle yapıların izini aradı ama bulamadı.']
+        };
+        const REAL_SURFACE_NAMES = new Set(['Dünya (Terra)', 'Ay (Luna)', 'Merkür', 'Venüs', 'Mars', 'Jüpiter', 'Satürn', 'Uranüs', 'Neptün', 'İo (Volkanik)', 'Europa', 'Ganymede', 'Callisto', 'Titan', 'Triton', 'Plüton']);
+        const FICTION = /Fantastik|Halka Dünya|Dyson|Matryoshka|Karanlık Madde|Omega/;
+        // Geçişi gözlenmemiş, yarıçapı kütlesinden veya modelden tahmin edilenler
+        const ESTIMATED = /^(Draugr|Poltergeist|Phobetor|OGLE|YZ Ceti|Proxima Centauri [bd]|Teegarden|Ross 128|Luyten b|Wolf 1069|Wolf 1061|GJ 1002|GJ 1061|GJ 887|Gliese|Tau Ceti [ef]|Kapteyn|HD 40307|HD 85512|Dulcinea|Harriot|J1407|Dimidium|Galileo|Brahe|Lipperhey|Saffar|Samh|Majriti|Quijote|Rocinante|Sancho|Aegir|Tadmor|Thestias|Spe |Arion|Arkas|Hypatia|Amateru|Meztli|GJ 504|HR 8799|Beta Pic|HD 100546|Teide)/;
+        const DISPUTED = /^(Gliese 581 g|Kapteyn b)/;
+        const SIZE_REFS = [[7e-8, 'saç teli kalınlığı'], [2.2e-4, 'futbol topu'], [0.012, 'otobüs boyu'], [0.33, 'Eyfel Kulesi yüksekliği'], [8.849, 'Everest yüksekliği'], [3475, 'Ay çapı'], [12742, 'Dünya çapı'], [139822, 'Jüpiter çapı'], [1391400, 'Güneş çapı']];
+
+        // [soru, [doğru, yanlış, yanlış], açıklama]
+        const QUIZ = [
+            ['Güneş Sistemi\'nin en büyük gezegeni hangisi?', ['Jüpiter', 'Satürn', 'Neptün'], 'Jüpiter, öbür bütün gezegenlerin toplamından yaklaşık 2,5 kat ağırdır.'],
+            ['Güneş Sistemi\'nin en sıcak gezegeni hangisi?', ['Venüs', 'Merkür', 'Mars'], 'Merkür Güneş\'e daha yakın ama Venüs\'ün kalın atmosferi ısıyı hapseder: yaklaşık 465°C.'],
+            ['Satürn\'ün halkaları en çok neden oluşur?', ['Buz ve kaya parçalarından', 'Renkli gazdan', 'Erimiş lavdan'], 'Toz tanesinden ev büyüklüğüne kadar sayısız buz ve kaya parçası.'],
+            ['Hangi gezegen neredeyse yan yatmış döner?', ['Uranüs', 'Satürn', 'Venüs'], 'Uranüs\'ün ekseni yaklaşık 98 derece eğiktir.'],
+            ['Olympus Mons yanardağı nerede?', ['Mars', 'Dünya', 'İo'], 'Yaklaşık 22 km yüksekliğiyle Güneş Sistemi\'nin en büyük yanardağıdır.'],
+            ['Güneş Sistemi\'nde en çok yanardağ etkinliği nerede?', ['İo', 'Europa', 'Ay'], 'Jüpiter\'in çekimi İo\'yu sürekli esnetir ve içini ısıtır.'],
+            ['Hangi uydunun kalın bir atmosferi vardır?', ['Titan', 'Ay', 'Phobos'], 'Titan\'ın havası Dünya\'nınkinden bile yoğundur.'],
+            ['Güneş ışığı Dünya\'ya yaklaşık ne kadar sürede gelir?', ['8 dakika', '8 saniye', '8 saat'], 'Işık saniyede 300.000 km gider, Güneş ise 150 milyon km uzaktadır.'],
+            ['Hangi renkteki yıldız en sıcaktır?', ['Mavi', 'Sarı', 'Kırmızı'], 'Mavi yıldızlar 10.000 derecenin üstündedir, kırmızılar 3.000 derece dolayındadır.'],
+            ['Güneş\'ten sonra bize en yakın yıldız hangisi?', ['Proxima Centauri', 'Sirius', 'Betelgeuse'], 'Yaklaşık 4,2 ışık yılı uzaktadır.'],
+            ['Güneş\'in çapına yan yana kaç Dünya sığar?', ['Yaklaşık 109', 'Yaklaşık 10', 'Yaklaşık 1.000'], 'Güneş\'in çapı yaklaşık 1,39 milyon km\'dir.'],
+            ['Kara deliğin olay ufku nedir?', ['Işığın bile geri dönemediği sınır', 'Kara deliğin katı yüzeyi', 'Çevresindeki gaz bulutu'], 'Bu sınırı geçen hiçbir şey dışarı çıkamaz.'],
+            ['Nötron yıldızı nasıl oluşur?', ['Dev bir yıldız patlayıp çekirdeği çökünce', 'İki gezegen çarpışınca', 'Bir kuyrukluyıldız eriyince'], 'Güneş\'ten ağır bir kütle, bir şehir boyutuna sıkışır.'],
+            ['Plüton bugün hangi sınıftadır?', ['Cüce gezegen', 'Gezegen', 'Uydu'], '2006\'da cüce gezegen olarak sınıflandırıldı.'],
+            ['Asteroit kuşağı hangi iki gezegenin arasındadır?', ['Mars ile Jüpiter', 'Dünya ile Mars', 'Jüpiter ile Satürn'], 'En büyük üyesi Ceres\'tir.'],
+            ['Kuyrukluyıldızın kuyruğu ne yöne uzanır?', ['Güneş\'ten uzağa', 'Hep geldiği yöne', 'Güneş\'e doğru'], 'Kuyruğu Güneş ışığı ve Güneş rüzgârı iter.'],
+            ['Halley Kuyrukluyıldızı yaklaşık kaç yılda bir görünür?', ['76', '7', '760'], 'Son 1986\'da geçti, 2061\'de yeniden bekleniyor.'],
+            ['Jüpiter\'in Büyük Kırmızı Lekesi nedir?', ['Dev bir fırtına', 'Bir yanardağ', 'Bir krater'], 'En az yüz elli yıldır gözleniyor ve Dünya\'dan geniştir.'],
+            ['Güneş enerjisini nasıl üretir?', ['Hidrojeni helyuma dönüştürerek', 'Gaz yakarak', 'Lav püskürterek'], 'Buna çekirdek kaynaşması (füzyon) denir.'],
+            ['Haumea neden yumurta gibi uzundur?', ['Çok hızlı döndüğü için', 'Çarpışmada ezildiği için', 'Eridiği için'], 'Bir turunu yaklaşık 4 saatte tamamlar.'],
+            ['Europa\'nın buz kabuğunun altında ne olduğu düşünülüyor?', ['Sıvı su okyanusu', 'Lav denizi', 'Boşluk'], 'Dünya\'daki bütün okyanuslardan fazla su barındırıyor olabilir.'],
+            ['Ötegezegen nedir?', ['Başka bir yıldızın çevresinde dönen gezegen', 'Neptün\'den uzak uydu', 'Patlamış bir gezegen'], 'Bugüne dek binlercesi bulundu.'],
+            ['Kepler teleskobu gezegenleri nasıl buldu?', ['Yıldız ışığındaki küçük azalmadan', 'Seslerini dinleyerek', 'Yanlarına giderek'], 'Gezegen yıldızının önünden geçerken ışığın bir kısmını keser.'],
+            ['Fotoğrafı ilk yayımlanan kara delik hangisi?', ['M87*', 'Sagittarius A*', 'Cygnus X-1'], 'Görüntü 2019\'da Olay Ufku Teleskobu ile elde edildi.'],
+            ['NASA\'nın DART aracı 2022\'de neye çarptı?', ['Dimorphos', 'Ay', 'Phobos'], 'Bir asteroidin yörüngesi ilk kez bilerek değiştirildi.'],
+            ['Enceladus uzaya ne püskürtür?', ['Su buharı ve buz', 'Lav', 'Kum'], 'Püskürmeler güney kutbundaki çatlaklardan çıkar.'],
+            ['Güneş Sistemi\'nde kaç gezegen vardır?', ['8', '9', '12'], 'Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs ve Neptün.'],
+            ['Satürn\'ün ortalama yoğunluğu suya göre nasıldır?', ['Daha düşük', 'Aynı', 'On kat fazla'], 'Yeterince büyük bir havuz olsaydı Satürn yüzerdi.'],
+            ['Neden Ay\'ın hep aynı yüzünü görürüz?', ['Dönüşü ile dolanması aynı sürdüğü için', 'Hiç dönmediği için', 'Arka yüzü olmadığı için'], 'İkisi de yaklaşık 27 gün sürer. Buna kütleçekim kilidi denir.'],
+            ['Uzay araçları neden gezegenlerin yakınından geçer?', ['Hız kazanmak için', 'Isınmak için', 'Yakıt almak için'], 'Buna kütleçekim sapanı denir. Voyager araçları da bunu kullandı.'],
+            ['Merkür\'de gece neden çok soğuktur?', ['Isıyı tutacak kalın atmosferi olmadığı için', 'Güneş\'e uzak olduğu için', 'Buzla kaplı olduğu için'], 'Gündüz 430°C\'ye çıkan sıcaklık gece −180°C\'ye iner.'],
+            ['Iapetus uydusunu ilginç yapan nedir?', ['Bir yüzü kara, bir yüzü ak', 'Halkaları', 'Yanardağları'], 'Önündeki koyu tozu topladığı için bir yarısı kömür gibi karanlıktır.']
+        ];
+        // Boy karşılaştırması soruları için iyi ölçülmüş cisimler
+        const COMPARE_POOL = ['Merkür', 'Venüs', 'Dünya (Terra)', 'Mars', 'Jüpiter', 'Satürn', 'Uranüs', 'Neptün', 'Plüton', 'Ay (Luna)', 'Titan', 'Ganymede', 'Europa', 'Ceres', 'Triton', 'Güneş (Sol)', 'Sirius A', 'Vega', 'Arcturus', 'Aldebaran (Kızıl Dev)', 'Betelgeuse', 'Proxima Centauri', 'Sirius B (Beyaz Cüce)'];
+
+        const QUESTS = [
+            { text: n => `${n} cisim yut`, stat: 'eaten', n: () => 14 },
+            { text: n => `${n} kalıntı topla`, stat: 'debrisCollected', n: () => 6 },
+            { text: n => `${n} minik dünya yut`, stat: 'minis', n: () => 5 },
+            { text: n => `${n} güçlendirme al`, stat: 'powerups', n: () => 1 },
+            { text: () => 'Bir devden sapan hızı al', stat: 'slings', n: () => 1 },
+            { text: n => `${n} yeni dünya keşfet`, stat: 'found', n: () => 4 }
+        ];
+
         const BOSSES = [
             { stage: 59, name: 'Demir Avcı', hp: 8, kp: 120 },
             { stage: 119, name: 'Bulutsu Kraliçesi', hp: 12, kp: 220 },
@@ -2568,6 +2742,10 @@
             { id: 'core', name: 'Kusursuz Çekirdek', desc: 'Bir geliştirmeyi sonuna kadar aç', check: () => UPGRADE_DEFS.some(u => game.upgrades[u.key] >= u.max) },
             { id: 'earth', name: 'Mavi Yuva', desc: 'Dünya aşamasına ulaş', check: () => game.player.stage >= IDX_EARTH },
             { id: 'sun', name: 'Ateşleme', desc: 'Güneş aşamasına ulaş', check: () => game.player.stage >= IDX_SUN },
+            { id: 'sling3', name: 'Voyager Yolu', desc: '3 kez kütleçekim sapanı yap', check: () => game.stats.slings >= 3 },
+            { id: 'quiz10', name: 'Gökbilimci', desc: 'Bir turda 10 soruyu doğru bil', check: () => game.stats.quizRight >= 10 },
+            { id: 'atlas50', name: 'Kâşif', desc: 'Atlasta 50 dünya aç', check: () => Object.keys(meta.seen).length >= 50 },
+            { id: 'atlas200', name: 'Evrenin Haritacısı', desc: 'Atlasta 200 dünya aç', check: () => Object.keys(meta.seen).length >= 200 },
             { id: 'bh', name: 'Tekillik', desc: 'Kara deliğe evril', check: () => game.player.stage >= FIRST_BH_INDEX }
         ];
 
@@ -2583,8 +2761,9 @@
                 else localStorage.setItem(key, JSON.stringify(val));
             } catch (_) {}
         }
-        const meta = Object.assign({ bestStage: 0, bestKP: 0, ach: {}, sound: true }, readStore(META_KEY) || {});
+        const meta = Object.assign({ bestStage: 0, bestKP: 0, ach: {}, seen: {}, labels: true, sound: true }, readStore(META_KEY) || {});
         if (!meta.ach || typeof meta.ach !== 'object') meta.ach = {};
+        if (!meta.seen || typeof meta.seen !== 'object') meta.seen = {};
         function saveMeta() { writeStore(META_KEY, meta); }
 
         // =====================================================================
@@ -3646,7 +3825,7 @@
             return { gravity: 0, armor: 0, boost: 0, moons: 0, pulse: 0, harvest: 0 };
         }
         function newStats() {
-            return { debrisCollected: 0, upgradesBought: 0, shipsDestroyed: 0, eaten: 0, maxCombo: 0, bosses: 0, wormholes: 0, golden: 0, escapes: 0 };
+            return { debrisCollected: 0, upgradesBought: 0, shipsDestroyed: 0, eaten: 0, maxCombo: 0, bosses: 0, wormholes: 0, golden: 0, escapes: 0, slings: 0, minis: 0, powerups: 0, found: 0, quizRight: 0 };
         }
 
         const game = {
@@ -3665,6 +3844,7 @@
             evoToastTimer: 0,
             upgrades: newUpgrades(),
             stats: newStats(),
+            kinds: {},
             powers: { shield: 0, magnet: 0, double: 0, freeze: 0 },
             combo: 0,
             comboTimer: 0,
@@ -3803,6 +3983,7 @@
             game.evoToastTimer = 0;
             game.upgrades = newUpgrades();
             game.stats = newStats();
+            game.kinds = {};
             game.powers = { shield: 0, magnet: 0, double: 0, freeze: 0 };
             game.combo = 0;
             game.comboTimer = 0;
@@ -3818,6 +3999,11 @@
             notifyQueue.length = 0;
             notifyTimer = 0;
             notifyBox.classList.add('hidden');
+            quest = null;
+            questTimer = 20;
+            quizReady = null;
+            quizTimer = 60;
+            quizBtn.classList.add('invisible');
             clearInput();
 
             bodies = [];
@@ -3845,6 +4031,7 @@
                 spawnBody(true);
             }
 
+            discover(game.player.stage);
             updateHUD();
             refreshPlanetInfoBar();
             if (game.storyIdx < STORY_CHAPTERS.length) showStoryChapter(game.storyIdx);
@@ -3950,6 +4137,270 @@
             return Math.min(3, 1 + Math.floor(game.combo / 5) * 0.25);
         }
 
+        // ---------------------------------------------------------------------
+        // KEŞİF ATLASI, BİLGİ KARTI, SORULAR VE YAN GÖREVLER
+        // ---------------------------------------------------------------------
+        const $id = (i) => document.getElementById(i);
+        const atlasModal = $id('atlasModal'), cardModal = $id('cardModal'), quizModal = $id('quizModal'), quizBtn = $id('quizBtn');
+        let metaDirty = false;
+
+        function discover(stageIdx) {
+            const st = STAGES[stageIdx];
+            if (!st || meta.seen[st.name]) return;
+            meta.seen[st.name] = 1;
+            metaDirty = true; // toplu kaydedilir
+            game.stats.found++;
+        }
+
+        function openSheet(el) {
+            if (game.state === 'playing') game.state = 'paused';
+            clearInput();
+            el.classList.remove('hidden');
+        }
+        function closeSheet(el) {
+            el.classList.add('hidden');
+            if (game.state === 'paused' && [atlasModal, cardModal, quizModal, guideModal, coreModal, pauseModal].every(m => m.classList.contains('hidden'))) game.state = 'playing';
+        }
+
+        function openAtlas() {
+            const list = $id('atlasList');
+            const found = STAGES.filter(st => meta.seen[st.name]).length;
+            $id('atlasCount').textContent = `${found} / ${STAGES.length} dünya keşfedildi`;
+            list.textContent = '';
+            STAGES.forEach((st, i) => {
+                const open = !!meta.seen[st.name];
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'flex items-center gap-1.5 px-2 py-2 rounded-xl bg-slate-800/70 text-xs text-left min-w-0 ' + (open ? 'text-slate-200 cursor-pointer' : 'text-slate-500');
+                const dot = document.createElement('span');
+                dot.className = 'atlas-dot';
+                dot.style.background = open ? `radial-gradient(circle at 32% 32%, ${st.c3}, ${st.c2} 45%, #05070d)` : '#1e293b';
+                const t = document.createElement('span');
+                t.className = 'truncate';
+                t.textContent = open ? st.name : `${i + 1}. ???`;
+                b.append(dot, t);
+                if (open) b.addEventListener('click', () => openCard(i));
+                else b.disabled = true;
+                list.appendChild(b);
+            });
+            openSheet(atlasModal);
+        }
+
+        let cardStage = -1, cardRot = 0, cardHolder = {}, cardPoly = null, cardRefHolder = {}, cardSelfHolder = {};
+        function sizeText(km) {
+            const d = km * 2;
+            let ref = SIZE_REFS[0];
+            for (const r of SIZE_REFS) if (d >= r[0] * 0.95) ref = r;
+            const n = d / ref[0];
+            return n > 0.95 && n < 1.05 ? ref[1] + ' kadar' : `${trNum(n)} × ${ref[1]}`;
+        }
+        function openCard(i) {
+            const st = getStage(i);
+            cardStage = i;
+            cardHolder = {};
+            cardRefHolder = {};
+            cardSelfHolder = {};
+            cardPoly = makeShape(i);
+            const fiction = FICTION.test(st.name) || i >= STAGES.length;
+            let kind = KIND_INFO[st.type] || KIND_INFO.rocky;
+            if (fiction) kind = ['Kurgusal / kuramsal cisim', KIND_INFO[st.type] ? 'Varlığı gözlenmedi. Oyunda düş gücü ve kuramlardan esinlenerek yer alıyor.' : ''];
+            else if (/Sirius B/.test(st.name)) kind = ['Beyaz cüce', 'Güneş benzeri bir yıldızın yakıtı bitince geride kalan sıcak çekirdektir. Dünya büyüklüğündedir ama Güneş kadar ağırdır.'];
+            else if (/Kahverengi Cüce|Alt-Yıldız/.test(st.name)) kind = ['Kahverengi cüce', 'Gezegenden ağır, yıldızdan hafiftir. Çekirdeğinde hidrojeni sürekli yakacak kadar basınç oluşmaz.'];
+            else if (/KELT-9 b/.test(st.name)) kind = ['Aşırı sıcak gaz devi', KIND_INFO.gas[1]];
+            else if (/^(Venüs|Titan)$/.test(st.name)) kind = [st.name === 'Titan' ? 'Kalın atmosferli uydu' : 'Kayalık gezegen', 'Yüzeyi katıdır, ama kalın atmosferi dışarıdan bakınca onu tamamen örter.'];
+            else if (/^(Ceres|Plüton|Eris|Haumea|Makemake)$/.test(st.name)) kind = ['Cüce gezegen', 'Küre olacak kadar büyüktür, ama yörüngesinin çevresini başka cisimlerden temizleyememiştir.'];
+            $id('cardName').textContent = st.name;
+            $id('cardKind').textContent = kind[0];
+            $id('cardKindInfo').textContent = kind[1];
+            $id('cardFact').textContent = getStageFact(i);
+            const rows = [];
+            if (st.km) {
+                rows.push(['Yarıçap', formatKm(st.km) + (ESTIMATED.test(st.name) ? ' (tahmini)' : '')]);
+                rows.push(['Genişliği', sizeText(st.km)]);
+            }
+            const kelvin = STAR_K[st.name];
+            if (kelvin) rows.push(['Yüzey sıcaklığı', `yaklaşık ${trNum(Math.round((kelvin - 273) / 100) * 100)}°C`]);
+            const ax = REAL_AXIS[st.name];
+            if (ax && ax[0] >= 0 && st.name !== 'Haumea') rows.push(['Eksen eğikliği', trNum(ax[0]) + '°']);
+            if (DISPUTED.test(st.name)) rows.push(['Not', 'Var olduğu tartışmalı']);
+            else if (st.km && !fiction && !REAL_PALETTE[st.name] && !REAL_SURFACE_NAMES.has(st.name) && i < COMPACT_INDEX && st.km > 1800 && st.type !== 'star') rows.push(['Görünüm', 'Yüzeyi hiç görüntülenmedi, bu çizim bir tahmin']);
+            const box = $id('cardData');
+            box.textContent = '';
+            for (const [k, v] of rows) {
+                const r = document.createElement('div');
+                r.className = 'flex justify-between gap-3 border-b border-slate-700/50 pb-1';
+                const a = document.createElement('span'), b = document.createElement('strong');
+                a.className = 'text-slate-400';
+                b.className = 'text-right text-slate-200';
+                a.textContent = k;
+                b.textContent = v;
+                r.append(a, b);
+                box.appendChild(r);
+            }
+            const cmp = st.km >= 200 && st.km < 5e7 && i < COMPACT_INDEX && i !== IDX_EARTH;
+            $id('cardCompare').classList.toggle('hidden', !cmp);
+            openSheet(cardModal);
+            drawCard(0);
+        }
+
+        // Oyunun çizim fonksiyonlarını başka bir tuvale yönlendirir
+        function drawInto(cv, paint) {
+            const w = cv.clientWidth, h = cv.clientHeight;
+            if (!w) return;
+            const d = Math.min(2, window.devicePixelRatio || 1);
+            if (cv.width !== Math.floor(w * d)) {
+                cv.width = Math.floor(w * d);
+                cv.height = Math.floor(h * d);
+            }
+            const oldCtx = ctx, oldScale = pixelScale;
+            ctx = cv.getContext('2d');
+            pixelScale = d;
+            ctx.setTransform(d, 0, 0, d, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+            try { paint(w, h); } finally {
+                ctx = oldCtx;
+                pixelScale = oldScale;
+            }
+        }
+        function drawCard(dt) {
+            if (cardStage < 0 || cardModal.classList.contains('hidden')) return;
+            const st = getStage(cardStage);
+            cardRot = (cardRot + dt * 0.035) % 1;
+            drawInto($id('cardCanvas'), (w, h) => {
+                let r = h * 0.4;
+                if (st.ringBands) r = Math.min(r, w * 0.46 / st.ringBands[st.ringBands.length - 1][1]);
+                else if (st.hasRings || st.special === 'ringworld' || st.special === 'whitehole') r = h * 0.24;
+                else if (st.type === 'blackhole') r = h * 0.2;
+                else if (st.type === 'pulsar') r = h * 0.16;
+                else if (st.type === 'star') r = h * 0.3;
+                drawCelestialBody(w / 2, h / 2, r, cardStage, cardRot, cardRot * 1.2, -0.15, 0, cardPoly, undefined, cardHolder);
+            });
+            if ($id('cardCompare').classList.contains('hidden')) return;
+            const ref = st.km > 4e5 ? IDX_SUN : IDX_EARTH;
+            const refIdx = ref === cardStage ? IDX_EARTH : ref;
+            const rst = getStage(refIdx);
+            const ratio = st.km / rst.km;
+            $id('cardCompareTitle').textContent = `Gerçek ölçekte: ${st.name} ve ${rst.name}` + (ratio >= 1.05 ? ` (${trNum(ratio)} kat geniş)` : ratio <= 0.95 ? ` (${trNum(1 / ratio)} kat dar)` : ' (neredeyse aynı)');
+            drawInto($id('compareCanvas'), (w, h) => {
+                const R0 = h * 0.42, k = R0 / Math.max(st.km, rst.km);
+                const a = Math.max(0.7, st.km * k), b = Math.max(0.7, rst.km * k);
+                const gap = 26, x0 = (w - 2 * a - 2 * b - gap) / 2;
+                const ball = (x, r, idx, hd) => {
+                    const s2 = getStage(idx);
+                    if (r < 3) {
+                        ctx.fillStyle = s2.c3;
+                        ctx.beginPath();
+                        ctx.arc(x, h / 2, r, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        const spr = getSphereSprite(hd, idx, 0, r, cardRot, cardRot, s2.fixedTilt || 0);
+                        if (spr) ctx.drawImage(spr, x - r, h / 2 - r, r * 2, r * 2);
+                    }
+                };
+                ball(x0 + a, a, cardStage, cardSelfHolder);
+                ball(x0 + 2 * a + gap + b, b, refIdx, cardRefHolder);
+            });
+        }
+
+        // --- Sorular ---
+        let quizTimer = 60, quizReady = null, quizBag = [];
+        function shuffle(a) {
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+        function makeQuiz() {
+            if (Math.random() < 0.3) {
+                for (let t = 0; t < 30; t++) {
+                    const pick = shuffle(COMPARE_POOL.slice()).slice(0, 3).map(n => STAGES.find(s2 => s2.name === n)).sort((a, b) => b.km - a.km);
+                    if (pick[0].km / pick[1].km < 1.25) continue;
+                    return ['Hangisi daha büyük?', pick.map(q => q.name), `${pick[0].name}: ${formatKm(pick[0].km)}, ${pick[1].name}: ${formatKm(pick[1].km)}, ${pick[2].name}: ${formatKm(pick[2].km)} yarıçapında.`];
+                }
+            }
+            if (!quizBag.length) quizBag = shuffle(QUIZ.map((q, i) => i));
+            return QUIZ[quizBag.pop()];
+        }
+        function quizReward() {
+            return 20 + Math.round(game.player.stage * 0.4);
+        }
+        function openQuiz() {
+            if (!quizReady || game.state !== 'playing') return;
+            const [q, opts, why] = quizReady;
+            quizReady = null;
+            quizTimer = 80;
+            quizBtn.classList.add('invisible');
+            const reward = quizReward();
+            $id('quizHead').textContent = `🎓 Bilgi sorusu • doğru cevap +${reward} KP`;
+            $id('quizText').textContent = q;
+            const res = $id('quizResult'), done = $id('quizDoneBtn'), box = $id('quizOptions');
+            res.classList.add('hidden');
+            done.classList.add('hidden');
+            box.textContent = '';
+            const base = 'w-full text-left px-3 py-3 rounded-2xl text-sm font-semibold border ';
+            const btns = shuffle(opts.slice()).map((o) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = base + 'bg-slate-800/70 border-slate-700/60 text-white cursor-pointer';
+                b.textContent = o;
+                b.addEventListener('click', () => {
+                    const ok = o === opts[0];
+                    btns.forEach((x) => {
+                        x.disabled = true;
+                        x.className = base + (x.textContent === opts[0] ? 'bg-emerald-500/20 border-emerald-400 text-emerald-200' : x === b ? 'bg-rose-500/20 border-rose-400 text-rose-200' : 'bg-slate-900/70 border-slate-700/50 text-slate-500');
+                    });
+                    if (ok) {
+                        game.kp += reward;
+                        game.stats.quizRight++;
+                        SoundEngine.playUpgrade();
+                        buzz(20);
+                    }
+                    res.textContent = (ok ? `✅ Doğru! +${reward} KP. ` : `Doğrusu: ${opts[0]}. `) + why;
+                    res.classList.remove('hidden');
+                    done.classList.remove('hidden');
+                });
+                box.appendChild(b);
+                return b;
+            });
+            openSheet(quizModal);
+        }
+
+        // --- Yan görevler ---
+        let quest = null, questTimer = 20;
+        function updateQuest(dt) {
+            if (!quest) {
+                questTimer -= dt;
+                if (questTimer > 0 || game.introT > 0) return;
+                const def = QUESTS[Math.floor(Math.random() * QUESTS.length)];
+                const n = def.n();
+                quest = { text: def.text(n), stat: def.stat, n, from: game.stats[def.stat], left: 90, kp: 15 + Math.round(game.player.stage * 0.35) };
+                return;
+            }
+            quest.left -= dt;
+            if (game.stats[quest.stat] - quest.from >= quest.n) {
+                game.kp += quest.kp;
+                notify(`🎯 Görev tamam: ${quest.text} (+${quest.kp} KP)`);
+                SoundEngine.playUpgrade();
+                quest = null;
+                questTimer = 10;
+            } else if (quest.left <= 0) {
+                quest = null;
+                questTimer = 6;
+            }
+        }
+        function updateLearning(dt) {
+            updateQuest(dt);
+            if (!quizReady) {
+                quizTimer -= dt;
+                if (quizTimer <= 0) {
+                    quizReady = makeQuiz();
+                    quizBtn.textContent = `🎓 Soru: +${quizReward()} KP`;
+                    quizBtn.classList.remove('invisible');
+                }
+            }
+        }
+
         let powerRowKey = '';
         function updatePowerRow() {
             const chips = [];
@@ -3957,6 +4408,7 @@
             for (const k of POWER_KEYS) {
                 if (game.powers[k] > 0) chips.push(['', `${POWER_DEFS[k].icon} ${Math.ceil(game.powers[k])}s`]);
             }
+            if (quest) chips.unshift(['', `🎯 ${quest.text} ${quest.n > 1 ? Math.min(quest.n, game.stats[quest.stat] - quest.from) + '/' + quest.n : ''}`]);
             const key = chips.join('|');
             if (key === powerRowKey) return;
             powerRowKey = key;
@@ -4274,6 +4726,7 @@
                 const nx = dx / d, ny = dy / d;
                 if (!g.seen && d < g.radius + span * 0.3 && game.introT <= 0) {
                     g.seen = true;
+                    discover(g.stage);
                     const r = realRatio(g.stage, p.stage);
                     notify(`🪐 ${getStage(g.stage).name}` + (r > 1 ? `: gerçekte senden ${formatTimes(r)} geniş` : ' yakınından geçiyorsun'));
                 }
@@ -4283,8 +4736,33 @@
                     p.vx -= nx * pull;
                     p.vy -= ny * pull;
                 }
+                // Kütleçekim sapanı: yüzeye değmeden hızla yakın geç, uzaklaşırken hızlan
+                const near = g.radius * 1.55 + p.visualRadius * 2;
+                const spd = Math.hypot(p.vx, p.vy);
+                if (g.slingCd > 0) g.slingCd -= dt;
+                if (d < near) {
+                    if (spd > 110 * scaleFactor && !(g.slingCd > 0)) g.slingT = (g.slingT || 0) + dt;
+                } else if (g.slingT) {
+                    if (g.slingT > 0.55 && spd > 90 * scaleFactor) {
+                        p.slingT = 1.8;
+                        p.vx *= 1.7;
+                        p.vy *= 1.7;
+                        g.slingCd = 10;
+                        const kp = 8 + Math.round(p.stage * 0.25);
+                        game.kp += kp;
+                        game.stats.slings++;
+                        p.boostEnergy = Math.min(100, p.boostEnergy + 35);
+                        addFloat(p.x, p.y - p.visualRadius * 1.8, `🚀 Kütleçekim sapanı! +${kp} KP`, '#7dd3fc');
+                        if (game.stats.slings === 1) notify('🚀 Voyager araçları da gezegenlerden böyle hız aldı');
+                        SoundEngine.playPulse();
+                        buzz(25);
+                    }
+                    g.slingT = 0;
+                }
                 const minD = g.radius + p.visualRadius * 0.9;
                 if (d < minD) {
+                    g.slingT = 0;
+                    g.slingCd = 1.5;
                     p.x = g.x + nx * minD;
                     p.y = g.y + ny * minD;
                     const vn = p.vx * nx + p.vy * ny;
@@ -4331,6 +4809,7 @@
             const bhChance = p.stage < 8 ? 0 : (playerIsBH ? 0.12 : (p.stage < 40 ? 0.035 : 0.06));
             const isHazardBH = roll < bhChance;
             const isPrey = !isHazardBH && roll < 0.76;
+            let mini = false;
             if (isHazardBH) {
                 stageIdx = FIRST_BH_INDEX + Math.floor(Math.random() * (STAGES.length - FIRST_BH_INDEX));
             } else if (playerIsBH) {
@@ -4340,6 +4819,18 @@
                     : FIRST_BH_INDEX - 1 - Math.floor(Math.random() * 45);
             } else if (isPrey) {
                 stageIdx = Math.max(0, p.stage - Math.floor(Math.random() * 8));
+                // Dörtte biri: geride bıraktığın dünyalar, gerçek boy oranıyla (Jüpiter'in yanında minicik Dünya)
+                if (p.stage > 12 && Math.random() < 0.26) {
+                    for (let t = 0; t < 12; t++) {
+                        const c = Math.random() < 0.5 ? FAMOUS[Math.floor(Math.random() * FAMOUS.length)] : Math.floor(Math.random() * p.stage);
+                        const r = c < p.stage ? realRatio(c, p.stage) : 0;
+                        if (r > 1 / 130 && r < 0.4) {
+                            stageIdx = c;
+                            mini = true;
+                            break;
+                        }
+                    }
+                }
             } else {
                 stageIdx = Math.min(FIRST_BH_INDEX - 1, p.stage + 1 + Math.floor(Math.random() * 10));
             }
@@ -4354,13 +4845,15 @@
             // Çevredeki cisimler gerçek boy oranına göre küçük ya da büyük görünür
             const rr = isBH || playerIsBH ? 0 : realRatio(stageIdx, p.stage);
             if (rr) {
-                const k = Math.pow(rr, 0.8) * (0.88 + Math.random() * 0.24);
-                rad = p.visualRadius * (isPrey ? Math.max(0.34, Math.min(0.95, k)) : Math.max(1.02, Math.min(2.9, k)));
+                const k = rr * (mini ? 1 : 0.94 + Math.random() * 0.12);
+                rad = p.visualRadius * (isPrey ? Math.max(mini ? 0.13 : 0.3, Math.min(0.95, k)) : Math.max(1.02, Math.min(2.9, k)));
             }
 
             // Gerçekçi boyut-yoğunluk oranı: gaz devleri kabarık/büyük, aşırı yoğun cisimler kompakt görünür
             if (!isBH) {
-                if (density <= 0.65) {
+                if (rr) {
+                    // gerçek oran zaten uygulandı
+                } else if (density <= 0.65) {
                     rad *= 1.18;
                 } else if (density >= 1.8) {
                     rad *= 0.8;
@@ -4373,7 +4866,7 @@
             if (isPrey || (playerIsBH && !isHazardBH)) {
                 const maxPow = getPlayerPower() * 0.9;
                 const pow = calcEffectivePower(rad, density);
-                if (pow > maxPow) rad *= (maxPow / pow) * (0.78 + Math.random() * 0.22);
+                if (pow > maxPow) rad *= (maxPow / pow) * (0.93 + Math.random() * 0.07);
             }
 
             let chosenX = 0, chosenY = 0, ok = false;
@@ -4415,7 +4908,8 @@
                 stage: stageIdx,
                 radius: rad,
                 density: density,
-                mass: isBH ? stageStepMass * (playerIsBH ? 0.7 : 3.5) : Math.max(2.2, stageStepMass * 0.42 * massDensity),
+                mass: isBH ? stageStepMass * (playerIsBH ? 0.7 : 3.5) : mini ? Math.max(1.6, (getStage(p.stage + 1).reqMass - getStage(p.stage).reqMass) * 0.12) : Math.max(2.2, stageStepMass * 0.42 * massDensity),
+                mini,
                 rot: Math.random(),
                 rotSpeed: (0.02 + Math.random() * 0.04) * (RETROGRADE[st.name] ? -1 : 1),
                 cloudRot: Math.random(),
@@ -4721,6 +5215,17 @@
                 p.prevRadius = prevRadius;
                 p.prevPoly = prevPoly;
                 const curSt = getStage(p.stage);
+                for (let i = prevStage + 1; i <= p.stage; i++) discover(i);
+                const kindOf = (t) => (t === 'terra' || t === 'eyeball' ? 'terra' : t);
+                if (kindOf(curSt.type) !== kindOf(getStage(prevStage).type) && KIND_INFO[curSt.type] && !game.kinds[curSt.type]) {
+                    game.kinds[curSt.type] = 1;
+                    notify(`✨ Yeni tür: ${KIND_INFO[curSt.type][0]}`);
+                }
+                shockwaves.push({ x: p.x, y: p.y, r: prevRadius, maxR: prevRadius * 5, life: 0.7, maxLife: 0.7, color: curSt.c3 });
+                for (let i = 0; i < 10; i++) {
+                    const a = i / 10 * Math.PI * 2, v = 150 * worldScale();
+                    pushParticle({ x: p.x, y: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, size: prevRadius * 0.16, life: 0.7, maxLife: 0.7, kind: 'spark', color: curSt.c3 });
+                }
                 p.radius = curSt.radius;
                 p.poly = makeShape(p.stage);
                 p.morphTimer = p.morphDuration;
@@ -4858,6 +5363,7 @@
                 if (game.comboTimer <= 0) game.combo = 0;
             }
             updateNotify(dt);
+            updateLearning(dt);
             slowTick += dt;
             if (slowTick > 0.5) {
                 slowTick = 0;
@@ -4868,6 +5374,10 @@
             if (saveTimer <= 0) {
                 saveTimer = 6;
                 saveRun();
+                if (metaDirty) {
+                    metaDirty = false;
+                    saveMeta();
+                }
             }
 
             if (game.storyTimer > 0) {
@@ -4913,7 +5423,8 @@
             const scaleFactor = worldScale();
             const boostMult = boosting ? (1.72 + game.upgrades.boost * 0.14) : 1.0;
             const accel = 350 * scaleFactor * boostMult;
-            const maxSpd = 240 * scaleFactor * boostMult;
+            if (p.slingT > 0) p.slingT -= dt;
+            const maxSpd = 240 * scaleFactor * boostMult * (p.slingT > 0 ? 1.65 : 1);
 
             p.vx += ix * accel * dt;
             p.vy += iy * accel * dt;
@@ -5071,6 +5582,8 @@
                         });
                         addCombo();
                         game.stats.eaten++;
+                        if (b.mini) game.stats.minis++;
+                        if (!b.golden && b.seedKey >= 0) discover(b.stage);
                         const kpBefore = game.kp;
                         absorbMass(Math.max(2, b.mass * 0.88), b.golden ? 40 + Math.round(p.stage * 0.5) : Math.max(1, Math.round(1 + b.stage * 0.22)));
                         if (b.golden) {
@@ -5389,6 +5902,7 @@
                 if (d < p.visualRadius + r) {
                     const def = POWER_DEFS[pu.kind];
                     game.powers[pu.kind] = def.dur;
+                    game.stats.powerups++;
                     addFloat(p.x, p.y - p.visualRadius * 1.6, `${def.icon} ${def.name}`, def.color);
                     shockwaves.push({ x: pu.x, y: pu.y, r, maxR: p.visualRadius * 3.5, life: 0.5, maxLife: 0.5, color: def.color });
                     SoundEngine.playUpgrade();
@@ -6000,6 +6514,38 @@
                 ctx.strokeText(ft.text, x, y);
                 ctx.fillStyle = ft.color;
                 ctx.fillText(ft.text, x, y);
+            }
+            // En yakındaki birkaç cismin adı ve gerçek boy oranı
+            if (meta.labels && game.introT <= 0) {
+                const p = game.player, lim = p.visualRadius * 7;
+                const near = [];
+                for (const b of bodies) {
+                    if (b.mass <= 0 || b.rotSpeed === 0.3) continue;
+                    const d = Math.hypot(b.x - p.x, b.y - p.y) - b.radius;
+                    if (d < lim) near.push([d, b]);
+                }
+                near.sort((a, b) => a[0] - b[0]);
+                ctx.font = '600 11px -apple-system, "Segoe UI", sans-serif';
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = 'rgba(2, 6, 18, 0.8)';
+                const placed = [];
+                for (const [d, b] of near.slice(0, 4)) {
+                    const [x, y] = toScreen(b.x, b.y);
+                    const r = realRatio(b.stage, p.stage);
+                    if (b.labelFor !== p.stage) {
+                        b.labelFor = p.stage;
+                        b.label = getStage(b.stage).name.replace(/ \(.*/, '') + (!r ? '' : r > 1.15 ? ` • ${formatTimes(r)} büyük` : r < 0.87 ? ` • ${formatTimes(1 / r)} küçük` : ' • senin boyunda');
+                        b.labelEat = canPlayerEat(b);
+                    }
+                    const ly = y - b.radius * game.camera.zoom - 10;
+                    // Üst üste binecek ismi yazma, en yakındaki öncelikli
+                    if (placed.some(q => Math.abs(q[0] - x) < 165 && Math.abs(q[1] - ly) < 15)) continue;
+                    placed.push([x, ly]);
+                    ctx.globalAlpha = Math.min(0.9, (1 - Math.max(0, d) / lim) * 2);
+                    ctx.strokeText(b.label, x, ly);
+                    ctx.fillStyle = b.labelEat ? '#a5f3fc' : '#fecaca';
+                    ctx.fillText(b.label, x, ly);
+                }
             }
             // Devlerin adı ve gerçek boyu
             for (const g of giants) {
@@ -6697,6 +7243,8 @@
             if (e.code === 'Escape' || e.code === 'KeyP') {
                 if (e.repeat) return;
                 if (game.state === 'playing') openPauseModal();
+                else if (!cardModal.classList.contains('hidden')) closeSheet(cardModal);
+                else if (!atlasModal.classList.contains('hidden')) closeSheet(atlasModal);
                 else if (!pauseModal.classList.contains('hidden')) closePauseModal();
                 else if (!coreModal.classList.contains('hidden')) closeCoreModal();
                 else if (!guideModal.classList.contains('hidden')) closeGuideModal();
@@ -6749,6 +7297,23 @@
         pauseBtn.addEventListener('click', openPauseModal);
         resumeBtn.addEventListener('click', closePauseModal);
         toMenuBtn.addEventListener('click', goToMenu);
+        $id('atlasBtn').addEventListener('click', openAtlas);
+        $id('menuAtlasBtn').addEventListener('click', openAtlas);
+        $id('closeAtlasBtn').addEventListener('click', () => closeSheet(atlasModal));
+        $id('closeCardBtn').addEventListener('click', () => closeSheet(cardModal));
+        $id('quizDoneBtn').addEventListener('click', () => closeSheet(quizModal));
+        quizBtn.addEventListener('click', openQuiz);
+        const openMyCard = () => { if (game.state === 'playing') openCard(game.player.stage); };
+        evoToastEl.addEventListener('click', openMyCard);
+        evoToastEl.addEventListener('keydown', (e) => { if (e.code === 'Enter') openMyCard(); });
+        const labelBtn = $id('labelBtn');
+        const showLabelState = () => { labelBtn.textContent = `🏷️ Gezegen adları: ${meta.labels ? 'Açık' : 'Kapalı'}`; };
+        labelBtn.addEventListener('click', () => {
+            meta.labels = !meta.labels;
+            saveMeta();
+            showLabelState();
+        });
+        showLabelState();
         openCoreBtn.addEventListener('click', openCoreModal);
         closeCoreBtn.addEventListener('click', closeCoreModal);
         guideBtn.addEventListener('click', openGuideModal);
@@ -6828,6 +7393,7 @@
             if (kitLocal) kitLocal.pump(3);
 
             const raw = ts - prevTs;
+            drawCard(dt);
             if (game.state === 'menu') {
                 renderMenuScene(dt);
             } else if (game.state === 'playing') {
