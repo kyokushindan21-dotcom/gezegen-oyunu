@@ -1338,7 +1338,7 @@
     <div id="startOverlay" class="fixed inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-[2px]">
         <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border border-indigo-400/25">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-semibold mb-3">
-                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v12.0 • <span id="menuStageCount">264</span> AŞAMA
+                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v13.0 • <span id="menuStageCount">264</span> AŞAMA
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-200 bg-clip-text text-transparent">
                 KOZMİK EVRİM
@@ -1422,6 +1422,8 @@
                     <p>• <strong>Kalıntı Çarpışmaları:</strong> Kırmızı kenar yansıması ve sismik ses, arkada toplanabilir kalıntı bırakan gezegen çarpışmasının yönünü gösterir.</p>
                     <p>• <strong>Yoğunluk & Kütle Farkı:</strong> Küçük ama aşırı yoğun cisimler (metal çekirdekler, pulsarlar) büyük gaz devlerinden daha güçlüdür; yaklaşınca ince kırmızı uyarı halkasıyla belli olurlar.</p>
                     <p>• <strong>Kara Delikler & Görelilik:</strong> Yaklaştıkça dış evrende zaman hızlanır ve gelgit kuvveti seni parça parça çeker. Kara delikler birbirini yiyebilir.</p>
+                    <p>• <strong>Devler:</strong> Senden kat kat büyük gerçek dünyalar yolunun üzerinde belirir. Yanlarından geçebilirsin, yüzeylerine çakılırsan kütle kaybedersin.</p>
+                    <p>• <strong>Gerçek Boyutlar:</strong> Aşamalar gerçek yarıçapa göre dizilidir. Çevrendeki cisimler de gerçek boy oranına yakın görünür, çok büyük farklar ekrana sığsın diye sınırlanır. Uzak ötegezegenlerin yüzeyi hiç görülmediği için onların görünümü bilimsel tahmindir.</p>
                     <p>• <strong>Güçlendirmeler:</strong> 🛡️ Kalkan hasarı engeller, 🧲 Mıknatıs uzaktan çeker, ✨ Çift Hasat kütle ve KP'yi ikiye katlar, ❄️ Donma evreni yavaşlatır.</p>
                     <p>• <strong>Kombo:</strong> Ara vermeden yuttukça KP çarpanın 3 kata kadar çıkar.</p>
                     <p>• <strong>Uydu Kalkanı:</strong> Uyduların düşman plazmasını senin yerine karşılar, ama bu sırada yok olur.</p>
@@ -2087,6 +2089,143 @@
             ['Kuantum Tekilliği (Omega)', 'blackhole', '#000000', '#38bdf8', '#ffffff']
         ];
 
+        // ---------------------------------------------------------------------
+        // GERÇEK YARIÇAPLAR (km). D: Dünya yarıçapı, G: Güneş yarıçapı cinsinden.
+        // Kaynak: NASA Exoplanet Archive ve yayımlanmış ölçümler (yuvarlatılmış).
+        // ---------------------------------------------------------------------
+        const REAL_KM = {
+            'Kozmik Toz': 5e-9, 'Silikat Çakılı': 1e-5, 'Karbonlu Kondrit': 3e-4, 'Demir Göktaşı': 1.3e-3, 'Buzul Parçası': 5e-3,
+            '67P/Churyumov': 1.7, 'Halley Kuyrukluyıldızı': 5.5, 'Hale-Bopp': 30, 'NEOWISE': 2.5, 'Shoemaker-Levy 9': 0.9,
+            'Oumuamua (Yıldızlararası)': 0.1, '2I/Borisov': 0.4, 'Itokawa': 0.165, 'Ryugu': 0.45, 'Bennu Asteroiti': 0.245,
+            'Dimorphos': 0.076, 'Didymos': 0.39, 'Eros 433': 8.4, 'Apophis 99942': 0.17, 'Gaspra 951': 6.1, 'Ida 243': 15.7,
+            'Arrokoth (Ultima Thule)': 9, 'Psyche 16 (Metal)': 111, 'Lutetia 21': 49, 'Hygiea 10': 217, 'Pallas 2': 256, 'Vesta 4': 263,
+            'Phobos': 11.3, 'Deimos': 6.2, 'Amalthea': 83.5, 'Hyperion': 135, 'Phoebe': 106.5, 'Mimas (Ölüm Yıldızı)': 198, 'Enceladus': 252,
+            'Tethys': 531, 'Dione': 561, 'Rhea': 764, 'Iapetus (İki Yüzlü)': 734, 'Miranda': 236, 'Ariel': 579, 'Umbriel': 585, 'Titania': 788,
+            'Oberon': 761, 'Proteus': 210, 'Nereid': 178, 'Charon': 606, 'Ceres': 470, 'Orcus': 455, 'Salacia': 423, 'Ixion': 355, 'Varuna': 334,
+            'Quaoar': 545, 'Sedna': 453, 'Gonggong': 615, 'Haumea': 780, 'Makemake': 715, 'Plüton': 1188, 'Eris': 1163, 'Triton': 1353,
+            'Europa': 1561, 'İo (Volkanik)': 1822, 'Ay (Luna)': 1737, 'Callisto': 2410, 'Ganymede': 2634, 'Titan': 2575, 'Merkür': 2440,
+            'Mars': 3390, 'Venüs': 6052, 'Dünya (Terra)': 6371, 'Neptün': 24622, 'Uranüs': 25362, 'Satürn': 58232, 'Jüpiter': 69911,
+            'Sirius B (Beyaz Cüce)': 5850, 'Nötron Yıldızı': 11, 'Yengeç Pulsarı': 10, 'Vela Pulsarı': 10, 'SGR 1806-20 (Magnetar)': 10,
+            'Gaia BH1': 28, 'Cygnus X-1': 63, 'Gaia BH3': 97, 'Sagittarius A*': 1.27e7, 'M87* (Powehi)': 1.92e10,
+            'TON 618 (Ultrakütleli)': 1.95e11, 'Phoenix A*': 2.95e11
+        };
+        const REAL_D = {
+            'Draugr (Pulsar Gezegeni)': 0.33, 'Kepler-37b': 0.3, 'Kepler-444b': 0.41, 'Kepler-444c': 0.52, 'Kepler-444d': 0.54, 'Kepler-444e': 0.56,
+            'Kepler-444f': 0.77, 'TRAPPIST-1d': 0.788, 'TRAPPIST-1h': 0.755, 'YZ Ceti b': 0.913, 'YZ Ceti c': 1.05, 'YZ Ceti d': 1.03,
+            'Proxima Centauri d': 0.69, 'Proxima Centauri b': 1.02, 'TRAPPIST-1b': 1.116, 'TRAPPIST-1c': 1.097, 'TRAPPIST-1e': 0.92,
+            'TRAPPIST-1f': 1.045, 'TRAPPIST-1g': 1.129, 'Teegarden b': 1.05, 'Teegarden c': 1.02, 'TOI-700 d': 1.07, 'TOI-700 e': 0.95,
+            'TOI-715 b': 1.55, 'Ross 128 b': 1.11, 'Luyten b': 1.51, 'Wolf 1069 b': 1.08, 'GJ 1002 b': 1.03, 'GJ 1002 c': 1.1, 'GJ 1061 d': 1.16,
+            'GJ 887 e (2026)': 1.12, 'Kepler-186f': 1.17, 'Kepler-62e': 1.61, 'Kepler-62f': 1.41, 'Kepler-442b': 1.34, 'Kepler-452b': 1.63,
+            'Kepler-296e': 1.53, 'Kepler-1229b': 1.4, 'Kepler-1649c': 1.06, 'Kepler-283c': 1.82, 'Gliese 667Cc': 1.77, 'Gliese 180 c': 2.41,
+            'Gliese 581 g': 1.5, 'Tau Ceti e': 1.8, 'Tau Ceti f': 1.81, 'Kapteyn b': 1.6, 'Wolf 1061c': 1.66, 'LHS 1140 b': 1.73, 'LHS 3844 b': 1.3,
+            'GJ 1132 b': 1.19, 'GJ 357 d': 2.34, 'HD 40307 g': 2.56, 'HD 85512 b': 1.8, 'HD 219134 b': 1.55, 'CoRoT-7b (Lav Okyanusu)': 1.58,
+            'Kepler-10b': 1.47, 'Kepler-78b': 1.2, 'K2-141b (Kaya Yağmuru)': 1.51, 'TOI-561 b': 1.42, 'TOI-1452 b (Su Dünyası)': 1.67,
+            'TOI-406 b (2024)': 1.32, 'TOI-406 c (2024)': 2.08, 'TOI-2285 b': 1.74, '55 Cancri e (Janssen)': 1.88, 'OGLE-2005-BLG-390Lb': 2.2,
+            'Kepler-22b': 2.1, 'Poltergeist (Pulsar)': 1.5, 'Phobetor (Pulsar)': 1.5, 'GJ 1214 b (Okyanusya)': 2.74, 'K2-18 b (Hycean)': 2.61,
+            'TOI-270 d': 2.13, 'Kepler-11b': 1.8, 'Kepler-11c': 2.87, 'Kepler-11d': 3.12, 'Kepler-11e': 4.19, 'Kepler-11f': 2.49, 'Kepler-36b': 1.5,
+            'Kepler-36c': 3.68, 'Kepler-138 d': 1.51, 'HD 97658 b': 2.12, 'GJ 436 b (Yanan Buz)': 4.17, 'GJ 3470 b': 4.57, 'HAT-P-11 b': 4.36,
+            'HAT-P-26 b': 6.33, 'LTT 9779 b (Ayna Dünya)': 4.72, 'DS Tucanae Ab (2026)': 5.7, 'TOI-849 b (Çıplak Çekirdek)': 3.44,
+            'Dulcinea (Mu Arae c)': 3.4, 'WASP-107 b (Pamuk Dev)': 10.5, 'Kepler-51 b': 6.9, 'Kepler-51 c': 9, 'Kepler-51 d': 9.5,
+            'TOI-3757 b (Marshmallow)': 12, 'WASP-39 b': 14.2, 'WASP-96 b': 13.4, 'Kepler-16 b (Tatooine)': 8.45, 'TIC 172900988 b': 11.2,
+            'Smertrios (HD 149026b)': 8.3, 'Harriot (55 Cancri f)': 7.59, 'J1407 b (Süper Halka)': 11, 'Dimidium (51 Pegasi b)': 14.1,
+            'HD 189733 b (Cam Yağmuru)': 12.7, 'HD 209458 b (Osiris)': 15.2, 'TrES-2b (Karanlık Dev)': 13.6, 'WASP-12 b (Yutulan Dev)': 22,
+            'WASP-17 b': 21, 'WASP-18 b': 13.9, 'WASP-43 b': 11.6, 'WASP-76 b (Demir Yağmuru)': 20.8, 'WASP-121 b': 19.5, 'KELT-9 b (En Sıcak Dev)': 21.7,
+            'Kepler-7 b': 18, 'Galileo (55 Cancri b)': 13.9, 'Brahe (55 Cancri c)': 8.51, 'Lipperhey (55 Cancri d)': 13, 'Saffar (Ups And b)': 14,
+            'Samh (Ups And c)': 13.6, 'Majriti (Ups And d)': 13.3, 'Quijote (Mu Arae b)': 13.5, 'Rocinante (Mu Arae d)': 13.1, 'Sancho (Mu Arae e)': 13.4,
+            'Aegir (Eps Eri b)': 13.8, 'Tadmor (Gamma Cep b)': 12.6, 'Thestias (Pollux b)': 13.3, 'Spe (14 And b)': 12.7, 'Arion (18 Del b)': 12.2,
+            'Arkas (41 Lyn b)': 12.8, 'Hypatia (Iota Dra b)': 12.1, 'Amateru (Eps Tau b)': 12.3, 'Meztli (HD 104985b)': 12.4, 'GJ 504 b (Pembe Dev)': 10.8,
+            'HR 8799 b': 13.4, 'HR 8799 c': 13.45, 'HR 8799 d': 13.5, 'HR 8799 e': 13.1, 'Beta Pictoris b': 16.4, 'WD 1856 b (2026 JWST)': 10.4,
+            'TOI-4201 b': 13.1, 'HD 100546 b (Genç Dev)': 77, 'Gliese 229 B (Kahverengi Cüce)': 11.3, 'Teide 1 (Alt-Yıldız)': 14.6
+        };
+        const REAL_G = {
+            'EBLM J0555-57Ab': 0.084, 'TRAPPIST-1 Yıldızı': 0.119, 'Proxima Centauri': 0.154, 'Barnard Yıldızı': 0.187, 'Wolf 359': 0.144,
+            'Luyten Yıldızı': 0.29, 'Epsilon Eridani': 0.735, '61 Cygni A': 0.665, 'Alpha Centauri B': 0.863, 'Tau Ceti': 0.793, 'Güneş (Sol)': 1,
+            'Alpha Centauri A': 1.22, 'Procyon A': 2.05, 'Altair': 1.8, 'Fomalhaut': 1.84, 'Sirius A': 1.71, 'Vega': 2.36, 'Pollux (Turuncu Dev)': 9.06,
+            'Arcturus': 25.4, 'Aldebaran (Kızıl Dev)': 45, 'Capella A': 12, 'Spica (Mavi Dev)': 7.5, 'Rigel (Mavi Süperdev)': 78, 'Deneb': 203,
+            'Canopus': 71, 'Antares': 680, 'Betelgeuse': 764, 'VY Canis Majoris': 1420, 'UY Scuti (Üstdev)': 909, 'Stephenson 2-18': 2150, 'R136a1 (Hiperdev)': 42
+        };
+        for (const k in REAL_D) REAL_KM[k] = REAL_D[k] * 6371;
+        for (const k in REAL_G) REAL_KM[k] = REAL_G[k] * 695700;
+
+        // Yıldızların yüzey sıcaklığı (Kelvin): gerçek renkleri bundan hesaplanır
+        const STAR_K = {
+            'EBLM J0555-57Ab': 2700, 'TRAPPIST-1 Yıldızı': 2566, 'Proxima Centauri': 2990, 'Barnard Yıldızı': 3200, 'Wolf 359': 2750, 'Luyten Yıldızı': 3380,
+            'Epsilon Eridani': 5080, '61 Cygni A': 4450, 'Alpha Centauri B': 5260, 'Tau Ceti': 5320, 'Güneş (Sol)': 5772, 'Alpha Centauri A': 5790,
+            'Procyon A': 6530, 'Altair': 7700, 'Fomalhaut': 8590, 'Sirius A': 9940, 'Vega': 9600, 'Pollux (Turuncu Dev)': 4590, 'Arcturus': 4290,
+            'Aldebaran (Kızıl Dev)': 3900, 'Capella A': 4970, 'Spica (Mavi Dev)': 25300, 'Rigel (Mavi Süperdev)': 12100, 'Deneb': 8525, 'Canopus': 7400,
+            'Antares': 3660, 'Betelgeuse': 3600, 'VY Canis Majoris': 3490, 'UY Scuti (Üstdev)': 3365, 'Stephenson 2-18': 3200, 'R136a1 (Hiperdev)': 46000,
+            'Sirius B (Beyaz Cüce)': 25000, 'Teide 1 (Alt-Yıldız)': 2600, 'KELT-9 b (En Sıcak Dev)': 4600
+        };
+        function kelvinToRgb(k) {
+            const t = k / 100;
+            let r = t <= 66 ? 255 : 329.7 * Math.pow(t - 60, -0.1332);
+            let g = t <= 66 ? 99.47 * Math.log(t) - 161.12 : 288.12 * Math.pow(t - 60, -0.0755);
+            let b = t >= 66 ? 255 : (t <= 19 ? 0 : 138.52 * Math.log(t - 10) - 305.04);
+            return [r, g, b].map(v => Math.max(0, Math.min(255, v)));
+        }
+        function rgbHex(c) {
+            return '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+        }
+
+        // Gözlemlere daha yakın yüzey renkleri (koyu, orta, açık)
+        const REAL_PALETTE = {
+            '67P/Churyumov': ['#26221e', '#4b443c', '#81776a'], 'Halley Kuyrukluyıldızı': ['#1f1c1a', '#3f3a35', '#6f675e'],
+            'Hale-Bopp': ['#2a2724', '#514b45', '#8b8379'], 'NEOWISE': ['#28231f', '#4d443b', '#83786a'], 'Shoemaker-Levy 9': ['#29262a', '#4f4a4f', '#87807f'],
+            '2I/Borisov': ['#2b2523', '#524843', '#8b7f76'], 'Oumuamua (Yıldızlararası)': ['#3a211a', '#6b4031', '#a1705a'],
+            'Arrokoth (Ultima Thule)': ['#4a2a1f', '#7d4a38', '#b27f68'], 'Amalthea': ['#4d271c', '#83452f', '#b87d62'], 'Itokawa': ['#5a5048', '#8f8377', '#c4b8aa'],
+            'Ryugu': ['#1d1b1a', '#3a3734', '#66615c'], 'Bennu Asteroiti': ['#23211f', '#454240', '#767270'], 'Phobos': ['#4a4039', '#776960', '#a89a8e'],
+            'Sedna': ['#552a20', '#8d4a36', '#c08a72'], 'Gonggong': ['#4c251e', '#7f4537', '#b28270'], 'Varuna': ['#4a332a', '#7d5a4a', '#b39382'],
+            'Ixion': ['#4c372c', '#7f604e', '#b69a86'], 'Quaoar': ['#54392c', '#8c6550', '#c3a28d'], 'Makemake': ['#7c5440', '#bd9279', '#ecdccb'],
+            'Orcus': ['#5a5f66', '#969ba1', '#d2d5d8'], 'Eris': ['#a9a9a8', '#dcdcda', '#fbfbf9'], 'Haumea': ['#9ba0a5', '#d9dcdf', '#ffffff'],
+            'Miranda': ['#6d7074', '#a7aaad', '#dcdfe1'], 'Umbriel': ['#35363a', '#5b5c61', '#8b8c91'], 'Oberon': ['#4e4641', '#837972', '#bab0a8'],
+            'Titania': ['#5f5a56', '#98918b', '#cfc9c3'], 'Vesta 4': ['#56534e', '#99948b', '#d8d3c9'], 'Hyperion': ['#5b4c3e', '#9b8770', '#d6c4ac'],
+            'Neptün': ['#6fa3c4', '#8cbcd8', '#c3e0ee'], 'Uranüs': ['#8fc6cd', '#abdbe0', '#d6f0f1'], 'Titan': ['#a8702a', '#d59a45', '#edc47c'],
+            'Venüs': ['#c7a66d', '#e5cd9c', '#f7ecd2'], 'Jüpiter': ['#8f5f42', '#c99e78', '#efe3cf'], 'Satürn': ['#a48a5f', '#d9c08c', '#f3e6c3']
+        };
+
+        // Gerçek eksen eğikliği (derece) ve bize göre bakış açısı
+        const REAL_AXIS = {
+            'Merkür': [0, 6], 'Venüs': [-3, 6], 'Dünya (Terra)': [23.4, 8], 'Mars': [25.2, 8], 'Jüpiter': [3.1, 4], 'Satürn': [26.7, 20],
+            'Uranüs': [97.8, 18], 'Neptün': [28.3, 14], 'Plüton': [-57, 12], 'Ay (Luna)': [6.7, 3], 'Titan': [26.7, 6], 'Haumea': [20, 14]
+        };
+        const RETROGRADE = { 'Venüs': 1, 'Uranüs': 1, 'Plüton': 1, 'Triton': 1 };
+
+        // Halkalar: [iç yarıçap, dış yarıçap, opaklık, renk], gezegen yarıçapı cinsinden
+        const REAL_RINGS = {
+            'Satürn': [[1.24, 1.52, 0.3, '142,124,100'], [1.53, 1.74, 0.72, '205,183,145'], [1.74, 1.95, 0.92, '232,213,175'], [2.03, 2.21, 0.66, '208,189,154'], [2.225, 2.27, 0.6, '200,182,150']],
+            'Uranüs': [[1.6, 1.62, 0.25, '160,175,180'], [1.75, 1.77, 0.25, '160,175,180'], [1.98, 2.02, 0.6, '190,205,210']],
+            'Neptün': [[1.69, 1.72, 0.16, '170,190,205'], [2.14, 2.17, 0.2, '170,190,205'], [2.52, 2.56, 0.32, '190,205,215']],
+            'Haumea': [[2.8, 2.95, 0.4, '215,222,230']], 'Quaoar': [[7.3, 7.48, 0.38, '205,180,160']],
+            'J1407 b (Süper Halka)': [[1.5, 2.1, 0.7, '214,150,96'], [2.2, 2.7, 0.5, '190,120,76'], [2.8, 3.7, 0.65, '226,176,120'], [3.95, 4.3, 0.4, '176,116,80'], [4.45, 5.6, 0.5, '205,150,104']],
+            'Fomalhaut': [[4.6, 5.2, 0.3, '200,215,235']]
+        };
+
+        // Düzensiz cisimlerin gerçek en/boy oranı. waist: iki loblu gövdenin bel inceliği, top: topaç biçimi
+        const REAL_SHAPE = {
+            '67P/Churyumov': { b: 0.66, waist: 0.34 }, 'Halley Kuyrukluyıldızı': { b: 0.52, waist: 0.1 }, 'Oumuamua (Yıldızlararası)': { b: 0.2 },
+            'Itokawa': { b: 0.52, waist: 0.2 }, 'Arrokoth (Ultima Thule)': { b: 0.56, waist: 0.5, lump: 0.02 }, 'Ryugu': { b: 0.9, top: 1, lump: 0.02 },
+            'Bennu Asteroiti': { b: 0.9, top: 1, lump: 0.03 }, 'Didymos': { b: 0.94, top: 1, lump: 0.03 }, 'Dimorphos': { b: 0.82, lump: 0.05 },
+            'Eros 433': { b: 0.38, waist: 0.12 }, 'Ida 243': { b: 0.42, waist: 0.1 }, 'Gaspra 951': { b: 0.58 }, 'Apophis 99942': { b: 0.58, waist: 0.2 },
+            'Phobos': { b: 0.8, lump: 0.05 }, 'Deimos': { b: 0.76, lump: 0.05 }, 'Amalthea': { b: 0.56 }, 'Hyperion': { b: 0.66 },
+            'Proteus': { b: 0.94, lump: 0.04 }, 'Psyche 16 (Metal)': { b: 0.82, lump: 0.05 }, 'Lutetia 21': { b: 0.8, lump: 0.07 }, 'Hale-Bopp': { b: 0.86, lump: 0.08 }
+        };
+
+        // Aşamalar gerçek boyuta göre dizilir: gezegenler, ardından yıldızlar. Çökmüş yıldızlar ve kara delikler sonda kalır.
+        (function sortByRealSize() {
+            const find = (n) => STAGE_RAW.findIndex(r => r[0].indexOf(n) === 0);
+            const starAt = find('EBLM'), compactAt = find('Sirius B');
+            const mega = { 'Halka': 1.23, 'Dyson': 1.24, 'Matryoshka': 1.25 }; // Güneş benzeri yıldızların hemen ardı
+            const size = (r) => {
+                for (const k in mega) if (r[0].indexOf(k) === 0) return mega[k] * 695700;
+                return REAL_KM[r[0]];
+            };
+            const planets = STAGE_RAW.slice(0, starAt).sort((a, b) => size(a) - size(b));
+            const stars = STAGE_RAW.slice(starAt, compactAt).sort((a, b) => size(a) - size(b));
+            const rest = STAGE_RAW.slice(compactAt);
+            STAGE_RAW.length = 0;
+            STAGE_RAW.push(...planets, ...stars, ...rest);
+        })();
+
         const STAGES = STAGE_RAW.map((row, i) => ({
             name: row[0],
             type: row[1],
@@ -2094,14 +2233,60 @@
             c2: row[3],
             c3: row[4],
             ...(row[5] || {}),
+            km: REAL_KM[row[0]] || 0,
             reqMass: 0,
             radius: 12 * Math.pow(1.0185, i)
         }));
+
+        for (const st of STAGES) {
+            const pal = REAL_PALETTE[st.name];
+            if (pal) [st.c1, st.c2, st.c3] = pal;
+            const kelvin = STAR_K[st.name];
+            if (kelvin) {
+                const c = kelvinToRgb(kelvin).map(v => Math.max(40, 255 - (255 - v) * (kelvin > 5000 && kelvin < 7500 ? 1.15 : 1.6)));
+                st.c2 = rgbHex(c);
+                st.c1 = rgbHex([c[0] * 0.9, c[1] * 0.76, c[2] * 0.62]);
+                st.c3 = rgbHex(c.map(v => v + (255 - v) * 0.6));
+            }
+            const ax = REAL_AXIS[st.name];
+            if (ax) st.fixedTilt = ax[0] * Math.PI / 180;
+            st.incl = (ax ? ax[1] : 8) * Math.PI / 180;
+            if (st.rings && !ax) st.incl = 0.3;
+            st.ringBands = REAL_RINGS[st.name] || null;
+            if (st.rings || st.ringBands) st.hasRings = st.special !== 'ringworld';
+            st.irregular = st.type === 'meteor' || st.type === 'comet';
+            delete st.shape;
+        }
 
         // Kütle eğrisi: her aşama en az 4 birim ister, böylece ilk 40 aşama tek lokmada atlanmaz
         for (let i = 1; i < STAGES.length; i++) {
             const step = Math.max(4, 7 * Math.pow(1.062, i - 1) * 0.062);
             STAGES[i].reqMass = STAGES[i - 1].reqMass + step;
+        }
+
+        const COMPACT_INDEX = STAGES.findIndex(s => s.name.indexOf('Sirius B') === 0);
+
+        // Gerçek boy oranı. Çökmüş yıldızlar ve kurgusal yapılar kıyaslanmaz (0 döner).
+        function realRatio(otherIdx, myIdx) {
+            const a = getStage(otherIdx), b = getStage(myIdx);
+            if (!a.km || !b.km || (otherIdx >= COMPACT_INDEX) !== (myIdx >= COMPACT_INDEX)) return 0;
+            return a.km / b.km;
+        }
+        function trNum(v) {
+            return v.toLocaleString('tr-TR', { maximumFractionDigits: v < 10 ? 1 : 0 });
+        }
+        function formatKm(km) {
+            if (km >= 1e9) return trNum(km / 1e9) + ' milyar km';
+            if (km >= 1e6) return trNum(km / 1e6) + ' milyon km';
+            if (km >= 1) return trNum(km) + ' km';
+            if (km >= 1e-3) return trNum(km * 1e3) + ' m';
+            if (km >= 1e-6) return trNum(km * 1e5) + ' cm';
+            return trNum(km * 1e9) + ' mikron';
+        }
+        function formatTimes(r) {
+            if (r >= 1e9) return 'milyarlarca kat';
+            if (r >= 1e6) return trNum(r / 1e6) + ' milyon kat';
+            return trNum(r) + ' kat';
         }
 
         const FIRST_BH_INDEX = Math.max(0, STAGES.findIndex(s => s.type === 'blackhole'));
@@ -2207,7 +2392,7 @@
             "Sirius A": "Dünya'nın gece gökyüzünde görülebilen en parlak yıldızı (8.6 ışık yılı uzakta).",
             "Rigel (Mavi Süperdev)": "Avcı takımyıldızının Güneş'ten yaklaşık 120.000 kat daha parlak mavi süperdevi.",
             "Betelgeuse": "Ömrünün sonuna yaklaşmış, yakın gelecekte süpernova patlaması beklenen kızıl süperdev.",
-            "UY Scuti (Üstdev)": "Güneş'in yerine konsa Jüpiter'in yörüngesine kadar ulaşacak devasa kızıl üstdev.",
+            "UY Scuti (Üstdev)": "Güneş'in yaklaşık 909 katı genişlikte; Güneş'in yerine konsa Mars'ın yörüngesini aşacak kızıl üstdev.",
             "Stephenson 2-18": "Bilinen en büyük yarıçaplı yıldızlardan biri; içine milyarlarca Güneş sığabilir.",
             "R136a1 (Hiperdev)": "Güneş'ten yaklaşık 200 kat daha ağır ve milyonlarca kat daha parlak en kütleli yıldız.",
             "Sirius B (Beyaz Cüce)": "Dünya boyutuna sıkışmış ama Güneş kütlesinde olan aşırı yoğun yıldız kalıntısı.",
@@ -2448,9 +2633,6 @@
         // =====================================================================
         // 6. YARDIMCI FONKSİYONLAR & 3D PROSEDÜREL GEZEGEN DOKUSU
         // =====================================================================
-        const textureCache = new Map();
-        let texturesBuiltThisFrame = 0;
-
         function seededRand(seed) {
             let s = (seed >>> 0) || 1;
             return function () {
@@ -2465,7 +2647,7 @@
             const st = getStage(p.stage);
             hudStageName.textContent = st.name;
             hudStageBadge.textContent = p.stage < STAGES.length ? `${p.stage + 1}/${STAGES.length}` : `∞+${p.stage - STAGES.length + 1}`;
-            evoToastFact.textContent = getStageFact(p.stage);
+            evoToastFact.textContent = (st.km ? `Gerçek yarıçap: ${formatKm(st.km)}. ` : '') + getStageFact(p.stage);
             evoToastFact.classList.remove('hidden');
             evoToastEl.classList.remove('hidden');
         }
@@ -2490,42 +2672,34 @@
             return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
         }
 
-        function hash2D(x, y, seed) {
-            let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(seed, 1442695041);
-            n = (n ^ (n >>> 13)) >>> 0;
-            n = Math.imul(n, 1274126177) >>> 0;
+        // 3B gürültü: küre yüzeyinde doğrudan örneklenir, böylece ek yeri ve kutup büzülmesi olmaz
+        function hash3(x, y, z, seed) {
+            let n = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1440662683) ^ Math.imul(seed, 1442695041);
+            n = Math.imul(n ^ (n >>> 13), 1274126177);
             return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
         }
-
-        function periodicNoise(u, v, freqX, freqY, seed) {
-            const x = u * freqX;
-            const y = v * freqY;
-            const x0 = Math.floor(x);
-            const y0 = Math.floor(y);
-            const fx = x - x0;
-            const fy = y - y0;
-            const ux = fx * fx * (3 - 2 * fx);
-            const uy = fy * fy * (3 - 2 * fy);
-            const px0 = ((x0 % freqX) + freqX) % freqX;
-            const px1 = (px0 + 1) % freqX;
-            const a = hash2D(px0, y0, seed);
-            const b = hash2D(px1, y0, seed);
-            const c = hash2D(px0, y0 + 1, seed);
-            const d = hash2D(px1, y0 + 1, seed);
-            return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+        function noise3(x, y, z, seed) {
+            const x0 = Math.floor(x), y0 = Math.floor(y), z0 = Math.floor(z);
+            let fx = x - x0, fy = y - y0, fz = z - z0;
+            fx = fx * fx * (3 - 2 * fx);
+            fy = fy * fy * (3 - 2 * fy);
+            fz = fz * fz * (3 - 2 * fz);
+            const m = (a, b, t) => a + (b - a) * t;
+            return m(
+                m(m(hash3(x0, y0, z0, seed), hash3(x0 + 1, y0, z0, seed), fx), m(hash3(x0, y0 + 1, z0, seed), hash3(x0 + 1, y0 + 1, z0, seed), fx), fy),
+                m(m(hash3(x0, y0, z0 + 1, seed), hash3(x0 + 1, y0, z0 + 1, seed), fx), m(hash3(x0, y0 + 1, z0 + 1, seed), hash3(x0 + 1, y0 + 1, z0 + 1, seed), fx), fy),
+                fz);
         }
-
-        function fbmPeriodic(u, v, baseFreq, octaves, seed) {
-            let val = 0, amp = 0.5, norm = 0;
-            let fx = baseFreq, fy = Math.max(2, Math.floor(baseFreq * 0.5));
-            for (let o = 0; o < octaves; o++) {
-                val += periodicNoise(u, v, fx, fy, seed + o * 53) * amp;
+        function fbm3(x, y, z, freq, oct, seed) {
+            let v = 0, amp = 0.5, norm = 0;
+            for (let o = 0; o < oct; o++) {
+                v += noise3(x * freq + o * 17.3, y * freq + o * 9.1, z * freq + o * 5.7, seed + o * 53) * amp;
                 norm += amp;
                 amp *= 0.5;
-                fx *= 2;
-                fy *= 2;
+                freq *= 2.03;
             }
-            return val / norm;
+            // Değerleri ortadan uçlara yay (kontrast)
+            return Math.max(0, Math.min(1, (v / norm - 0.5) * 1.55 + 0.5));
         }
 
         function lerpColor(a, b, t) {
@@ -2537,353 +2711,646 @@
             ];
         }
 
-        function buildPlanetTexture(stageIdx, seedKey) {
-            const key = `${stageIdx}_${seedKey}`;
-            const hit = textureCache.get(key);
-            if (hit) {
-                // En son kullanılanı sona taşı (LRU)
-                textureCache.delete(key);
-                textureCache.set(key, hit);
-                return hit;
+        // Dünya'nın kıtaları [boylam, enlem] çokgenleri
+        const LAND = [
+            [-168,66,-156,71,-140,70,-125,70,-110,68,-95,69,-82,68,-86,63,-94,60,-92,57,-82,55,-79,52,-79,56,-77,62,-70,61,-64,58,-56,52,-60,50,-66,50,-65,46,-70,43,-74,40,-76,35,-81,31,-80,26,-82,29,-85,30,-90,29,-97,27,-97,20,-91,18,-90,21,-87,21,-88,16,-83,15,-83,10,-78,8,-82,8,-87,13,-95,16,-105,20,-107,25,-113,31,-115,31,-110,23,-114,27,-117,32,-121,35,-124,40,-124,47,-130,54,-138,59,-150,60,-158,57,-164,55,-158,59,-165,61,-162,64],
+            [-73,78,-60,82,-32,83,-18,79,-20,73,-32,68,-43,60,-52,65,-55,70,-66,76], [-80,73,-62,66,-72,63,-90,72], [-120,72,-104,73,-104,69,-117,69], [-95,80,-70,83,-78,76],
+            [-78,8,-72,12,-62,10,-52,5,-50,0,-44,-2,-35,-6,-39,-14,-41,-22,-48,-27,-54,-34,-58,-38,-65,-42,-68,-50,-66,-55,-74,-52,-75,-45,-73,-37,-70,-19,-76,-14,-81,-5,-80,1],
+            [-17,15,-17,21,-10,30,-6,36,10,37,11,33,20,31,32,31,37,21,43,12,51,12,47,4,40,-4,40,-15,35,-20,33,-27,27,-34,18,-34,14,-23,12,-15,13,-6,9,1,8,4,-4,5,-12,7],
+            [-9,37,-9,43,-1,44,-4,48,3,51,9,54,10,57,12,54,20,55,24,59,30,60,22,61,25,65,18,61,17,57,12,56,10,59,5,59,6,62,14,68,25,71,40,67,45,67,60,69,70,73,85,74,105,78,115,74,140,73,160,70,180,69,180,65,172,60,163,59,162,54,157,51,156,58,163,62,155,60,142,59,136,54,141,52,138,46,130,42,129,36,126,34,125,39,121,40,118,38,122,37,119,34,122,30,117,23,109,21,106,19,109,12,105,9,100,13,103,3,101,3,98,9,98,16,94,17,90,22,86,20,80,15,79,9,77,8,73,17,72,21,67,25,57,26,50,30,52,24,56,26,59,22,52,16,44,13,39,21,34,28,35,36,28,36,27,40,30,41,40,41,38,45,33,46,29,43,26,40,23,37,20,40,14,45,18,40,16,38,10,44,4,43,0,39,-5,36],
+            [114,-22,122,-18,130,-12,136,-12,140,-17,142,-11,146,-19,153,-26,150,-37,144,-39,138,-35,130,-32,116,-35],
+            [44,-16,50,-14,47,-25,44,-23], [-5,50,1,51,-2,56,-5,58,-4,54], [-10,52,-6,52,-6,55,-9,54], [-24,65,-14,65,-19,63], [130,32,136,34,141,36,142,42,145,43,141,45,139,38,133,35],
+            [109,1,115,-4,118,2,117,7], [95,5,104,-2,106,-6,101,-2], [105,-6,115,-8,114,-9,106,-8], [131,-1,141,-3,150,-10,142,-9,135,-4], [173,-35,178,-38,172,-44,167,-46,172,-41], [120,18,124,13,126,8,122,8]
+        ];
+        let landMap = null;
+        function isEarthLand(lonDeg, latDeg) {
+            if (!landMap) {
+                const c = document.createElement('canvas');
+                c.width = 720;
+                c.height = 360;
+                const g = c.getContext('2d', { willReadFrequently: true });
+                const fill = (poly) => {
+                    g.beginPath();
+                    for (let i = 0; i < poly.length; i += 2) g.lineTo((poly[i] + 180) * 2, (90 - poly[i + 1]) * 2);
+                    g.fill();
+                };
+                g.fillStyle = '#fff';
+                LAND.forEach(fill);
+                g.globalCompositeOperation = 'destination-out';
+                fill([47, 45, 53, 46, 54, 37, 50, 37]); // Hazar Denizi
+                const d = g.getImageData(0, 0, 720, 360).data;
+                landMap = new Uint8Array(720 * 360);
+                for (let i = 0; i < landMap.length; i++) landMap[i] = d[i * 4 + 3] > 127 ? 1 : 0;
             }
-            if (texturesBuiltThisFrame >= 2) return null;
-            texturesBuiltThisFrame++;
+            const x = ((Math.floor((lonDeg + 180) * 2) % 720) + 720) % 720;
+            const y = Math.max(0, Math.min(359, Math.floor((90 - latDeg) * 2)));
+            return landMap[y * 720 + x];
+        }
 
+        const DEG = 180 / Math.PI;
+        // Bir merkeze açısal yakınlık: merkezde 1, R derece uzakta 0
+        function near(lon, lat, L, B, R) {
+            let d = Math.abs(lon - L);
+            if (d > 180) d = 360 - d;
+            d *= Math.cos(((lat + B) / 2) / DEG);
+            return Math.max(0, 1 - Math.hypot(d, lat - B) / R);
+        }
+        function bandColor(stops, lat) {
+            for (let i = 1; i < stops.length; i++) {
+                if (lat <= stops[i][0]) return lerpColor(stops[i - 1][1], stops[i][1], (lat - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]));
+            }
+            return stops[stops.length - 1][1];
+        }
+        const mulColor = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+
+        const JUP_BANDS = [[-90, [118, 104, 94]], [-62, [150, 132, 114]], [-48, [188, 168, 142]], [-38, [176, 146, 116]], [-33, [222, 208, 184]], [-26, [230, 218, 196]],
+            [-20, [152, 96, 64]], [-12, [172, 118, 84]], [-7, [226, 206, 176]], [0, [240, 230, 212]], [6, [228, 206, 172]], [9, [146, 84, 52]], [17, [168, 112, 78]],
+            [20, [228, 214, 190]], [27, [222, 204, 174]], [31, [186, 150, 118]], [36, [212, 194, 166]], [50, [172, 152, 130]], [68, [138, 124, 112]], [90, [112, 104, 100]]];
+        const SAT_BANDS = [[-90, [150, 134, 104]], [-60, [186, 166, 124]], [-40, [212, 190, 144]], [-22, [226, 206, 160]], [-8, [240, 222, 178]], [0, [247, 233, 196]], [9, [238, 218, 172]],
+            [18, [220, 196, 148]], [30, [228, 208, 162]], [45, [206, 186, 142]], [62, [188, 172, 134]], [78, [166, 156, 128]], [90, [134, 138, 128]]];
+        const MARIA = [[-16, 33, 20], [17, 28, 12], [31, 9, 14], [59, 17, 9], [51, -8, 12], [34, -15, 7], [-17, -21, 13], [-39, -24, 9], [-57, 18, 25], [-45, 38, 16], [0, 56, 14], [-30, 2, 13]];
+
+        // Gerçekten görüntülenmiş dünyaların yüzeyi. n(freq, oktav, tohum) küre üzerindeki gürültüdür.
+        const REAL_SURFACE = {
+            'Dünya (Terra)'(lon, lat, n, out) {
+                const wob = n(9, 4, 3);
+                const land = isEarthLand(lon + (wob - 0.5) * 7, lat + (n(9, 4, 8) - 0.5) * 6);
+                const a = Math.abs(lat), rough = n(12, 4, 21);
+                if (lat < -72 + (wob - 0.5) * 12 || (lat > 60 && lon > -58 && lon < -20 && land)) return lerpColor([222, 232, 240], [255, 255, 255], rough);
+                if (lat > 80 + (wob - 0.5) * 10) return [226, 236, 244];
+                if (!land) {
+                    out.water = 1;
+                    return lerpColor([8, 30, 74], [18, 62, 118], n(4, 3, 5) * 0.8 + (a < 25 ? 0.2 : 0));
+                }
+                const desert = Math.max(near(lon, lat, 8, 23, 34) * 1.7, near(lon, lat, 24, 22, 26) * 1.6, near(lon, lat, 46, 23, 17) * 1.7, near(lon, lat, 62, 36, 16), near(lon, lat, 100, 42, 20) * 1.1,
+                    near(lon, lat, 131, -25, 19) * 1.7, near(lon, lat, 20, -24, 11), near(lon, lat, -110, 33, 13), near(lon, lat, -69, -26, 8)) + (rough - 0.5) * 0.7;
+                let c = lerpColor([26, 66, 26], [62, 98, 42], rough);
+                if (a > 48) c = lerpColor(c, [92, 96, 74], (a - 48) / 18);
+                if (desert > 0.32) c = lerpColor(c, lerpColor([186, 146, 92], [220, 188, 134], rough), Math.min(1, (desert - 0.32) * 3));
+                const mount = Math.max(near(lon, lat, 86, 32, 15), near(lon, lat, -70, -20, 7), near(lon, lat, -114, 45, 11) * 0.8);
+                if (mount * rough > 0.3) c = lerpColor(c, [206, 204, 202], Math.min(0.85, (mount * rough - 0.3) * 4));
+                if (a > 66) c = lerpColor(c, [232, 238, 244], Math.min(1, (a - 66) / 8 + (rough - 0.5)));
+                return c;
+            },
+            'Ay (Luna)'(lon, lat, n) {
+                const r = n(9, 5, 2);
+                let sea = 0;
+                for (const m of MARIA) sea = Math.max(sea, Math.min(1, near(lon, lat, m[0], m[1], m[2] * 1.15) * 3));
+                sea *= Math.min(1, Math.max(0, (n(5, 4, 9) - 0.22) * 4));
+                let c = lerpColor(lerpColor([146, 142, 136], [206, 202, 196], r), lerpColor([72, 72, 74], [104, 102, 100], r), sea);
+                for (const [L, B, R] of [[-11, -43, 48], [-20, 10, 17], [-38, 8, 11]]) { // Tycho, Copernicus, Kepler ışınları
+                    const k = near(lon, lat, L, B, R);
+                    if (k > 0) {
+                        const ray = Math.pow(Math.abs(Math.sin(Math.atan2(lat - B, lon - L) * 5.5 + R)), 9);
+                        c = lerpColor(c, [232, 230, 226], Math.min(0.75, k * k * ray * 0.9 + (k > 0.93 ? 0.5 : 0)));
+                    }
+                }
+                return c;
+            },
+            'Merkür'(lon, lat, n) {
+                const c = lerpColor([92, 86, 82], [176, 166, 156], n(7, 5, 4) * 0.75 + n(24, 2, 6) * 0.25);
+                return lerpColor(c, [198, 180, 156], near(lon, lat, 160, 31, 24) * 0.7);
+            },
+            'Venüs'(lon, lat, n, out) {
+                const w = n(3, 3, 5);
+                const s = Math.sin((Math.abs(lat) * 0.07 + lon * 0.02 + w * 3.4)) * 0.5 + 0.5;
+                return lerpColor([214, 184, 128], [250, 238, 208], 0.3 + s * 0.4 + w * 0.3);
+            },
+            'Mars'(lon, lat, n) {
+                const r = n(7, 5, 2), a = n(3, 4, 7);
+                lon += (n(4, 4, 15) - 0.5) * 34;
+                lat += (n(4, 4, 19) - 0.5) * 20 * Math.cos(lat / DEG);
+                let c = lerpColor([160, 82, 46], [218, 146, 96], r);
+                const dark = Math.max(near(lon, lat, 69, 9, 16) * 2, near(lon, lat, 20, -9, 16) * 1.3, near(lon, lat, -10, -6, 13) * 1.4, near(lon, lat, -32, 44, 22) * 1.3,
+                    near(lon, lat, 140, -26, 26) * 1.2, near(lon, lat, -165, -32, 26) * 1.2, near(lon, lat, 100, -18, 20), near(lon, lat, -85, -26, 11) * 1.3) * (0.45 + a);
+                c = lerpColor(c, [84, 52, 42], Math.min(0.85, Math.max(0, dark - 0.25) * 1.3));
+                c = lerpColor(c, [232, 176, 126], Math.min(0.7, near(lon, lat, 70, -43, 20) * 1.6)); // Hellas
+                if (lon > -92 && lon < -34) { // Valles Marineris
+                    const mid = -8 - Math.sin((lon + 92) / 18) * 3 + (n(14, 3, 9) - 0.5) * 6;
+                    const d = Math.abs(lat - mid);
+                    if (d < 3.2) c = lerpColor([66, 32, 24], c, d / 3.2);
+                }
+                for (const [L, B, R] of [[-134, 18, 8], [-104, 11, 4], [-113, 1, 4], [-121, -9, 4]]) { // Olympus Mons ve Tharsis
+                    const k = near(lon, lat, L, B, R);
+                    if (k > 0) c = lerpColor(c, k > 0.8 ? [122, 64, 42] : [234, 184, 140], k > 0.8 ? 0.8 : 0.45);
+                }
+                const edge = (a - 0.5) * 9;
+                if (lat > 79 + edge || lat < -83 + edge) c = lerpColor(c, [246, 244, 242], 0.92);
+                return c;
+            },
+            'Jüpiter'(lon, lat, n, out, x, y, z, seed) {
+                const w = fbm3(x * 1.4, y * 6, z * 1.4, 4, 4, seed) - 0.5;
+                const fine = fbm3(x * 2, y * 16, z * 2, 5, 3, seed + 9);
+                let c = bandColor(JUP_BANDS, lat + w * 7);
+                c = lerpColor(c, [250, 244, 232], (fine - 0.5) * 0.36);
+                if (fine < 0.5) c = mulColor(c, 1 - (0.5 - fine) * 0.34);
+                const e = Math.hypot(lon / 11.5, (lat + 22) / 6.6); // Büyük Kırmızı Leke
+                if (e < 1.35) {
+                    const swirl = 0.5 + 0.5 * Math.sin(e * 13 + Math.atan2(lat + 22, lon) * 2);
+                    c = e < 1 ? lerpColor(lerpColor([184, 82, 52], [212, 122, 84], swirl), c, Math.pow(e, 6)) : lerpColor([238, 226, 206], c, (e - 1) / 0.35);
+                }
+                for (const L of [-140, -105, -70, 60, 95]) c = lerpColor(c, [246, 240, 228], Math.min(0.9, near(lon, lat, L, -34, 4) * 2));
+                return c;
+            },
+            'Satürn'(lon, lat, n, out, x, y, z, seed) {
+                const w = fbm3(x, y * 8, z, 3, 3, seed) - 0.5;
+                const c = bandColor(SAT_BANDS, lat + w * 4);
+                return mulColor(c, 0.97 + (fbm3(x * 0.6, y * 22, z * 0.6, 3, 2, seed + 4) - 0.5) * 0.12);
+            },
+            'Uranüs'(lon, lat, n) {
+                return lerpColor([164, 214, 220], [208, 238, 238], Math.max(0, lat - 20) / 70 * 0.8 + n(2, 2, 3) * 0.12);
+            },
+            'Neptün'(lon, lat, n, out, x, y, z, seed) {
+                const b = fbm3(x * 0.7, y * 7, z * 0.7, 3, 3, seed);
+                let c = lerpColor([112, 164, 200], [150, 198, 224], b);
+                c = lerpColor(c, [84, 130, 172], Math.min(0.55, near(lon, lat, 10, -20, 13) * 1.3));
+                if (b > 0.7 && Math.abs(Math.abs(lat) - 34) < 7) c = lerpColor(c, [236, 246, 250], (b - 0.7) * 2.4);
+                return c;
+            },
+            'İo (Volkanik)'(lon, lat, n) {
+                const a = n(4, 4, 2), b = n(9, 4, 5);
+                let c = lerpColor([204, 176, 84], [244, 230, 150], a);
+                if (b > 0.66) c = lerpColor(c, [246, 242, 220], (b - 0.66) * 2.4);
+                if (Math.abs(lat) > 52) c = lerpColor(c, [134, 96, 58], Math.min(0.7, (Math.abs(lat) - 52) / 30));
+                const pele = Math.hypot((lon + 105) * 0.95, lat + 18); // Pele yanardağının kırmızı halkası
+                if (pele < 22) c = lerpColor(c, [190, 72, 34], Math.max(0, 1 - Math.abs(pele - 15) / 7) * 0.8);
+                if (pele < 4 || b < 0.09) c = lerpColor(c, [48, 32, 24], 0.85);
+                else if (b < 0.14) c = lerpColor(c, [200, 104, 44], 0.6);
+                return c;
+            },
+            'Europa'(lon, lat, n, out, x, y, z) {
+                let c = lerpColor([196, 182, 158], [240, 236, 226], n(3, 4, 2));
+                c = lerpColor(c, [150, 104, 74], Math.max(0, n(5, 4, 8) - 0.58) * 1.5);
+                // Buz çatlakları: küreyi saran uzun, hafif kıvrımlı yaylar
+                const wx = x + (n(3, 3, 41) - 0.5) * 0.16, wy = y + (n(3, 3, 43) - 0.5) * 0.16;
+                for (let i = 0; i < 16; i++) {
+                    const a = i * 2.4, b = Math.sin(i * 5.1) * 0.95, q = Math.sqrt(1 - b * b);
+                    const k = Math.abs(wx * q * Math.cos(a) + wy * b + z * q * Math.sin(a) + Math.sin(i * 3.7) * 0.45) / (0.006 + (i % 4) * 0.004);
+                    if (k < 1) c = lerpColor([148, 92, 64], c, 0.3 + k * 0.6);
+                }
+                return c;
+            },
+            'Ganymede'(lon, lat, n) {
+                const r = n(16, 3, 4);
+                const m = Math.max(0, Math.min(1, (n(3, 4, 2) - 0.46) * 9));
+                let c = lerpColor(lerpColor([84, 74, 64], [116, 104, 92], r), lerpColor([152, 144, 132], [192, 186, 176], r), m);
+                if (Math.abs(lat) > 55) c = lerpColor(c, [222, 226, 228], Math.min(0.65, (Math.abs(lat) - 55) / 30));
+                return c;
+            },
+            'Callisto'(lon, lat, n) {
+                let c = lerpColor([58, 50, 44], [104, 92, 80], n(8, 5, 2));
+                if (n(30, 2, 7) > 0.74) c = lerpColor(c, [206, 200, 190], 0.65);
+                const v = near(lon, lat, -56, 15, 30); // Valhalla çarpma havzası
+                if (v > 0) c = lerpColor(c, [196, 188, 176], v > 0.8 ? 0.6 : 0.25 * (Math.sin(v * 40) * 0.5 + 0.5));
+                return c;
+            },
+            'Titan'(lon, lat, n) {
+                return lerpColor([198, 138, 58], [232, 178, 96], 0.45 + n(2, 2, 3) * 0.25 - lat / 260);
+            },
+            'Triton'(lon, lat, n) {
+                const e = lat + (n(4, 4, 2) - 0.5) * 34;
+                const r = n(14, 4, 6);
+                return e < -4 ? lerpColor([214, 188, 178], [246, 232, 224], r) : lerpColor([148, 152, 140], [196, 198, 186], r);
+            },
+            'Plüton'(lon, lat, n) {
+                const r = n(8, 5, 2), w = (n(4, 4, 6) - 0.5) * 22;
+                let c = lerpColor([170, 128, 94], [226, 196, 162], r);
+                if (lat > 48 + w * 0.6) c = lerpColor(c, [214, 188, 142], 0.6);
+                const lo = lon < -20 ? lon + 360 : lon;
+                if (Math.abs(lat + 9 + w * 0.4) < 14 && lo > 40 && lo < 320) c = lerpColor([62, 36, 28], [104, 62, 46], r);
+                // Tombaugh Regio: azot buzundan kalp
+                const hx = lon / 27, hy = (lat - 8) / 25;
+                const heart = Math.pow(hx * hx + hy * hy - 1, 3) - hx * hx * hy * hy * hy;
+                if (heart < (r - 0.5) * 0.1) c = lerpColor([232, 218, 196], [252, 246, 234], r);
+                return c;
+            },
+            'Charon'(lon, lat, n) {
+                const r = n(10, 5, 2);
+                const c = lerpColor([112, 106, 102], [178, 172, 166], r);
+                return lerpColor(c, [104, 62, 50], Math.max(0, Math.min(0.85, (lat - 52 + (r - 0.5) * 20) / 20)));
+            },
+            'Ceres'(lon, lat, n) {
+                let c = lerpColor([66, 65, 64], [112, 110, 107], n(9, 5, 2));
+                c = lerpColor(c, [250, 250, 246], Math.min(1, near(lon, lat, 0, 20, 5) * 3)); // Occator parlak noktaları
+                return lerpColor(c, [230, 230, 226], Math.min(1, near(lon, lat, 8, 19, 3) * 2));
+            },
+            'Enceladus'(lon, lat, n) {
+                let c = lerpColor([214, 226, 236], [255, 255, 255], n(6, 4, 2));
+                const k = Math.abs(n(4, 3, 31) - 0.5) / 0.02;
+                if (k < 1) c = lerpColor([142, 178, 204], c, 0.3 + k * 0.6);
+                if (lat < -62 && Math.abs(Math.sin(lon / 30 + lat / 3.2)) > 0.93) c = [96, 158, 192]; // kaplan çizgileri
+                return c;
+            },
+            'Iapetus (İki Yüzlü)'(lon, lat, n) {
+                const r = n(8, 4, 2);
+                const h = Math.cos(lon / DEG) * Math.cos(lat / DEG) + (n(5, 4, 7) - 0.5) * 0.7;
+                return h > 0.12 ? lerpColor([32, 24, 20], [66, 50, 42], r) : lerpColor([196, 192, 184], [240, 238, 232], r);
+            }
+        };
+
+        function genericSurface(st, lon, lat, n, out, x, y, z, seed, pal) {
+            const [c1, c2, c3] = pal;
+            const a = Math.abs(lat) / 90;
+            if (st.special === 'tres2b') return lerpColor([7, 7, 10], [120, 22, 20], Math.max(0, n(5, 3, 1) - 0.7) * 1.6);
+            if (st.special === 'wasp76b') {
+                const day = Math.cos(lon / DEG) + (n(5, 3, 1) - 0.5) * 0.5;
+                if (day > 0.12) return lerpColor([214, 60, 34], [255, 232, 160], day * 0.85);
+                return day > -0.2 ? lerpColor([64, 58, 66], [232, 104, 34], (day + 0.2) / 0.32) : lerpColor([18, 20, 34], [54, 66, 92], n(6, 3, 4));
+            }
+            switch (st.type) {
+                case 'gas': {
+                    // Kuşak düzeni: yalnızca enleme bağlı düzensiz şeritler + akış yönünde uzamış türbülans
+                    const w = (fbm3(x * 1.2, y * 5, z * 1.2, 3, 4, seed) - 0.5) * 0.09;
+                    const q = y + w;
+                    const band = fbm3(0.5, q * 1.1, 0.5, 6, 3, seed + 11);
+                    const fine = fbm3(x * 1.5, y * 13, z * 1.5, 4, 3, seed + 29);
+                    let c = band < 0.5 ? lerpColor(c1, c2, 0.35 + band * 1.3) : lerpColor(c2, c3, (band - 0.5) * 1.5);
+                    c = lerpColor(c, c3, (fine - 0.35) * 0.3);
+                    return mulColor(c, 1 - a * a * 0.22);
+                }
+                case 'terra': {
+                    const e = n(2.2, 6, 1), wet = n(3, 4, 8), r = n(14, 3, 5);
+                    if (a + (e - 0.5) * 0.35 > 0.86) return lerpColor([216, 228, 238], [255, 255, 255], r);
+                    if (e < 0.53) {
+                        out.water = 1;
+                        return lerpColor(mulColor(c1, 0.42), lerpColor(c1, [60, 140, 170], 0.4), Math.pow(e / 0.53, 5));
+                    }
+                    let c = lerpColor(mulColor(c2, 0.42), mulColor(c2, 0.8), r);
+                    c = lerpColor(c, [176, 142, 96], Math.max(0, Math.min(0.9, (0.55 - wet) * 4)));
+                    return e > 0.72 ? lerpColor(c, [214, 212, 208], (e - 0.72) * 3) : c;
+                }
+                case 'ocean': {
+                    out.water = 1;
+                    if (a + (n(4, 4, 3) - 0.5) * 0.2 > 0.9) return [226, 236, 244];
+                    return lerpColor(mulColor(c1, 0.7), mulColor(c2, 0.72), n(3, 4, 1));
+                }
+                case 'eyeball': {
+                    const w = n(4, 5, 1);
+                    const d = Math.acos(Math.max(-1, Math.min(1, Math.cos(lon / DEG) * Math.cos(lat / DEG)))) * DEG + (w - 0.5) * 34;
+                    if (d < 34) return lerpColor(mulColor(c2, 0.5), mulColor(c2, 0.95), n(12, 4, 6));
+                    if (d < 66) {
+                        out.water = 1;
+                        return lerpColor(mulColor(c1, 0.5), mulColor(c1, 0.95), (d - 34) / 32);
+                    }
+                    return lerpColor([188, 208, 224], [250, 253, 255], n(8, 5, 4));
+                }
+                case 'lava': {
+                    const e = n(3, 5, 1);
+                    const crack = 1 - Math.min(1, Math.abs(e - 0.5) / 0.075);
+                    const rock = mulColor(lerpColor([26, 20, 20], c1, 0.45), 0.5 + n(12, 4, 6) * 0.7);
+                    if (crack <= 0) return e < 0.25 ? lerpColor(c2, rock, e / 0.25) : rock;
+                    out.glow = crack;
+                    return lerpColor(rock, crack > 0.75 ? lerpColor(c2, [255, 240, 190], (crack - 0.75) * 3) : c2, Math.min(1, crack * 1.5));
+                }
+                case 'ice': {
+                    let c = lerpColor(c2, c3, n(4, 5, 1));
+                    c = lerpColor(c, mulColor(c2, 0.72), Math.max(0, n(9, 4, 6) - 0.6) * 1.2);
+                    const k = Math.abs(n(3, 3, 31) - 0.5) / 0.02;
+                    return k < 1 ? lerpColor(lerpColor(c1, c, 0.35), c, k) : c;
+                }
+                case 'star':
+                case 'pulsar': {
+                    const g = n(16, 3, 1), big = n(5, 3, 4), spot = n(4, 3, 9);
+                    let c = lerpColor(c1, c2, 0.45 + g * 0.75);
+                    if (g > 0.55) c = lerpColor(c, c3, (g - 0.55) * 1.6);
+                    c = lerpColor(c, c3, big * 0.25);
+                    if (spot < 0.09 && a < 0.5 && st.type === 'star') c = lerpColor(mulColor(c1, 0.45), c, spot / 0.09);
+                    return c;
+                }
+                case 'dyson': {
+                    const u = ((lon + 180) % 15) / 15, v = ((lat + 90) % 15) / 15;
+                    if (u < 0.12 || v < 0.12) return [24, 32, 48];
+                    return (u > 0.5 && u < 0.56) || (v > 0.5 && v < 0.56) ? c2 : lerpColor(mulColor(c1, 0.7), c3, n(6, 2, 1) * 0.8);
+                }
+                default: { // kayalık
+                    const e = n(3.2, 6, 1), r = n(18, 3, 7);
+                    const c = e < 0.5 ? lerpColor(c1, c2, e * 2) : lerpColor(c2, c3, (e - 0.5) * 1.5);
+                    return mulColor(c, 0.82 + r * 0.36);
+                }
+            }
+        }
+
+        const CRATERS = { 'Ay (Luna)': 90, 'Merkür': 130, 'Callisto': 110, 'Ganymede': 34, 'Ceres': 80, 'Charon': 40, 'Mars': 26, 'Plüton': 14, 'Triton': 4, 'Europa': 0, 'İo (Volkanik)': 0, 'Enceladus': 10, 'Titan': 0 };
+
+        // Dokuyu satır satır üretir; iş kuyruğu kareler arasına böler, oyun takılmaz
+        function* makeTexture(stageIdx, seedKey, w, h) {
             const st = getStage(stageIdx);
             const seed = (stageIdx + 1) * 131 + (seedKey + 1) * 47;
             const rand = seededRand(seed);
-            const w = 160, h = 80;
-
-            const surf = document.createElement('canvas');
-            surf.width = w;
-            surf.height = h;
-            const sctx = surf.getContext('2d');
-            const img = sctx.createImageData(w, h);
+            const pal = [hexToRgb(st.c1), hexToRgb(st.c2), hexToRgb(st.c3)];
+            const real = REAL_SURFACE[st.name];
+            // Doğrudan görülmemiş dünyalarda aşırı canlı renkleri yumuşat
+            const mute = REAL_PALETTE[st.name] ? 0 : { gas: 0.4, rocky: 0.55, meteor: 0.5, ice: 0.4, terra: 0.25, ocean: 0.25, eyeball: 0.25 }[st.type] || 0;
+            if (mute) pal.forEach((c, i) => {
+                const m = (c[0] * 0.3 + c[1] * 0.55 + c[2] * 0.15);
+                pal[i] = lerpColor(c, [m * 1.04, m, m * 0.94], mute);
+            });
+            const cv = document.createElement('canvas');
+            cv.width = w;
+            cv.height = h;
+            const g = cv.getContext('2d', { willReadFrequently: true });
+            const img = g.createImageData(w, h);
             const data = img.data;
-
-            const rgb1 = hexToRgb(st.c1);
-            const rgb2 = hexToRgb(st.c2);
-            const rgb3 = hexToRgb(st.c3);
-            const snow = [236, 244, 252];
-            const landMask = st.night ? new Uint8Array(w * h) : null;
+            const water = new Uint8Array(w * h), glow = new Uint8Array(w * h);
+            let clouds = st.clouds && st.name !== 'Venüs' && st.name !== 'Titan' ? new Uint8Array(w * h) : null;
+            const night = st.night ? new Uint8Array(w * h) : null;
+            const out = { water: 0, glow: 0 };
+            let x, y, z;
+            const octCut = w < 200 ? 1 : 0;
+            const n = (f, o, sd) => fbm3(x, y, z, f, Math.max(2, o - octCut), seed + sd * 101);
 
             for (let py = 0; py < h; py++) {
-                const v = py / h;
-                const lat = Math.abs(v - 0.5) * 2;
-
+                const latR = (0.5 - (py + 0.5) / h) * Math.PI;
+                const cl = Math.cos(latR);
+                y = Math.sin(latR);
                 for (let px = 0; px < w; px++) {
-                    const u = px / w;
-                    let col;
-
-                    if (st.special === 'iapetus') {
-                        const n = fbmPeriodic(u, v, 5, 3, seed);
-                        const hemi = Math.sin(u * Math.PI * 2) + (n - 0.5) * 0.42;
-                        col = hemi > 0
-                            ? lerpColor([22, 18, 16], [56, 46, 42], n)
-                            : lerpColor([215, 222, 232], snow, 0.35 + n * 0.65);
-                    } else if (st.special === 'io') {
-                        const n1 = fbmPeriodic(u, v, 6, 4, seed);
-                        const n2 = fbmPeriodic(u, v, 10, 3, seed + 37);
-                        if (n2 < 0.22) {
-                            col = lerpColor([38, 16, 12], [239, 68, 68], n2 / 0.22);
-                        } else if (n1 < 0.45) {
-                            col = lerpColor([217, 119, 6], [250, 204, 21], n1 / 0.45);
-                        } else {
-                            col = lerpColor([250, 204, 21], [254, 249, 195], (n1 - 0.45) / 0.55);
-                        }
-                    } else if (st.special === 'tres2b') {
-                        const n = fbmPeriodic(u, v, 5, 3, seed);
-                        const ember = Math.max(0, (n - 0.78) / 0.22);
-                        col = lerpColor([6, 6, 9], [150, 24, 24], ember * 0.72);
-                    } else if (st.special === 'wasp76b') {
-                        const n = fbmPeriodic(u, v, 6, 3, seed);
-                        const daySide = Math.cos(u * Math.PI * 2) + (n - 0.5) * 0.35;
-                        if (daySide > 0.12) {
-                            col = lerpColor([220, 38, 38], [254, 240, 138], Math.min(1, daySide * 0.85));
-                        } else if (daySide > -0.18) {
-                            col = lerpColor([71, 85, 105], [249, 115, 22], (daySide + 0.18) / 0.3);
-                        } else {
-                            col = lerpColor([15, 23, 42], [56, 189, 248], n * 0.38);
-                        }
-                    } else if (st.special === 'hd189733b') {
-                        const warp = fbmPeriodic(u, v, 5, 3, seed + 17) * 0.12;
-                        const streak = Math.sin((v * 14 + u * 2 + warp * 8) * Math.PI) * 0.5 + 0.5;
-                        const base = lerpColor([23, 37, 84], [37, 99, 235], 0.35 + streak * 0.65);
-                        col = streak > 0.82 ? lerpColor(base, [224, 242, 254], (streak - 0.82) / 0.18) : base;
-                    } else if (st.type === 'ocean') {
-                        const wave = fbmPeriodic(u, v, 6, 3, seed);
-                        const deep = lerpColor(rgb1, rgb2, 0.35 + wave * 0.65);
-                        col = lat > 0.82 ? lerpColor(deep, snow, (lat - 0.82) / 0.18) : deep;
-                    } else if (st.type === 'terra') {
-                        const elev = fbmPeriodic(u, v, 5, 4, seed);
-                        const moisture = fbmPeriodic(u, v, 4, 3, seed + 71);
-                        if (lat + (elev - 0.5) * 0.25 > 0.85) {
-                            col = snow;
-                        } else if (elev < 0.48) {
-                            col = lerpColor(rgb1, [56, 189, 248], Math.pow(elev / 0.48, 2.2) * 0.55);
-                        } else {
-                            if (landMask) landMask[py * w + px] = 1;
-                            if (elev > 0.74) {
-                                col = lerpColor([120, 113, 108], snow, (elev - 0.74) / 0.26);
-                            } else if (moisture < 0.36) {
-                                col = lerpColor([194, 154, 102], rgb2, moisture / 0.36);
-                            } else {
-                                col = lerpColor(rgb2, [rgb2[0] * 0.68, rgb2[1] * 0.78, rgb2[2] * 0.65], (elev - 0.48) / 0.26);
-                            }
-                        }
-                    } else if (st.type === 'gas') {
-                        const turb = fbmPeriodic(u, v, 5, 3, seed + 19) * 0.14;
-                        const band = Math.sin((v * 11 + turb * 5.5) * Math.PI) * 0.5 + 0.5;
-                        const fine = fbmPeriodic(u, v, 8, 3, seed + 61);
-                        col = band < 0.5
-                            ? lerpColor(rgb1, rgb2, band * 2)
-                            : lerpColor(rgb2, rgb3, (band - 0.5) * 2);
-                        col = lerpColor(col, rgb3, fine * 0.18);
-                    } else if (st.type === 'eyeball') {
-                        const n = fbmPeriodic(u, v, 5, 3, seed);
-                        const du = Math.min(Math.abs(u - 0.5), 1 - Math.abs(u - 0.5)) * 2;
-                        const dv = Math.abs(v - 0.5) * 2;
-                        const distCenter = Math.hypot(du, dv) + (n - 0.5) * 0.16;
-                        if (distCenter < 0.42) {
-                            col = lerpColor(rgb2, rgb1, distCenter / 0.42);
-                        } else if (distCenter < 0.65) {
-                            col = lerpColor(rgb1, rgb3, (distCenter - 0.42) / 0.23);
-                        } else {
-                            col = lerpColor([205, 222, 238], snow, 0.5 + n * 0.5);
-                        }
-                    } else if (st.type === 'lava') {
-                        const n1 = fbmPeriodic(u, v, 5, 4, seed);
-                        const ridge = 1 - Math.abs(n1 * 2 - 1);
-                        if (ridge > 0.84) {
-                            const hot = (ridge - 0.84) / 0.16;
-                            col = lerpColor(rgb2, [255, 248, 200], Math.pow(hot, 0.75));
-                        } else if (ridge > 0.72) {
-                            col = lerpColor(rgb1, rgb2, (ridge - 0.72) / 0.12);
-                        } else {
-                            const rockShade = 0.45 + n1 * 0.55;
-                            col = [rgb1[0] * rockShade * 0.65, rgb1[1] * rockShade * 0.55, rgb1[2] * rockShade * 0.55];
-                        }
-                    } else if (st.type === 'ice') {
-                        const n = fbmPeriodic(u, v, 5, 3, seed);
-                        const crackN = fbmPeriodic(u, v * 1.2, 7, 3, seed + 89);
-                        const crack = 1 - Math.abs(crackN * 2 - 1);
-                        col = lerpColor(rgb2, rgb3, 0.35 + n * 0.65);
-                        if (crack > 0.91) {
-                            col = lerpColor(col, rgb1, ((crack - 0.91) / 0.09) * 0.8);
-                        }
-                    } else if (st.type === 'star' || st.type === 'pulsar') {
-                        const gran = fbmPeriodic(u, v, 10, 3, seed);
-                        const spot = fbmPeriodic(u, v, 4, 2, seed + 41);
-                        if (spot < 0.24) {
-                            col = lerpColor([rgb1[0] * 0.42, rgb1[1] * 0.32, rgb1[2] * 0.25], rgb1, spot / 0.24);
-                        } else {
-                            col = lerpColor(rgb1, rgb2, gran);
-                            if (gran > 0.62) col = lerpColor(col, rgb3, (gran - 0.62) / 0.38);
-                        }
-                    } else if (st.type === 'dyson') {
-                        const gx = (px % 16) < 2 || (py % 16) < 2;
-                        const sub = (px % 16 === 8) || (py % 16 === 8);
-                        if (gx) {
-                            col = [26, 36, 54];
-                        } else if (sub) {
-                            col = rgb2;
-                        } else {
-                            const g = fbmPeriodic(u, v, 8, 2, seed);
-                            col = lerpColor(rgb1, rgb3, 0.4 + g * 0.6);
-                        }
-                    } else {
-                        const elev = fbmPeriodic(u, v, 5, 4, seed);
-                        const elevNext = fbmPeriodic((px + 1) / w, v, 5, 4, seed);
-                        const slope = (elevNext - elev) * 4.5;
-                        const base = elev < 0.46
-                            ? lerpColor(rgb1, rgb2, elev / 0.46)
-                            : lerpColor(rgb2, rgb3, (elev - 0.46) / 0.54);
-                        const hill = 1 + Math.max(-0.28, Math.min(0.28, slope));
-                        col = [base[0] * hill, base[1] * hill, base[2] * hill];
-                        if (stageIdx === IDX_MARS && lat + (elev - 0.5) * 0.22 > 0.86) {
-                            col = lerpColor(col, snow, 0.85);
-                        }
+                    const lonR = ((px + 0.5) / w - 0.5) * Math.PI * 2;
+                    x = cl * Math.sin(lonR);
+                    z = cl * Math.cos(lonR);
+                    out.water = out.glow = 0;
+                    const lon = lonR * DEG, lat = latR * DEG;
+                    const c = real ? real(lon, lat, n, out, x, y, z, seed) : genericSurface(st, lon, lat, n, out, x, y, z, seed, pal);
+                    const i = py * w + px;
+                    data[i * 4] = c[0];
+                    data[i * 4 + 1] = c[1];
+                    data[i * 4 + 2] = c[2];
+                    data[i * 4 + 3] = 255;
+                    water[i] = out.water;
+                    glow[i] = out.glow * 255;
+                    if (clouds) {
+                        const warp = noise3(x * 2.5, y * 2.5, z * 2.5, seed + 5) * 0.8;
+                        const cn = fbm3(x + warp, y * 1.7 + warp * 0.3, z + warp, 3.2, 5, seed + 307);
+                        clouds[i] = cn > 0.52 ? Math.min(235, Math.pow((cn - 0.52) / 0.4, 0.9) * 255) : 0;
                     }
-
-                    const idx = (py * w + px) * 4;
-                    data[idx] = Math.max(0, Math.min(255, col[0]));
-                    data[idx + 1] = Math.max(0, Math.min(255, col[1]));
-                    data[idx + 2] = Math.max(0, Math.min(255, col[2]));
-                    data[idx + 3] = 255;
-                }
-            }
-            sctx.putImageData(img, 0, 0);
-
-            // Özel Gezegen Yüzey İmzaları (Plüton Kalbi, Mimas Krateri, Jüpiter/Neptün Lekesi, 55 Cancri e Elmasları)
-            if (st.special === 'pluto_heart') {
-                // Tombaugh Regio: parlak azot buzu kalbi
-                sctx.save();
-                sctx.fillStyle = '#f8f4ec';
-                sctx.globalAlpha = 0.88;
-                const hx = w * 0.5, hy = h * 0.52;
-                sctx.beginPath();
-                sctx.arc(hx - 7.5, hy - 3, 9.5, 0, Math.PI * 2);
-                sctx.arc(hx + 6.5, hy - 3.5, 8.5, 0, Math.PI * 2);
-                sctx.moveTo(hx - 15.5, hy + 1);
-                sctx.lineTo(hx + 13.5, hy + 1);
-                sctx.lineTo(hx - 1, hy + 15);
-                sctx.closePath();
-                sctx.fill();
-                sctx.restore();
-            } else if (st.special === 'mimas') {
-                // Dev Herschel krateri (Ölüm Yıldızı görünümü)
-                const cx = w * 0.5, cy = h * 0.45, cr = 14.5;
-                sctx.save();
-                sctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-                sctx.lineWidth = 2.2;
-                sctx.beginPath();
-                sctx.arc(cx, cy, cr, 0, Math.PI * 2);
-                sctx.stroke();
-                const hg = sctx.createRadialGradient(cx + 3, cy + 3, 2, cx, cy, cr);
-                hg.addColorStop(0, 'rgba(226, 232, 240, 0.45)');
-                hg.addColorStop(0.65, 'rgba(30, 41, 59, 0.52)');
-                hg.addColorStop(1, 'rgba(15, 23, 42, 0.72)');
-                sctx.fillStyle = hg;
-                sctx.beginPath();
-                sctx.arc(cx, cy, cr * 0.94, 0, Math.PI * 2);
-                sctx.fill();
-                sctx.fillStyle = 'rgba(248, 250, 252, 0.75)';
-                sctx.beginPath();
-                sctx.arc(cx, cy, 2.6, 0, Math.PI * 2);
-                sctx.fill();
-                sctx.restore();
-            } else if (st.special === 'jupiter') {
-                // Jüpiter Büyük Kırmızı Leke
-                const jx = w * 0.48, jy = h * 0.63;
-                const jg = sctx.createRadialGradient(jx, jy, 1.5, jx, jy, 12);
-                jg.addColorStop(0, '#f97316');
-                jg.addColorStop(0.55, '#c2410c');
-                jg.addColorStop(1, 'rgba(154, 52, 18, 0)');
-                sctx.fillStyle = jg;
-                sctx.beginPath();
-                sctx.ellipse(jx, jy, 12.5, 6.8, 0, 0, Math.PI * 2);
-                sctx.fill();
-            } else if (st.special === 'neptune') {
-                // Neptün Büyük Karanlık Leke + parlak beyaz metan bulutu şeritleri
-                sctx.fillStyle = 'rgba(15, 23, 66, 0.72)';
-                sctx.beginPath();
-                sctx.ellipse(w * 0.52, h * 0.56, 10, 5.2, 0, 0, Math.PI * 2);
-                sctx.fill();
-                sctx.fillStyle = 'rgba(224, 242, 254, 0.78)';
-                sctx.fillRect(w * 0.44, h * 0.46, 16, 1.6);
-                sctx.fillRect(w * 0.18, h * 0.34, 20, 1.4);
-            } else if (st.special === 'diamond') {
-                // 55 Cancri e kristal elmas parıltıları
-                for (let i = 0; i < 24; i++) {
-                    const dx = rand() * w, dy = h * (0.14 + rand() * 0.72);
-                    sctx.fillStyle = '#ffffff';
-                    sctx.globalAlpha = 0.55 + rand() * 0.45;
-                    sctx.fillRect(dx, dy, 1.8, 1.8);
-                }
-                sctx.globalAlpha = 1;
-            }
-
-            // 3D Gölgeli Kraterler
-            if (st.type === 'rocky' || st.type === 'meteor' || st.type === 'ice') {
-                const craterCount = st.type === 'ice' ? 8 : 18;
-                for (let i = 0; i < craterCount; i++) {
-                    const cx = rand() * w;
-                    const cy = h * (0.12 + rand() * 0.76);
-                    const cr = 1.8 + Math.pow(rand(), 1.8) * 7.5;
-                    for (const ox of [0, -w, w]) {
-                        const x = cx + ox;
-                        if (x < -cr * 2 || x > w + cr * 2) continue;
-                        sctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-                        sctx.lineWidth = Math.max(0.7, cr * 0.14);
-                        sctx.beginPath();
-                        sctx.arc(x + cr * 0.12, cy + cr * 0.12, cr, 0, Math.PI * 2);
-                        sctx.stroke();
-
-                        const cg = sctx.createRadialGradient(x + cr * 0.25, cy + cr * 0.25, cr * 0.1, x, cy, cr);
-                        cg.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
-                        cg.addColorStop(0.68, 'rgba(12, 14, 22, 0.28)');
-                        cg.addColorStop(1, 'rgba(5, 8, 16, 0.45)');
-                        sctx.fillStyle = cg;
-                        sctx.beginPath();
-                        sctx.arc(x, cy, cr * 0.92, 0, Math.PI * 2);
-                        sctx.fill();
+                    if (night && !out.water && Math.abs(lat) < 62 && hash3(px >> 1, py >> 1, 7, seed) > 0.8 && noise3(x * 9, y * 9, z * 9, seed + 77) > 0.5) {
+                        night[i] = 90 + hash3(px, py, 3, seed) * 165;
                     }
                 }
+                if (py % 2) yield;
             }
+            g.putImageData(img, 0, 0);
 
-            // Gaz devlerine oval fırtına
-            if (st.type === 'gas') {
-                for (let i = 0; i < 2; i++) {
-                    const gx = rand() * w, gy = h * (0.28 + rand() * 0.44);
-                    const rx = 6 + rand() * 8, ry = 3 + rand() * 3.5;
-                    for (const ox of [0, -w, w]) {
-                        const sg = sctx.createRadialGradient(gx + ox, gy, ry * 0.15, gx + ox, gy, rx);
-                        sg.addColorStop(0, st.c3);
-                        sg.addColorStop(0.55, st.c2);
-                        sg.addColorStop(1, 'rgba(0,0,0,0)');
-                        sctx.fillStyle = sg;
-                        sctx.globalAlpha = 0.55;
-                        sctx.beginPath();
-                        sctx.ellipse(gx + ox, gy, rx, ry, 0, 0, Math.PI * 2);
-                        sctx.fill();
-                    }
+            // Kraterler: enlemle genişleyen elipsler, küreye sarılınca yuvarlak görünür
+            const k = w / 256;
+            let craters = CRATERS[st.name];
+            if (craters === undefined) craters = st.type === 'rocky' ? 46 : st.type === 'meteor' ? 26 : st.type === 'comet' ? 8 : st.type === 'ice' && st.km < 1600 ? 34 : 0;
+            const crater = (cx, cy, cr, dark) => {
+                const sx = 1 / Math.max(0.3, Math.cos((cy / h - 0.5) * Math.PI));
+                for (const ox of [0, -w, w]) {
+                    if (cx + ox < -cr * 4 || cx + ox > w + cr * 4) continue;
+                    g.save();
+                    g.translate(cx + ox, cy);
+                    g.scale(sx, 1);
+                    const cg = g.createRadialGradient(cr * 0.25, cr * 0.25, 0, 0, 0, cr);
+                    cg.addColorStop(0, 'rgba(255,255,255,0.1)');
+                    cg.addColorStop(0.7, `rgba(10,10,14,${dark * 0.7})`);
+                    cg.addColorStop(1, `rgba(6,6,10,${dark})`);
+                    g.fillStyle = cg;
+                    g.beginPath();
+                    g.arc(0, 0, cr, 0, Math.PI * 2);
+                    g.fill();
+                    g.strokeStyle = 'rgba(255,255,255,0.24)';
+                    g.lineWidth = Math.max(0.5, cr * 0.14);
+                    g.beginPath();
+                    g.arc(cr * 0.08, cr * 0.08, cr, -0.6, Math.PI * 0.75);
+                    g.stroke();
+                    g.restore();
                 }
-                sctx.globalAlpha = 1;
+            };
+            for (let i = 0; i < craters; i++) crater(rand() * w, h * (0.08 + rand() * 0.84), k * (0.8 + Math.pow(rand(), 4) * 8), 0.34);
+            if (st.special === 'mimas') { // Herschel krateri
+                crater(w * 0.5, h * 0.5, k * 23, 0.5);
+                g.fillStyle = 'rgba(240,244,248,0.7)';
+                g.beginPath();
+                g.arc(w * 0.5, h * 0.5, k * 3.4, 0, Math.PI * 2);
+                g.fill();
             }
-
-            // fBm Bulut Katmanı
-            let clouds = null;
-            if (st.clouds) {
-                clouds = document.createElement('canvas');
-                clouds.width = w;
-                clouds.height = h;
-                const cctx = clouds.getContext('2d');
-                const cImg = cctx.createImageData(w, h);
-                const cData = cImg.data;
-                for (let py = 0; py < h; py++) {
-                    const v = py / h;
-                    for (let px = 0; px < w; px++) {
-                        const u = px / w;
-                        const wSwirl = fbmPeriodic(u, v, 4, 2, seed + 211) * 0.16;
-                        const cn = fbmPeriodic(u + wSwirl, v, 6, 3, seed + 307);
-                        if (cn > 0.53) {
-                            const alpha = Math.min(220, Math.pow((cn - 0.53) / 0.47, 1.25) * 245);
-                            const idx = (py * w + px) * 4;
-                            cData[idx] = 248;
-                            cData[idx + 1] = 251;
-                            cData[idx + 2] = 255;
-                            cData[idx + 3] = alpha;
-                        }
-                    }
-                }
-                cctx.putImageData(cImg, 0, 0);
-            }
-
-            // Gece Şehir Işıkları (yalnızca kıtalarda)
-            let night = null;
-            if (st.night && landMask) {
-                night = document.createElement('canvas');
-                night.width = w;
-                night.height = h;
-                const nctx = night.getContext('2d');
-                for (let i = 0; i < 45; i++) {
-                    const cx = Math.floor(rand() * w);
-                    const cy = Math.floor(h * (0.18 + rand() * 0.64));
-                    if (!landMask[cy * w + cx]) continue;
-                    nctx.fillStyle = '#fde68a';
-                    nctx.globalAlpha = 0.5 + rand() * 0.45;
-                    nctx.fillRect(cx, cy, 1.3, 1.3);
-                    if (rand() < 0.55) {
-                        nctx.globalAlpha = 0.35;
-                        nctx.fillRect((cx + 2) % w, cy + (rand() < 0.5 ? 1 : -1), 1.1, 1.1);
-                    }
+            if (st.special === 'diamond') {
+                for (let i = 0; i < 60; i++) {
+                    g.fillStyle = `rgba(255,255,255,${0.5 + rand() * 0.5})`;
+                    g.fillRect(rand() * w, h * (0.12 + rand() * 0.76), 1.4 * k, 1.4 * k);
                 }
             }
+            const px32 = new Uint32Array(g.getImageData(0, 0, w, h).data.buffer);
+            return { w, h, px: px32, water, glow, clouds, night, canvas: st.irregular ? cv : null };
+        }
 
-            const result = { surface: surf, clouds, night };
-            textureCache.set(key, result);
-            if (textureCache.size > 140) textureCache.delete(textureCache.keys().next().value);
-            return result;
+        const texJobs = new Map();
+        const texStd = new Map(), texHigh = new Map(), texTiny = new Map();
+        function lruGet(map, key) {
+            const v = map.get(key);
+            if (v) {
+                map.delete(key);
+                map.set(key, v);
+            }
+            return v;
+        }
+        function lruPut(map, key, v, max) {
+            map.set(key, v);
+            if (map.size > max) map.delete(map.keys().next().value);
+        }
+        function requestTexture(stageIdx, seedKey, high) {
+            const key = `${stageIdx}_${seedKey}`;
+            const hit = lruGet(high ? texHigh : texStd, key);
+            if (hit) return hit;
+            const jk = (high ? 'H' : 'S') + key;
+            if (!texJobs.has(jk)) texJobs.set(jk, { key, high, it: high ? makeTexture(stageIdx, seedKey, 768, 384) : makeTexture(stageIdx, seedKey, 256, 128) });
+            return null;
+        }
+        // En iyi hazır doku; hiçbiri yoksa anında üretilen küçük taslak
+        function bestTexture(stageIdx, seedKey, high) {
+            const want = requestTexture(stageIdx, seedKey, high);
+            if (want) return want;
+            const key = `${stageIdx}_${seedKey}`;
+            const alt = (high ? texStd : texHigh).get(key) || lruGet(texTiny, key);
+            if (alt) return alt;
+            const it = makeTexture(stageIdx, seedKey, 48, 24);
+            let r = it.next();
+            while (!r.done) r = it.next();
+            // Taslağı yumuşatarak büyüt (kare kare görünmesin)
+            const v = r.value;
+            const src = document.createElement('canvas');
+            src.width = 48;
+            src.height = 24;
+            src.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(v.px.buffer), 48, 24), 0, 0);
+            const big = document.createElement('canvas');
+            big.width = 192;
+            big.height = 96;
+            const bg = big.getContext('2d', { willReadFrequently: true });
+            bg.imageSmoothingEnabled = true;
+            bg.fillStyle = getStage(stageIdx).c2;
+            bg.fillRect(0, 0, 192, 96);
+            bg.drawImage(src, 0, 0, 192, 96);
+            const none = new Uint8Array(192 * 96);
+            const tiny = { w: 192, h: 96, px: new Uint32Array(bg.getImageData(0, 0, 192, 96).data.buffer), water: none, glow: none, clouds: null, night: null, canvas: v.canvas ? big : null };
+            lruPut(texTiny, key, tiny, 60);
+            return tiny;
+        }
+        function pumpTextures(budgetMs) {
+            const end = performance.now() + budgetMs;
+            while (texJobs.size && performance.now() < end) {
+                // Küçük dokular önce biter, devler arta kalan sürede işlenir
+                let jk = null;
+                for (const [k2, j] of texJobs) {
+                    if (jk === null) jk = k2;
+                    if (!j.high) { jk = k2; break; }
+                }
+                const job = texJobs.get(jk);
+                let r;
+                do { r = job.it.next(); } while (!r.done && performance.now() < end);
+                if (r.done) {
+                    texJobs.delete(jk);
+                    lruPut(job.high ? texHigh : texStd, job.key, r.value, job.high ? 8 : 130);
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // KÜRE ÇİZİCİ: her pikselin enlem/boylamı, ışığı ve kenar kararması
+        // ---------------------------------------------------------------------
+        const lutCache = new Map();
+        function getSphereLUT(size, tilt, incl) {
+            const tq = Math.round(tilt * 12) / 12;
+            const key = `${size}_${tq}_${incl.toFixed(2)}`;
+            const hit = lruGet(lutCache, key);
+            if (hit) return hit;
+            const N = size * size;
+            const lut = { U: new Uint16Array(N), V: new Uint16Array(N), light: new Uint8Array(N), z: new Uint8Array(N), spec: new Uint8Array(N), a: new Uint8Array(N) };
+            const cosT = Math.cos(tq), sinT = Math.sin(tq), cosI = Math.cos(incl), sinI = Math.sin(incl);
+            const Lx = -0.62, Ly = -0.45, Lz = 0.643; // Güneş sol üstte
+            const hl = Math.hypot(Lx, Ly, Lz + 1);
+            const R = size / 2;
+            for (let j = 0; j < size; j++) {
+                for (let i = 0; i < size; i++) {
+                    const X = (i + 0.5) / R - 1, Y = (j + 0.5) / R - 1;
+                    const d2 = X * X + Y * Y;
+                    const q = j * size + i;
+                    if (d2 >= 1) continue;
+                    const zz = Math.sqrt(1 - d2);
+                    const x1 = X * cosT + Y * sinT;
+                    const up = X * sinT - Y * cosT;
+                    const lat = Math.asin(Math.max(-1, Math.min(1, up * cosI + zz * sinI)));
+                    const lon = Math.atan2(x1, zz * cosI - up * sinI);
+                    lut.U[q] = Math.floor((lon / (Math.PI * 2) + 0.5) * 65535);
+                    lut.V[q] = Math.min(65535, Math.floor((0.5 - lat / Math.PI) * 65536));
+                    const dot = X * Lx + Y * Ly + zz * Lz;
+                    const lit = Math.max(0, Math.min(1, (dot + 0.06) / 1.06));
+                    lut.light[q] = 255 * (0.03 + 0.97 * Math.pow(lit, 0.75));
+                    lut.z[q] = 255 * zz;
+                    lut.spec[q] = 255 * Math.pow(Math.max(0, (X * Lx + Y * Ly + zz * (Lz + 1)) / hl), 42);
+                    lut.a[q] = 255 * Math.min(1, (1 - Math.sqrt(d2)) * R);
+                }
+            }
+            lruPut(lutCache, key, lut, 36);
+            return lut;
+        }
+
+        function parseRgba(str) {
+            const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(str || '');
+            return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : null;
+        }
+
+        function paintSphere(cv, size, st, tex, rot, cloudRot, tilt) {
+            const lut = getSphereLUT(size, tilt, st.incl || 0.14);
+            const g = cv.getContext('2d');
+            const img = cv._img && cv._img.width === size ? cv._img : (cv._img = g.createImageData(size, size));
+            const o = img.data;
+            const { U, V, light, z, spec, a } = lut;
+            const { w, h, px, water, glow, clouds, night } = tex;
+            const r16 = 65536 - Math.floor((((rot % 1) + 1) % 1) * 65536);
+            const c16 = 65536 - Math.floor((((cloudRot % 1) + 1) % 1) * 65536);
+            const star = st.type === 'star' || st.type === 'pulsar';
+            const atmo = st.atmo && !star ? parseRgba(st.atmo) : null;
+            for (let q = 0, p4 = 0; q < a.length; q++, p4 += 4) {
+                const al = a[q];
+                if (!al) {
+                    o[p4 + 3] = 0;
+                    continue;
+                }
+                const row = ((V[q] * h) >>> 16) * w;
+                const ti = row + ((((U[q] + r16) & 65535) * w) >>> 16);
+                const c = px[ti];
+                let r = c & 255, gr = (c >>> 8) & 255, b = (c >>> 16) & 255;
+                if (star) {
+                    // Kenar kararması: gerçek yıldızların kenarı daha sönük ve kızıl görünür
+                    const m = z[q] / 255;
+                    const l = 0.42 + 0.68 * Math.sqrt(m);
+                    o[p4] = r * (l + 0.06);
+                    o[p4 + 1] = gr * l;
+                    o[p4 + 2] = b * (l - 0.05);
+                    o[p4 + 3] = al;
+                    continue;
+                }
+                const L = light[q] / 255;
+                if (water[ti]) {
+                    const sp = spec[q] * 0.75;
+                    r += sp;
+                    gr += sp;
+                    b += sp * 0.9;
+                }
+                if (clouds) {
+                    const ca = clouds[row + ((((U[q] + c16) & 65535) * w) >>> 16)] / 255;
+                    if (ca) {
+                        r += (250 - r) * ca;
+                        gr += (252 - gr) * ca;
+                        b += (255 - b) * ca;
+                    }
+                }
+                let R1 = r * L, G1 = gr * L, B1 = b * L;
+                if (glow[ti]) {
+                    const e = (glow[ti] / 255) * (1 - L) * 0.85;
+                    R1 += r * e;
+                    G1 += gr * e;
+                    B1 += b * e;
+                }
+                if (night && L < 0.22 && night[ti]) {
+                    const e = night[ti] * (1 - L / 0.22);
+                    R1 += e;
+                    G1 += e * 0.8;
+                    B1 += e * 0.42;
+                }
+                if (atmo) {
+                    const e = 1 - z[q] / 255;
+                    const k = e * e * e * atmo[3] * 1.5 * (L * 1.05);
+                    R1 += (atmo[0] - R1) * Math.min(1, k);
+                    G1 += (atmo[1] - G1) * Math.min(1, k);
+                    B1 += (atmo[2] - B1) * Math.min(1, k);
+                }
+                o[p4] = R1;
+                o[p4 + 1] = G1;
+                o[p4 + 2] = B1;
+                o[p4 + 3] = al;
+            }
+            g.putImageData(img, 0, 0);
+        }
+
+        const looseHolders = new Map();
+        // Kürenin hazır resmi: yalnızca yüzey bir pikselden fazla dönünce yeniden boyanır
+        function getSphereSprite(holder, stageIdx, seedKey, radius, rot, cloudRot, tilt) {
+            const st = getStage(stageIdx);
+            if (!holder) {
+                const hk = `${stageIdx}_${seedKey}`;
+                holder = looseHolders.get(hk);
+                if (!holder) lruPut(looseHolders, hk, holder = {}, 40);
+            }
+            const m = ctx.getTransform();
+            const want = radius * 2 * Math.hypot(m.a, m.b);
+            const size = want <= 40 ? 40 : want <= 72 ? 72 : want <= 128 ? 128 : want <= 224 ? 224 : want <= 384 ? 384 : 560;
+            const tex = bestTexture(stageIdx, seedKey, size >= 384);
+            let sp = holder.spr;
+            if (!sp || sp.size !== size) {
+                const cv = document.createElement('canvas');
+                cv.width = cv.height = size;
+                sp = holder.spr = { cv, size, rot: 9, stage: -1, tex: null };
+            }
+            const moved = Math.abs(rot - sp.rot);
+            if (sp.stage !== stageIdx || sp.tex !== tex || Math.min(moved, 1 - moved) * size * 3.2 > 1) {
+                paintSphere(sp.cv, size, st, tex, rot, cloudRot, tilt);
+                sp.rot = rot;
+                sp.stage = stageIdx;
+                sp.tex = tex;
+            }
+            return sp.cv;
         }
 
         // =====================================================================
@@ -3136,6 +3603,7 @@
             bossIdx: 0,
             reviveUsed: false,
             wasTorn: 0,
+            introT: 0,
             camera: { x: 0, y: 0, zoom: 1.0 },
             player: null
         };
@@ -3152,6 +3620,10 @@
         let shipSpawnTimer = 9;
         let wormholeSpawnTimer = 26;
         let moonAccumTimer = 0;
+        const INTRO_TIME = 5;
+        const INTRO_ZOOM = 0.24;
+        let giants = [];
+        let giantTimer = 0;
         let powerups = [];
         let floatTexts = [];
         let powerSpawnTimer = 12;
@@ -3181,20 +3653,39 @@
             tapStartY: 0
         };
 
+        // Düzensiz cismin dış hattı: gerçek en/boy oranı + yumuşak girinti çıkıntı
+        function makeShape(stageIdx) {
+            const st = getStage(stageIdx);
+            if (!st.irregular) return null;
+            const sh = REAL_SHAPE[st.name] || { b: 0.78 };
+            const lump = sh.lump === undefined ? 0.09 : sh.lump;
+            const ph = [0, 1, 2, 3].map(() => Math.random() * Math.PI * 2);
+            const arr = [];
+            const N = 30;
+            for (let i = 0; i < N; i++) {
+                const a = (i / N) * Math.PI * 2;
+                const c = Math.cos(a), sn = Math.sin(a);
+                let r = sh.top
+                    ? 1 / Math.pow(Math.pow(Math.abs(c), 1.35) + Math.pow(Math.abs(sn) / sh.b, 1.35), 1 / 1.35)
+                    : sh.b / Math.sqrt(sh.b * sh.b * c * c + sn * sn);
+                if (sh.waist) r *= 1 - sh.waist * Math.pow(Math.abs(sn), 5) * (1 + 0.25 * c);
+                r *= 1 + lump * (0.5 * Math.sin(2 * a + ph[0]) + 0.6 * Math.sin(3 * a + ph[1]) + 0.4 * Math.sin(5 * a + ph[2]) + 0.25 * Math.sin(8 * a + ph[3]));
+                arr.push({ ang: a, rad: r });
+            }
+            return arr;
+        }
+
+        // Enkaz ve meteor yağmuru taşları
         function makeIrregularPoly(pts) {
             const arr = [];
-            for (let i = 0; i < pts; i++) {
-                const ang = (i / pts) * Math.PI * 2;
-                const rad = 0.76 + Math.random() * 0.34;
-                arr.push({ ang, rad });
-            }
+            for (let i = 0; i < pts; i++) arr.push({ ang: (i / pts) * Math.PI * 2, rad: 0.76 + Math.random() * 0.34 });
             return arr;
         }
 
         function computeBaseZoom() {
             const p = game.player;
             if (!p) return 1.0;
-            const targetScreenR = Math.min(W, H) * 0.062;
+            const targetScreenR = Math.min(W, H, 620) * 0.042; // geniş görüş: çevredeki dünyalar görünsün
             return Math.max(0.0005, Math.min(2.6, targetScreenR / Math.max(8, p.visualRadius)));
         }
 
@@ -3210,7 +3701,7 @@
                 cloudRot: 0,
                 tilt: -0.18,
                 seedKey: 0,
-                poly: makeIrregularPoly(10),
+                poly: makeShape(0),
                 trail: [],
                 moons: [],
                 boostEnergy: 100,
@@ -3276,8 +3767,13 @@
 
             initPlayer();
             if (save) applySave(save);
+            giants = [];
+            giantTimer = 14;
+            game.introT = REDUCED_MOTION ? 0 : INTRO_TIME;
+            if (game.introT) game.camera.zoom = computeBaseZoom() * INTRO_ZOOM;
+            placeStartGiants();
 
-            for (let i = 0; i < 82; i++) {
+            for (let i = 0; i < 100; i++) {
                 spawnBody(true);
             }
 
@@ -3311,7 +3807,7 @@
             const st = getStage(p.stage);
             p.radius = p.visualRadius = p.prevRadius = st.radius;
             p.prevStage = p.stage;
-            p.poly = st.type === 'meteor' ? makeIrregularPoly(10) : null;
+            p.poly = makeShape(p.stage);
             game.kp = num(d.kp);
             game.storyIdx = Math.min(STORY_CHAPTERS.length, Math.floor(num(d.storyIdx)));
             game.bossIdx = Math.min(BOSSES.length, Math.floor(num(d.bossIdx)));
@@ -3600,6 +4096,8 @@
             p.boostEnergy = 100;
             p.boostLocked = false;
             bodies = [];
+            giants = [];
+            giantTimer = 4;
             ships = ships.filter(s => s.boss);
             for (const s of ships) { s.x = p.x + p.visualRadius * 14; s.y = p.y; }
             projectiles = [];
@@ -3607,7 +4105,7 @@
             game.wasTorn = 0;
             game.shake = 0;
             game.powers.shield = 6;
-            for (let i = 0; i < 82; i++) spawnBody(true);
+            for (let i = 0; i < 100; i++) spawnBody(true);
             gameOverModal.classList.add('hidden');
             game.state = 'playing';
             refreshPlanetInfoBar();
@@ -3619,6 +4117,131 @@
         // =====================================================================
         // 10. AÇIK EVREN ÜRETİMİ VE GERÇEKÇİ PATLAMA EFEKTLERİ
         // =====================================================================
+        // ---------------------------------------------------------------------
+        // DEVLER: senden kat kat büyük gerçek dünyalar. Yanlarından geçilir, yutulmazlar.
+        // ---------------------------------------------------------------------
+        const FAMOUS = ['Ay (Luna)', 'Dünya', 'Mars', 'Jüpiter', 'Satürn', 'Neptün', 'Uranüs', 'Venüs', 'Merkür', 'Titan', 'Europa', 'İo',
+            'Plüton', 'Güneş', 'Sirius A', 'Vega', 'Arcturus', 'Aldebaran', 'Rigel', 'Betelgeuse', 'Antares'].map(n => findStageIndex(n, 0));
+
+        function pickGiantStage() {
+            const p = game.player;
+            const used = giants.map(g => g.stage);
+            const pool = [];
+            for (let i = 0; i < COMPACT_INDEX; i++) {
+                const st = STAGES[i];
+                if (used.indexOf(i) >= 0 || st.irregular || st.type === 'dyson' || !st.km) continue;
+                const r = p.stage >= COMPACT_INDEX ? 5 : realRatio(i, p.stage);
+                if (r < 2.5) continue;
+                // Yakın ölçektekiler ve ünlü gök cisimleri daha sık çıkar
+                let w = r < 60 ? 3 : 1;
+                if (FAMOUS.indexOf(i) >= 0) w *= 9;
+                if (p.stage >= COMPACT_INDEX && st.type !== 'star') w = 0;
+                pool.push([i, w]);
+            }
+            let total = pool.reduce((a, q) => a + q[1], 0);
+            if (!total) return FAMOUS[FAMOUS.length - 1]; // en büyük yıldızlardayken Antares eşlik eder
+            let roll = Math.random() * total;
+            for (const q of pool) if ((roll -= q[1]) <= 0) return q[0];
+            return pool[pool.length - 1][0];
+        }
+
+        function addGiant(stage, x, y, ratio) {
+            const p = game.player;
+            const st = getStage(stage);
+            giants.push({
+                x, y, stage, radius: p.visualRadius * ratio, rot: Math.random(), cloudRot: 0,
+                rotSpeed: 0.006 * (RETROGRADE[st.name] ? -1 : 1), tilt: 0.12, seedKey: 0, seen: false, isGiant: true
+            });
+            requestTexture(stage, 0, true);
+        }
+
+        function giantRatio(stage) {
+            const real = realRatio(stage, game.player.stage) || 5;
+            const cap = getStage(stage).hasRings ? 8 : 12;
+            return Math.max(3.2, Math.min(cap, real));
+        }
+
+        function placeStartGiants() {
+            const p = game.player;
+            const u = Math.min(W, H, 620) * 0.42 / computeBaseZoom(); // ekranın yarı genişliği (dünya birimi)
+            const first = p.stage < 6 ? IDX_SATURN : pickGiantStage();
+            addGiant(first, p.x - u * 0.55, p.y + u * 1.2, Math.min(7, giantRatio(first)));
+            const second = p.stage < 6 ? IDX_EARTH : pickGiantStage();
+            addGiant(second, p.x + u * 2.6, p.y - u * 2.4, giantRatio(second));
+        }
+
+        function spawnGiant() {
+            const p = game.player;
+            const stage = pickGiantStage();
+            const ratio = giantRatio(stage);
+            const span = Math.hypot(W, H) / computeBaseZoom();
+            const r = p.visualRadius * ratio;
+            // Hareket yönünün biraz yanına: üstüne değil, yanından geçilsin
+            const heading = Math.hypot(p.vx, p.vy) > 5 ? Math.atan2(p.vy, p.vx) : Math.random() * Math.PI * 2;
+            const side = (Math.random() < 0.5 ? -1 : 1) * (r + p.visualRadius * (3 + Math.random() * 3));
+            const ahead = span * 0.55 + r * (getStage(stage).hasRings ? 2.3 : 1.1);
+            const x = p.x + Math.cos(heading) * ahead - Math.sin(heading) * side;
+            const y = p.y + Math.sin(heading) * ahead + Math.cos(heading) * side;
+            for (const g of giants) if (Math.hypot(g.x - x, g.y - y) < (g.radius + r) * 1.8) return;
+            addGiant(stage, x, y, ratio);
+        }
+
+        function updateGiants(dt, worldDt, scaleFactor) {
+            const p = game.player;
+            const span = Math.hypot(W, H) / computeBaseZoom();
+            giantTimer -= dt;
+            if (giantTimer <= 0) {
+                giantTimer = 7;
+                if (giants.length < 3) spawnGiant();
+            }
+            for (let i = giants.length - 1; i >= 0; i--) {
+                const g = giants[i];
+                g.rot = (g.rot + g.rotSpeed * worldDt + 1) % 1;
+                g.cloudRot = (g.cloudRot + g.rotSpeed * 1.25 * worldDt + 1) % 1;
+                const dx = p.x - g.x, dy = p.y - g.y;
+                const d = Math.hypot(dx, dy) || 1;
+                if (d > g.radius * 2.5 + span * 1.6 || p.visualRadius > g.radius) {
+                    giants.splice(i, 1);
+                    continue;
+                }
+                const nx = dx / d, ny = dy / d;
+                if (!g.seen && d < g.radius + span * 0.3 && game.introT <= 0) {
+                    g.seen = true;
+                    const r = realRatio(g.stage, p.stage);
+                    notify(`🪐 ${getStage(g.stage).name}` + (r > 1 ? `: gerçekte senden ${formatTimes(r)} geniş` : ' yakınından geçiyorsun'));
+                }
+                // Hafif kütleçekim: yakın geçişte yolunu büker
+                if (d < g.radius * 2) {
+                    const pull = (1 - d / (g.radius * 2)) * 95 * scaleFactor * dt * Math.min(1, Math.hypot(p.vx, p.vy) / (70 * scaleFactor)); // dururken çekmez
+                    p.vx -= nx * pull;
+                    p.vy -= ny * pull;
+                }
+                const minD = g.radius + p.visualRadius * 0.9;
+                if (d < minD) {
+                    p.x = g.x + nx * minD;
+                    p.y = g.y + ny * minD;
+                    const vn = p.vx * nx + p.vy * ny;
+                    if (vn < 0) {
+                        p.vx -= nx * vn * 1.6;
+                        p.vy -= ny * vn * 1.6;
+                        if (vn < -60 * scaleFactor) {
+                            spawnMicroImpact(p.x - nx * p.visualRadius, p.y - ny * p.visualRadius, '#fb923c', p.visualRadius * 0.7);
+                            damagePlayer(0.025, `${getStage(g.stage).name} yüzeyine çakıldın.`);
+                            if (game.state !== 'playing') return;
+                        }
+                    }
+                }
+                // Küçük cisimler deve çarpınca yüzeyde parlayıp kaybolur
+                for (let k = bodies.length - 1; k >= 0; k--) {
+                    const b = bodies[k];
+                    if (Math.hypot(b.x - g.x, b.y - g.y) < g.radius) {
+                        if (getStage(b.stage).type !== 'blackhole' && d < g.radius + span) spawnMicroImpact(b.x, b.y, '#fdba74', b.radius);
+                        bodies.splice(k, 1);
+                    }
+                }
+            }
+        }
+
         function spawnBody(isInitial) {
             const p = game.player;
             if (!p) return;
@@ -3649,9 +4272,9 @@
                     ? FIRST_BH_INDEX + Math.floor(Math.random() * (STAGES.length - FIRST_BH_INDEX))
                     : FIRST_BH_INDEX - 1 - Math.floor(Math.random() * 45);
             } else if (isPrey) {
-                stageIdx = Math.max(0, p.stage - Math.floor(Math.random() * 5));
+                stageIdx = Math.max(0, p.stage - Math.floor(Math.random() * 8));
             } else {
-                stageIdx = Math.min(FIRST_BH_INDEX - 1, p.stage + 1 + Math.floor(Math.random() * 6));
+                stageIdx = Math.min(FIRST_BH_INDEX - 1, p.stage + 1 + Math.floor(Math.random() * 10));
             }
 
             const st = getStage(stageIdx);
@@ -3660,6 +4283,13 @@
             let rad = isBH
                 ? Math.max(16, p.visualRadius * (0.95 + Math.random() * 0.45))
                 : st.radius * (stageIdx === p.stage ? (0.58 + Math.random() * 0.44) : (0.8 + Math.random() * 0.32));
+
+            // Çevredeki cisimler gerçek boy oranına göre küçük ya da büyük görünür
+            const rr = isBH || playerIsBH ? 0 : realRatio(stageIdx, p.stage);
+            if (rr) {
+                const k = Math.pow(rr, 0.8) * (0.88 + Math.random() * 0.24);
+                rad = p.visualRadius * (isPrey ? Math.max(0.34, Math.min(0.95, k)) : Math.max(1.02, Math.min(2.9, k)));
+            }
 
             // Gerçekçi boyut-yoğunluk oranı: gaz devleri kabarık/büyük, aşırı yoğun cisimler kompakt görünür
             if (!isBH) {
@@ -3694,6 +4324,7 @@
                         break;
                     }
                 }
+                for (const g of giants) if (Math.hypot(tx - g.x, ty - g.y) < g.radius * 1.12 + rad) clash = true;
                 if (!clash) {
                     chosenX = tx;
                     chosenY = ty;
@@ -3719,13 +4350,13 @@
                 density: density,
                 mass: isBH ? stageStepMass * (playerIsBH ? 0.7 : 3.5) : Math.max(2.2, stageStepMass * 0.42 * massDensity),
                 rot: Math.random(),
-                rotSpeed: (0.02 + Math.random() * 0.04) * (Math.random() < 0.5 ? 1 : -1),
+                rotSpeed: (0.02 + Math.random() * 0.04) * (RETROGRADE[st.name] ? -1 : 1),
                 cloudRot: Math.random(),
                 tilt: (Math.random() - 0.5) * 0.45,
                 seedKey: Math.floor(Math.random() * 5),
                 trail: [],
                 tidalDebrisCd: 0,
-                poly: st.type === 'meteor' ? makeIrregularPoly(10) : null
+                poly: makeShape(stageIdx)
             });
         }
 
@@ -3797,7 +4428,7 @@
             const p = game.player;
             const span = Math.hypot(W, H) / computeBaseZoom();
             const side = (Math.random() - 0.5) * span * 0.9;
-            const stageIdx = golden ? IDX_HALLEY : Math.floor(Math.random() * 5);
+            const stageIdx = golden ? IDX_HALLEY : 1 + Math.floor(Math.random() * 3);
             const step = Math.max(4, getStage(p.stage + 1).reqMass - getStage(p.stage).reqMass);
             const spd = (golden ? 150 : 170 + Math.random() * 60) * worldScale();
             bodies.push({
@@ -3809,7 +4440,7 @@
                 mass: step * (golden ? 1.4 : 0.2),
                 rot: Math.random(), rotSpeed: 0.3, cloudRot: 0, tilt: 0,
                 seedKey: Math.floor(Math.random() * 5), trail: [], tidalDebrisCd: 0,
-                poly: golden ? null : makeIrregularPoly(9)
+                poly: golden ? makeShape(stageIdx) : makeIrregularPoly(9)
             });
         }
 
@@ -3926,7 +4557,7 @@
                     if (dist < viewR * 0.95) {
                         game.shake = Math.min(6, game.shake + 2.8 * distFactor);
                     }
-                    collisionGlows.push({
+                    if (collisionGlows.length < 2) collisionGlows.push({
                         angle: Math.atan2(y - p.y, x - p.x),
                         life: 1.45, maxLife: 1.45
                     });
@@ -4024,7 +4655,7 @@
                 p.prevPoly = prevPoly;
                 const curSt = getStage(p.stage);
                 p.radius = curSt.radius;
-                p.poly = curSt.type === 'meteor' ? makeIrregularPoly(10) : null;
+                p.poly = makeShape(p.stage);
                 p.morphTimer = p.morphDuration;
 
                 SoundEngine.playEvolution();
@@ -4043,7 +4674,7 @@
             if (p.stage === from) return;
             const st = getStage(p.stage);
             p.radius = st.radius;
-            p.poly = st.type === 'meteor' ? (p.poly || makeIrregularPoly(10)) : null;
+            p.poly = makeShape(p.stage);
             p.morphTimer = 0;
             if (game.evoToastTimer <= 0) refreshPlanetInfoBar();
         }
@@ -4211,8 +4842,8 @@
 
             const scaleFactor = worldScale();
             const boostMult = boosting ? (1.72 + game.upgrades.boost * 0.14) : 1.0;
-            const accel = 265 * scaleFactor * boostMult;
-            const maxSpd = 185 * scaleFactor * boostMult;
+            const accel = 350 * scaleFactor * boostMult;
+            const maxSpd = 240 * scaleFactor * boostMult;
 
             p.vx += ix * accel * dt;
             p.vy += iy * accel * dt;
@@ -4259,7 +4890,15 @@
             game.bgOffsetY += p.vy * bgK;
 
             const targetZoom = computeBaseZoom() * game.userZoomMult;
-            game.camera.zoom += (targetZoom - game.camera.zoom) * Math.min(1, dt * 4.5);
+            if (game.introT > 0) {
+                // Açılış: evrene uzaktan bak, sonra yavaşça yaklaş
+                game.introT = Math.max(0, game.introT - dt);
+                const q = 1 - game.introT / INTRO_TIME;
+                const e = q * q * (3 - 2 * q);
+                game.camera.zoom = targetZoom * Math.pow(INTRO_ZOOM, 1 - e);
+            } else {
+                game.camera.zoom += (targetZoom - game.camera.zoom) * Math.min(1, dt * 4.5);
+            }
             game.camera.x += (p.x - game.camera.x) * Math.min(1, dt * 8);
             game.camera.y += (p.y - game.camera.y) * Math.min(1, dt * 8);
 
@@ -4270,11 +4909,14 @@
             }
             for (const m of p.moons) m.angle += m.speed * (1 + game.upgrades.moons * 0.12) * worldDt;
 
+            updateGiants(dt, worldDt, scaleFactor);
+            if (game.state !== 'playing') return;
+
             // Gök Cisimleri Fiziği
             p.inBlackHolePull = false;
             let playerBeingTorn = false;
             const magnetOn = game.powers.magnet > 0;
-            const gravRange = p.visualRadius * (3.2 + game.upgrades.gravity * 0.72) * (magnetOn ? 2.4 : 1);
+            const gravRange = p.visualRadius * (4 + game.upgrades.gravity * 0.8) * (magnetOn ? 2.4 : 1);
             const baseZ = computeBaseZoom();
             const despawnR = (Math.hypot(W, H) / baseZ) * 2.35;
             let collisionsThisFrame = 0;
@@ -4729,8 +5371,10 @@
                     p.trail.length = 0; // eski konumdan çizgi çekilmesin
                     game.stats.wormholes++;
                     projectiles = [];
+                    giants = [];
+                    giantTimer = 0;
                     bodies = [];
-                    for (let k = 0; k < 78; k++) spawnBody(true);
+                    for (let k = 0; k < 100; k++) spawnBody(true);
                     spawnPersistentDebris(p.x + p.visualRadius * 3.2, p.y, p.visualRadius * 0.85, p.stage, 9, p.visualRadius * 2.5);
                     SoundEngine.playPulse();
                     showEvoToast('🌀 Solucan Deliği Sıçraması!', 'Uzay-zaman köprüsünden geçerek yeni ve zengin bir galaksi sektörüne ulaştın.', 3.4);
@@ -4772,7 +5416,7 @@
             }
 
             let spawnBudget = 4;
-            while (bodies.length < 92 && spawnBudget-- > 0) {
+            while (bodies.length < 108 && spawnBudget-- > 0) {
                 spawnBody(false);
             }
 
@@ -4875,53 +5519,133 @@
             ctx.restore();
         }
 
-        function drawCelestialBody(x, y, radius, stageIdx, rot, cloudRot, tilt, seedKey, poly, alphaOverride) {
+        function drawRings(st, radius, tilt, front) {
+            const sq = Math.max(0.1, Math.sin(st.incl));
+            const bands = st.ringBands || [[1.45, 1.72, 0.55], [1.8, 2.15, 0.8]];
+            ctx.save();
+            ctx.rotate(tilt);
+            ctx.scale(1, sq);
+            const alpha = ctx.globalAlpha;
+            for (const [a, b, op, col] of bands) {
+                ctx.strokeStyle = col ? `rgb(${col})` : st.rings;
+                ctx.globalAlpha = alpha * op;
+                ctx.lineWidth = (b - a) * radius;
+                ctx.beginPath();
+                ctx.arc(0, 0, (a + b) * 0.5 * radius, front ? 0 : Math.PI, front ? Math.PI : Math.PI * 2);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        // Diskin dışına taşan ince hava tabakası, güneş alan tarafta daha parlak
+        function drawAtmosphere(st, radius) {
+            const c = parseRgba(st.atmo);
+            const g = ctx.createRadialGradient(-radius * 0.045, -radius * 0.035, radius * 0.92, -radius * 0.045, -radius * 0.035, radius * 1.045);
+            g.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${c[3] * 0.8})`);
+            g.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 1.13, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Asteroit, kuyrukluyıldız çekirdeği ve küçük uydular: gerçek en/boy oranlı kaya
+        function drawIrregular(st, stageIdx, seedKey, radius, rot, poly) {
+            const spin = rot * Math.PI * 2;
+            const ext = radius * 1.14;
+            const pts = poly || [];
+            ctx.save();
+            ctx.rotate(spin);
+            ctx.beginPath();
+            if (pts.length > 3) {
+                const P = pts.map(q => [Math.cos(q.ang) * radius * q.rad, Math.sin(q.ang) * radius * q.rad]);
+                const last = P[P.length - 1];
+                ctx.moveTo((last[0] + P[0][0]) / 2, (last[1] + P[0][1]) / 2);
+                for (let i = 0; i < P.length; i++) {
+                    const nx = P[(i + 1) % P.length];
+                    ctx.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + nx[0]) / 2, (P[i][1] + nx[1]) / 2);
+                }
+                ctx.closePath();
+            } else {
+                ctx.arc(0, 0, radius, 0, Math.PI * 2);
+            }
+            ctx.clip();
+            const tex = bestTexture(stageIdx, seedKey, false);
+            if (tex.canvas) {
+                ctx.drawImage(tex.canvas, tex.w * 0.25, 0, tex.h, tex.h, -ext, -ext, ext * 2, ext * 2);
+            } else {
+                ctx.fillStyle = st.c2;
+                ctx.fillRect(-ext, -ext, ext * 2, ext * 2);
+            }
+            ctx.rotate(-spin); // ışık gövdeyle dönmez
+            const b = pts.length ? 0.86 : 1;
+            const g = ctx.createRadialGradient(-radius * 0.42, -radius * 0.36, radius * 0.08, -radius * 0.05, -radius * 0.04, radius * 1.16 * b);
+            g.addColorStop(0, 'rgba(255,250,240,0.26)');
+            g.addColorStop(0.38, 'rgba(0,0,0,0)');
+            g.addColorStop(0.75, 'rgba(3,5,12,0.5)');
+            g.addColorStop(1, 'rgba(2,3,8,0.88)');
+            ctx.fillStyle = g;
+            ctx.fillRect(-ext, -ext, ext * 2, ext * 2);
+            ctx.restore();
+        }
+
+        // Kara delik: gölge, foton halkası, arkası bükülüp üstte görünen disk ve bize dönen parlak taraf
+        function drawBlackHole(st, radius, tilt) {
+            const halo = ctx.createRadialGradient(0, 0, radius * 0.9, 0, 0, radius * 3);
+            halo.addColorStop(0, st.c2 + '88');
+            halo.addColorStop(0.4, st.c2 + '22');
+            halo.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 3, 0, Math.PI * 2);
+            ctx.fill();
+            const alpha = ctx.globalAlpha;
+            ctx.save();
+            ctx.rotate(tilt);
+            // Dönüş nedeniyle yaklaşan (sol) taraf daha parlak
+            const dop = ctx.createLinearGradient(-radius * 2.6, 0, radius * 2.6, 0);
+            dop.addColorStop(0, '#ffffff');
+            dop.addColorStop(0.3, st.c3);
+            dop.addColorStop(0.62, st.c2);
+            dop.addColorStop(1, st.c2 + '55');
+            ctx.strokeStyle = dop;
+            for (const [r, w, a] of [[1.62, 0.3, 0.2], [1.42, 0.26, 0.45], [1.24, 0.2, 0.8]]) {
+                ctx.globalAlpha = alpha * a;
+                ctx.lineWidth = radius * w;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * r, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = '#000000';
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 1.1, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#fff7ed';
+            ctx.lineWidth = Math.max(radius * 0.03, 0.6 / game.camera.zoom);
+            ctx.beginPath();
+            ctx.arc(0, 0, radius * 1.08, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.scale(1, 0.14);
+            ctx.strokeStyle = dop;
+            for (const [r, w, a] of [[1.45, 0.5, 0.95], [1.95, 0.5, 0.75], [2.45, 0.5, 0.4]]) {
+                ctx.globalAlpha = alpha * a;
+                ctx.lineWidth = radius * w;
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * r, 0, Math.PI);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawCelestialBody(x, y, radius, stageIdx, rot, cloudRot, tilt, seedKey, poly, alphaOverride, holder) {
             const st = getStage(stageIdx);
             ctx.save();
             if (alphaOverride !== undefined) ctx.globalAlpha *= alphaOverride;
             ctx.translate(x, y);
 
-            // Kara Delik Özel Çizimi
             if (st.type === 'blackhole') {
-                const halo = ctx.createRadialGradient(0, 0, radius * 0.9, 0, 0, radius * 2.5);
-                halo.addColorStop(0, st.c2 + 'aa');
-                halo.addColorStop(0.42, st.c2 + '33');
-                halo.addColorStop(1, 'rgba(0,0,0,0)');
-                ctx.fillStyle = halo;
-                ctx.beginPath();
-                ctx.arc(0, 0, radius * 2.5, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.save();
-                ctx.rotate(tilt || 0.25);
-                ctx.strokeStyle = st.c2;
-                ctx.globalAlpha *= 0.72;
-                ctx.lineWidth = Math.max(2, radius * 0.26);
-                ctx.beginPath();
-                ctx.ellipse(0, 0, radius * 2.15, radius * 0.52, 0, Math.PI, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-
-                ctx.fillStyle = '#000000';
-                ctx.beginPath();
-                ctx.arc(0, 0, radius, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.strokeStyle = st.c3;
-                ctx.lineWidth = Math.max(1.2, radius * 0.08);
-                ctx.beginPath();
-                ctx.arc(0, 0, radius * 1.03, 0, Math.PI * 2);
-                ctx.stroke();
-
-                ctx.save();
-                ctx.rotate(tilt || 0.25);
-                ctx.strokeStyle = st.c3;
-                ctx.lineWidth = Math.max(1.8, radius * 0.2);
-                ctx.beginPath();
-                ctx.ellipse(0, 0, radius * 2.15, radius * 0.52, 0, 0, Math.PI);
-                ctx.stroke();
-                ctx.restore();
-
+                drawBlackHole(st, radius, tilt || 0.25);
                 ctx.restore();
                 return;
             }
@@ -5013,10 +5737,10 @@
 
             // Yıldız / Pulsar Korona Parlaması
             if (st.type === 'star' || st.type === 'pulsar') {
-                const glowR = radius * (st.type === 'pulsar' ? 2.6 : 2.15);
+                const glowR = radius * (st.type === 'pulsar' ? 2.4 : 1.8);
                 const corona = ctx.createRadialGradient(0, 0, radius * 0.75, 0, 0, glowR);
-                corona.addColorStop(0, st.c3 + 'cc');
-                corona.addColorStop(0.4, st.c2 + '55');
+                corona.addColorStop(0, st.c3 + 'bb');
+                corona.addColorStop(0.35, st.c2 + '3a');
                 corona.addColorStop(1, 'rgba(0,0,0,0)');
                 ctx.fillStyle = corona;
                 ctx.beginPath();
@@ -5043,164 +5767,23 @@
                 }
             }
 
-            // Arka Halka (Satürn, Uranüs 98° dikey halka, J1407 b Süper Halka)
-            const ringTilt = st.fixedTilt !== undefined ? st.fixedTilt : (tilt || -0.22);
-            const rScale = st.ringScale || 1.0;
-            if (st.rings) {
-                ctx.save();
-                ctx.rotate(ringTilt);
-                ctx.strokeStyle = st.rings;
-                ctx.globalAlpha *= 0.42;
-                ctx.lineWidth = Math.max(2, radius * 0.24);
-                ctx.beginPath();
-                ctx.ellipse(0, 0, radius * 2.02 * rScale, radius * 0.48 * rScale, 0, Math.PI, Math.PI * 2);
-                ctx.stroke();
-                ctx.globalAlpha *= 0.65;
-                ctx.lineWidth = Math.max(1.2, radius * 0.1);
-                ctx.beginPath();
-                ctx.ellipse(0, 0, radius * 1.56 * rScale, radius * 0.37 * rScale, 0, Math.PI, Math.PI * 2);
-                ctx.stroke();
-                if (rScale > 1.2) {
-                    ctx.lineWidth = Math.max(1.6, radius * 0.14);
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, radius * 2.52, radius * 0.6, 0, Math.PI, Math.PI * 2);
-                    ctx.stroke();
-                }
-                ctx.restore();
-            }
-
-            // Gezegen Gövdesi Kırpma (İkili loblu, elmas, uzamış Haumea, düzensiz meteor veya pürüzsüz küre)
-            // shapeRot: gövdeyle dönen biçimin açısı. Işık ve gölge dönmesin diye kırpmadan sonra geri alınır.
-            // ext: gövdenin merkeze en uzak noktası; doku ve gölge burayı da örtmeli.
-            let shapeRot = 0, spins = false, ext = radius;
-            ctx.save();
-            ctx.beginPath();
-            if (st.shape === 'bilobed' || st.shape === 'diamond' || (!st.stretchX && poly && poly.length > 3)) {
-                shapeRot = (rot || 0) * Math.PI * 2;
-                spins = true;
-                ext = radius * 1.12;
-                ctx.rotate(shapeRot);
-            }
-            if (st.shape === 'bilobed') {
-                // 67P/Churyumov ve Arrokoth: kardan adam / ikili loblu form
-                ctx.arc(-radius * 0.38, 0, radius * 0.68, 0, Math.PI * 2);
-                ctx.arc(radius * 0.42, 0, radius * 0.54, 0, Math.PI * 2);
-            } else if (st.shape === 'diamond') {
-                // Ryugu ve Bennu: elmas / topaç şekilli asteroit
-                ctx.moveTo(0, -radius * 0.96);
-                ctx.lineTo(radius * 0.98, -radius * 0.08);
-                ctx.lineTo(radius * 0.72, radius * 0.45);
-                ctx.lineTo(0, radius * 0.96);
-                ctx.lineTo(-radius * 0.74, radius * 0.42);
-                ctx.lineTo(-radius * 0.98, -radius * 0.06);
-                ctx.closePath();
-            } else if (st.stretchX) {
-                // Haumea: hızlı dönüşle yumurta gibi uzamış cüce gezegen
-                shapeRot = ringTilt;
-                ext = radius * st.stretchX;
-                ctx.rotate(shapeRot);
-                ctx.ellipse(0, 0, radius * st.stretchX, radius * 0.74, 0, 0, Math.PI * 2);
-            } else if (poly && poly.length > 3) {
-                for (let i = 0; i < poly.length; i++) {
-                    const px = Math.cos(poly[i].ang) * radius * poly[i].rad;
-                    const py = Math.sin(poly[i].ang) * radius * poly[i].rad;
-                    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-                }
-                ctx.closePath();
-            } else {
-                ctx.arc(0, 0, radius, 0, Math.PI * 2);
-            }
-            ctx.clip();
-            ctx.rotate(-shapeRot);
-            const shadeR = st.stretchX ? ext : radius;
             const bodyTilt = st.fixedTilt !== undefined ? st.fixedTilt : (tilt || 0);
+            if (st.hasRings) drawRings(st, radius, bodyTilt, false);
+            if (st.atmo && !st.irregular && st.type !== 'star') drawAtmosphere(st, radius);
 
-            // 360° Dönen 3D Yüzey Dokusu
-            const tex = buildPlanetTexture(stageIdx, seedKey || 0);
-            if (tex && tex.surface) {
-                ctx.save();
-                ctx.rotate(spins ? shapeRot : bodyTilt);
-                const d = ext * 2;
-                const stripW = d * 2;
-                // Biçimi dönen cisimlerde doku gövdeye yapışık kalır, kürelerde yüzey kayar
-                const offsetX = spins ? 0 : -(((rot || 0) % 1 + 1) % 1) * stripW;
-                ctx.drawImage(tex.surface, offsetX - ext, -ext, stripW, d);
-                if (offsetX < 0) ctx.drawImage(tex.surface, offsetX - ext + stripW, -ext, stripW, d);
-
-                if (tex.clouds) {
-                    const cOff = -(((cloudRot || 0) % 1 + 1) % 1) * stripW;
-                    ctx.drawImage(tex.clouds, cOff - ext, -ext, stripW, d);
-                    ctx.drawImage(tex.clouds, cOff - ext + stripW, -ext, stripW, d);
-                }
-                ctx.restore();
+            if (st.irregular || poly) {
+                drawIrregular(st, stageIdx, seedKey || 0, radius, rot || 0, poly);
             } else {
-                const bg = ctx.createRadialGradient(-radius * 0.3, -radius * 0.3, radius * 0.1, 0, 0, radius);
-                bg.addColorStop(0, st.c3);
-                bg.addColorStop(0.55, st.c2);
-                bg.addColorStop(1, st.c1);
-                ctx.fillStyle = bg;
-                ctx.fillRect(-ext, -ext, ext * 2, ext * 2);
-            }
-
-            // Sabit Güneş Işığı, Okyanus Parıltısı & 3D Küresel Gölge (Yıldızlar hariç)
-            if (st.type !== 'star' && st.type !== 'pulsar') {
-                if (st.type === 'terra' || st.type === 'ice' || st.type === 'eyeball' || st.type === 'ocean' || st.special === 'mirror') {
-                    const spec = ctx.createRadialGradient(-radius * 0.38, -radius * 0.36, 0, -radius * 0.38, -radius * 0.36, radius * (st.special === 'mirror' ? 0.78 : 0.55));
-                    spec.addColorStop(0, st.special === 'mirror' ? 'rgba(255, 255, 255, 0.72)' : 'rgba(255, 255, 255, 0.28)');
-                    spec.addColorStop(0.5, st.special === 'mirror' ? 'rgba(226, 232, 240, 0.28)' : 'rgba(255, 255, 255, 0.06)');
-                    spec.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                    ctx.fillStyle = spec;
-                    ctx.fillRect(-radius * 1.6, -radius * 1.6, radius * 3.2, radius * 3.2);
+                ctx.save();
+                if (st.stretchX) {
+                    ctx.rotate(bodyTilt);
+                    ctx.scale(st.stretchX, 0.76);
+                    ctx.rotate(-bodyTilt);
                 }
-
-                const shade = ctx.createRadialGradient(-shadeR * 0.44, -shadeR * 0.4, shadeR * 0.14, shadeR * 0.22, shadeR * 0.18, shadeR * 1.42);
-                shade.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
-                shade.addColorStop(0.46, 'rgba(0, 0, 0, 0)');
-                shade.addColorStop(0.72, st.atmo ? 'rgba(195, 84, 38, 0.24)' : 'rgba(6, 10, 22, 0.46)');
-                shade.addColorStop(0.88, 'rgba(3, 6, 16, 0.82)');
-                shade.addColorStop(1, 'rgba(2, 4, 12, 0.94)');
-                ctx.fillStyle = shade;
-                ctx.fillRect(-ext, -ext, ext * 2, ext * 2);
-
-                const limb = ctx.createRadialGradient(0, 0, shadeR * 0.72, 0, 0, shadeR);
-                limb.addColorStop(0, 'rgba(0,0,0,0)');
-                limb.addColorStop(1, 'rgba(2, 5, 14, 0.38)');
-                ctx.fillStyle = limb;
-                ctx.fillRect(-ext, -ext, ext * 2, ext * 2);
-
-                // Gece tarafında parlayan şehir ışıkları
-                if (tex && tex.night) {
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.arc(radius * 0.38, radius * 0.32, radius * 0.92, 0, Math.PI * 2);
-                    ctx.clip();
-                    ctx.rotate(tilt || 0);
-                    const d = radius * 2, stripW = d * 2;
-                    const offsetX = -(((rot || 0) % 1 + 1) % 1) * stripW;
-                    ctx.drawImage(tex.night, offsetX - radius, -radius, stripW, d);
-                    ctx.drawImage(tex.night, offsetX - radius + stripW, -radius, stripW, d);
-                    ctx.restore();
-                }
-
-                if (st.aurora) {
-                    ctx.strokeStyle = st.aurora;
-                    ctx.globalAlpha *= 0.48;
-                    ctx.lineWidth = Math.max(1.2, radius * 0.08);
-                    ctx.beginPath();
-                    ctx.ellipse(0, -radius * 0.78, radius * 0.42, radius * 0.12, 0, 0, Math.PI * 2);
-                    ctx.stroke();
-                }
+                const spr = getSphereSprite(holder, stageIdx, seedKey || 0, radius, rot || 0, cloudRot || 0, bodyTilt);
+                ctx.drawImage(spr, -radius, -radius, radius * 2, radius * 2);
+                ctx.restore();
             }
-
-            // Fresnel Atmosfer Kırılması
-            if (st.atmo) {
-                const rim = ctx.createRadialGradient(0, 0, radius * 0.74, 0, 0, radius);
-                rim.addColorStop(0, 'rgba(0,0,0,0)');
-                rim.addColorStop(1, st.atmo);
-                ctx.fillStyle = rim;
-                ctx.fillRect(-ext, -ext, ext * 2, ext * 2);
-            }
-            ctx.restore(); // Kırpma sonu
 
             // Enceladus Güney Kutbu Buz Gayzerleri
             if (st.special === 'enceladus') {
@@ -5240,30 +5823,7 @@
                 ctx.restore();
             }
 
-            // Ön Halka (Satürn, Uranüs 98° dikey halka, J1407 b Süper Halka)
-            if (st.rings) {
-                ctx.save();
-                ctx.rotate(ringTilt);
-                ctx.strokeStyle = st.rings;
-                ctx.globalAlpha *= 0.62;
-                ctx.lineWidth = Math.max(2, radius * 0.24);
-                ctx.beginPath();
-                ctx.ellipse(0, 0, radius * 2.02 * rScale, radius * 0.48 * rScale, 0, 0, Math.PI);
-                ctx.stroke();
-                ctx.globalAlpha *= 0.72;
-                ctx.lineWidth = Math.max(1.2, radius * 0.1);
-                ctx.beginPath();
-                ctx.ellipse(0, 0, radius * 1.56 * rScale, radius * 0.37 * rScale, 0, 0, Math.PI);
-                ctx.stroke();
-                if (rScale > 1.2) {
-                    ctx.lineWidth = Math.max(1.6, radius * 0.14);
-                    ctx.beginPath();
-                    ctx.ellipse(0, 0, radius * 2.52, radius * 0.6, 0, 0, Math.PI);
-                    ctx.stroke();
-                }
-                ctx.restore();
-            }
-
+            if (st.hasRings) drawRings(st, radius, bodyTilt, true);
             ctx.restore();
         }
 
@@ -5275,19 +5835,28 @@
                 const mx = p.x + Math.cos(m.angle) * p.visualRadius * m.distMult;
                 const my = p.y + Math.sin(m.angle) * p.visualRadius * m.distMult;
                 const inEclipse = Math.cos(m.angle) > 0.35 && Math.sin(m.angle) > 0.35;
-                drawCelestialBody(mx, my, p.visualRadius * m.rMult, m.stage, game.time * 0.15, 0, 0, 1, null, inEclipse ? 0.38 : 1);
+                drawCelestialBody(mx, my, p.visualRadius * m.rMult, m.stage, game.time * 0.15, 0, 0, 1, m.poly || (m.poly = makeShape(m.stage)), inEclipse ? 0.38 : 1, m);
             }
+
+            // Kalabalıkta kendini kaybetme: çok hafif bir hale
+            const hg = ctx.createRadialGradient(p.x, p.y, p.visualRadius * 0.95, p.x, p.y, p.visualRadius * 1.75);
+            hg.addColorStop(0, 'rgba(186, 230, 253, 0.32)');
+            hg.addColorStop(1, 'rgba(186, 230, 253, 0)');
+            ctx.fillStyle = hg;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.visualRadius * 1.75, 0, Math.PI * 2);
+            ctx.fill();
 
             // Yumuşak 2.4s Evrim Geçişi (yapay halka/çember olmadan doğal yüzey geçişi)
             if (p.morphTimer > 0) {
                 const prog = 1 - p.morphTimer / p.morphDuration;
                 const ease = prog * prog * (3 - 2 * prog);
-                drawCelestialBody(p.x, p.y, p.visualRadius, p.prevStage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.prevPoly, Math.min(1, 2 * (1 - ease)));
-                drawCelestialBody(p.x, p.y, p.visualRadius, p.stage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.poly, Math.min(1, 2 * ease));
+                drawCelestialBody(p.x, p.y, p.visualRadius, p.prevStage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.prevPoly, Math.min(1, 2 * (1 - ease)), p.sprPrev || (p.sprPrev = {}));
+                drawCelestialBody(p.x, p.y, p.visualRadius, p.stage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.poly, Math.min(1, 2 * ease), p.sprCur || (p.sprCur = {}));
             } else {
-                drawCelestialBody(p.x, p.y, p.visualRadius, p.stage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.poly);
+                drawCelestialBody(p.x, p.y, p.visualRadius, p.stage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.poly, undefined, p.sprCur || (p.sprCur = {}));
                 // Sıradaki aşamanın dokusunu önceden hazırla (evrim anında takılma olmasın)
-                buildPlanetTexture(p.stage + 1, p.seedKey);
+                requestTexture(p.stage + 1, p.seedKey, false);
             }
 
             if (game.powers.shield > 0) {
@@ -5356,6 +5925,26 @@
                 ctx.fillStyle = ft.color;
                 ctx.fillText(ft.text, x, y);
             }
+            // Devlerin adı ve gerçek boyu
+            for (const g of giants) {
+                const [x, y] = toScreen(g.x, g.y);
+                const r = g.radius * game.camera.zoom;
+                const ly = y + r + 16;
+                if (x < -r * 0.4 || x > W + r * 0.4 || ly < 170 || ly > H - 90) continue;
+                const st = getStage(g.stage);
+                const lx = Math.max(80, Math.min(W - 80, x));
+                ctx.globalAlpha = 0.85;
+                ctx.font = '700 13px -apple-system, "Segoe UI", sans-serif';
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = 'rgba(2, 6, 18, 0.8)';
+                ctx.strokeText(st.name, lx, ly);
+                ctx.fillStyle = '#e2e8f0';
+                ctx.fillText(st.name, lx, ly);
+                ctx.font = '500 11px -apple-system, "Segoe UI", sans-serif';
+                ctx.strokeText(formatKm(st.km), lx, ly + 15);
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(formatKm(st.km), lx, ly + 15);
+            }
             ctx.globalAlpha = 0.9;
             const pointer = (x, y, color) => {
                 const [sx, sy] = toScreen(x, y);
@@ -5410,7 +5999,7 @@
                 const ox = ab.offsetX * k, oy = ab.offsetY * k;
                 const rx = p.x + ox * Math.cos(spin) - oy * Math.sin(spin);
                 const ry = p.y + ox * Math.sin(spin) + oy * Math.cos(spin);
-                drawCelestialBody(rx, ry, Math.max(1.5, ab.radius * k), ab.stage, ab.rot, 0, 0, ab.seedKey, ab.poly, k);
+                drawCelestialBody(rx, ry, Math.max(1.5, ab.radius * k), ab.stage, ab.rot, 0, 0, ab.seedKey, ab.poly, k, ab);
             }
         }
 
@@ -5753,6 +6342,18 @@
             ctx.fill();
             ctx.stroke();
 
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, r - 1, 0, Math.PI * 2);
+            ctx.clip();
+            for (const g of giants) {
+                ctx.fillStyle = 'rgba(148, 163, 184, 0.4)';
+                ctx.beginPath();
+                ctx.arc(cx + (g.x - p.x) / radarRange * r, cy + (g.y - p.y) / radarRange * r, Math.max(2.5, g.radius / radarRange * r), 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+
             for (const b of bodies) {
                 const dx = (b.x - p.x) / radarRange * r;
                 const dy = (b.y - p.y) / radarRange * r;
@@ -5830,7 +6431,7 @@
             drawDeepSpace();
             for (const sp of showcasePlanets) {
                 sp.rot = (sp.rot + sp.speed * dt + 1) % 1;
-                drawCelestialBody(W * sp.xFrac, H * sp.yFrac, sp.r, sp.stage, sp.rot, sp.rot * 1.3, -0.2, 0, null);
+                drawCelestialBody(W * sp.xFrac, H * sp.yFrac, sp.r, sp.stage, sp.rot, sp.rot * 1.3, -0.2, 0, null, undefined, sp);
             }
         }
 
@@ -5896,13 +6497,17 @@
             ctx.scale(game.camera.zoom, game.camera.zoom);
             ctx.translate(-game.camera.x, -game.camera.y);
 
-            drawWormholesAndProjectiles();
-            drawDebrisAndAbsorbing();
-
             // Yalnızca ekrana değen cisimler çizilir (çoğu cisim görüş dışındadır)
             const halfW = W * 0.5 / game.camera.zoom, halfH = H * 0.5 / game.camera.zoom;
+            for (const g of giants) {
+                const pad = g.radius * (getStage(g.stage).hasRings ? 5.6 : 2.4);
+                if (Math.abs(g.x - game.camera.x) > halfW + pad || Math.abs(g.y - game.camera.y) > halfH + pad) continue;
+                drawCelestialBody(g.x, g.y, g.radius, g.stage, g.rot, g.cloudRot, g.tilt, g.seedKey, null, undefined, g);
+            }
+            drawWormholesAndProjectiles();
+            drawDebrisAndAbsorbing();
             for (const b of bodies) {
-                const pad = b.radius * 4;
+                const pad = b.radius * (getStage(b.stage).hasRings ? 7.6 : 4);
                 if (Math.abs(b.x - game.camera.x) > halfW + pad || Math.abs(b.y - game.camera.y) > halfH + pad) continue;
                 const bst = getStage(b.stage);
                 if (bst.type === 'comet') drawCometTail(b.trail, b.radius, b.golden ? '#facc15' : bst.tailColor);
@@ -5915,7 +6520,7 @@
                     ctx.arc(b.x, b.y, b.radius * 2.4, 0, Math.PI * 2);
                     ctx.fill();
                 }
-                drawCelestialBody(b.x, b.y, b.radius, b.stage, b.rot, b.cloudRot, b.tilt, b.seedKey, b.poly);
+                drawCelestialBody(b.x, b.y, b.radius, b.stage, b.rot, b.cloudRot, b.tilt, b.seedKey, b.poly, undefined, b);
                 drawDensityIndicator(b, p);
             }
 
@@ -6133,7 +6738,7 @@
         function mainLoop(ts) {
             const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
             lastTs = ts;
-            texturesBuiltThisFrame = 0;
+            pumpTextures(game.state === 'playing' ? 5 : 9);
 
             if (game.state === 'menu') {
                 renderMenuScene(dt);
