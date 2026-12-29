@@ -1,0 +1,46 @@
+name: Ses üret
+on:
+  push:
+    branches: [ses-deneme]
+    paths: ['ses/metinler.json', 'ses/uret.py', '.github/workflows/ses-uret.yml']
+permissions:
+  contents: read
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        dil: [tr, ja, en]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "setuptools<81" faster-whisper "chatterbox-tts @ git+https://github.com/resemble-ai/chatterbox.git"
+      - run: python ses/uret.py ${{ matrix.dil }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ses-${{ matrix.dil }}
+          path: cikti/
+  kaydet:
+    needs: uret
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: ses/kayit
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ses/kayit && git commit -m "Deneme ses kayıtları" && git push

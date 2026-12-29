@@ -1,0 +1,23 @@
+{
+  "tr": {
+    "dunya": "Dünya. Bildiğimiz tek yaşam yuvası. Yüzeyinin büyük bölümünü okyanuslar kaplar. Görünmez bir manyetik alan da bizi, Güneş'ten gelen zararlı parçacıklardan korur.",
+    "ay": "Ay. Dünya'nın sadık yol arkadaşı. Denizlerimizdeki gelgitleri o yaratır. Ve bize, hep aynı yüzünü gösterir.",
+    "saturn": "Satürn. Buzdan ve kayadan oluşan görkemli halkalarıyla ünlü bir gaz devi. Öylesine hafif ki, yeterince büyük bir havuz olsaydı, suyun üstünde yüzerdi.",
+    "gunes": "Güneş. Bize yaşam veren yıldız. Kalbinde, her saniye milyonlarca ton hidrojen, helyuma dönüşür. Işığı bize yaklaşık sekiz dakikada ulaşır.",
+    "karadelik": "Kara delik. Kütleçekimi öylesine güçlü ki, çok yaklaşan ışık bile geri dönemez. Parlak görünen kısım, çevresinde hızla dönen sıcak gazdır."
+  },
+  "ja": {
+    "dunya": "地球。わたしたちが知る、ただひとつの、いのちの星です。表面のほとんどは海におおわれ、目に見えない磁場が、太陽からの有害な粒子を防いでくれます。",
+    "ay": "月。地球にずっと寄りそう、たいせつな仲間です。海の満ち引きを起こし、いつも同じ顔を、わたしたちに見せています。",
+    "saturn": "土星。氷と岩でできた、みごとな環で知られるガスの惑星です。とても軽いので、もし大きなプールがあれば、水に浮かんでしまいます。",
+    "gunes": "太陽。わたしたちに、いのちを与えてくれる星です。その光は、およそ八分かけて、地球に届きます。",
+    "karadelik": "ブラックホール。重力がとても強く、近づきすぎた光さえ、二度と戻れません。明るく見えるのは、まわりを高速で回る、熱いガスです。"
+  },
+  "en": {
+    "dunya": "Earth. The only home of life we know. Oceans cover most of its surface, and an invisible magnetic field shields us from harmful particles streaming from the Sun.",
+    "ay": "The Moon. Earth's faithful companion. It pulls the tides across our seas, and always shows us the very same face.",
+    "saturn": "Saturn. A gas giant, famous for its magnificent rings of ice and rock. It is so light that, in a big enough pool, it would float.",
+    "gunes": "The Sun. The star that gives us life. Deep in its heart, millions of tons of hydrogen turn into helium every second. Its light takes about eight minutes to reach us.",
+    "karadelik": "A black hole. Its gravity is so strong that even light, if it comes too close, can never return. The bright part you see is hot gas, racing around it."
+  }
+}
