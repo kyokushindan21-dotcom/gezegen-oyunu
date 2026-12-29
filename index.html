@@ -75,6 +75,7 @@
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
     --radius-3xl: 1.5rem;
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --default-transition-duration: 150ms;
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
@@ -935,6 +936,10 @@
     --tw-duration: 300ms;
     transition-duration: 300ms;
   }
+  .ease-in-out {
+    --tw-ease: var(--ease-in-out);
+    transition-timing-function: var(--ease-in-out);
+  }
   @media (hover: hover) {
     .hover\:bg-amber-400:hover {
       background-color: var(--color-amber-400);
@@ -1166,6 +1171,10 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-ease {
+  syntax: "*";
+  inherits: false;
+}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
@@ -1216,6 +1225,7 @@
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
       --tw-duration: initial;
+      --tw-ease: initial;
     }
   }
 }
@@ -1321,6 +1331,8 @@
         }
         .modal-scroll { touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
         button:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+        .ready-chip { border-color: rgba(253,224,71,.75) !important; color: #fef08a !important; animation: hazir 1.1s ease-in-out infinite alternate; }
+        @keyframes hazir { from { box-shadow: 0 0 0 rgba(253,224,71,0); } to { box-shadow: 0 0 12px rgba(253,224,71,.55); } }
         .power-chip { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 700;
             background: rgba(8, 13, 28, 0.82); border: 1px solid rgba(148, 163, 184, 0.35); color: #f1f5f9; }
         .combo-chip { border-color: rgba(251, 191, 36, 0.7); color: #fde68a; }
@@ -1433,7 +1445,7 @@
     <div id="startOverlay" class="fixed inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/45">
         <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border border-indigo-400/25">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-semibold mb-3">
-                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v16.2 • <span id="menuStageCount">264</span> AŞAMA
+                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v17.0 • <span id="menuStageCount">264</span> AŞAMA
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-200 bg-clip-text text-transparent">
                 KOZMİK EVRİM
@@ -1518,7 +1530,10 @@
                     <div class="font-bold text-amber-300">Kozmik Kurallar</div>
                     <p>• <strong>Serbest Joystick:</strong> Parmağını ekranın boş herhangi bir yerinde kaydırarak hareket et (masaüstünde WASD / Ok tuşları).</p>
                     <p>• <strong>Gezegene Tıkla:</strong> Kendi gezegeninin üstüne dokunarak Çekirdek geliştirme menüsünü aç.</p>
-                    <p>• <strong>Kalıntı Çarpışmaları:</strong> Kırmızı kenar yansıması ve sismik ses, arkada toplanabilir kalıntı bırakan gezegen çarpışmasının yönünü gösterir.</p>
+                    <p>• <strong>Kalıntı Çarpışmaları:</strong> Turuncu kenar ışığı ve sismik ses, arkada toplanabilir kalıntı bırakan gezegen çarpışmasının yönünü gösterir.</p>
+                    <p>• <strong>Parçalanma:</strong> Senden küçük cisimler çarpınca kırılır. Parçaları yörüngene girer, sonra birer birer düşüp seni büyütür.</p>
+                    <p>• <strong>Büyüme ve Hikaye:</strong> Bar dolunca anlatıcının sözü bitene dek beklenir. Beklemek istemezsen 🗣️ düğmesine bas, hemen dönüşürsün.</p>
+                    <p>• <strong>Gök Olayları:</strong> Kuyrukluyıldız, süpernova, tutulma ve başka gösteriler ara ara çıkar. Kuyruğun içinden geç, bulutsuya gir, uzay araçlarına yaklaş: hepsi ödül verir.</p>
                     <p>• <strong>Yoğunluk & Kütle Farkı:</strong> Küçük ama aşırı yoğun cisimler (metal çekirdekler, pulsarlar) büyük gaz devlerinden daha güçlüdür; yaklaşınca ince kırmızı uyarı halkasıyla belli olurlar.</p>
                     <p>• <strong>Kara Delikler & Görelilik:</strong> Yaklaştıkça dış evrende zaman hızlanır ve gelgit kuvveti seni parça parça çeker. Kara delikler birbirini yiyebilir.</p>
                     <p>• <strong>Devler:</strong> Senden kat kat büyük gerçek dünyalar yolunun üzerinde belirir. Yanlarından geçebilirsin, yüzeylerine çakılırsan kütle kaybedersin.</p>
@@ -1770,7 +1785,7 @@
             "İlk Kıvılcım",
             "DALGA",
             "İTKİ",
-            "TEKİLLİK GÜNLÜĞÜ • v16.2 •",
+            "TEKİLLİK GÜNLÜĞÜ • v17.0 •",
             "AŞAMA",
             "KOZMİK EVRİM",
             "Bir kozmik toz zerresinden kendi ekseninde dönen gerçekçi dünyalara, yıldızlara ve zamanı büken kara deliklere evril. Gezegenine dokunup çekirdeğini geliştir, uzaylı filolarına meydan oku.",
@@ -1795,7 +1810,7 @@
             "Gezegene Tıkla:",
             "Kendi gezegeninin üstüne dokunarak Çekirdek geliştirme menüsünü aç.",
             "Kalıntı Çarpışmaları:",
-            "Kırmızı kenar yansıması ve sismik ses, arkada toplanabilir kalıntı bırakan gezegen çarpışmasının yönünü gösterir.",
+            "Turuncu kenar ışığı ve sismik ses, arkada toplanabilir kalıntı bırakan gezegen çarpışmasının yönünü gösterir.",
             "Yoğunluk & Kütle Farkı:",
             "Küçük ama aşırı yoğun cisimler (metal çekirdekler, pulsarlar) büyük gaz devlerinden daha güçlüdür; yaklaşınca ince kırmızı uyarı halkasıyla belli olurlar.",
             "Kara Delikler & Görelilik:",
@@ -1855,7 +1870,7 @@
             "Bir süpernovadan savrulan kozmik toz zerresisin. Küçük taşları ve buzları toplayarak çekirdeğini oluştur.",
             "Hedef: Halley Kuyrukluyıldızı aşamasına ulaş",
             "Çarpışma Enkazı",
-            "Uzayda gezegenler birbirine çarpıp kalıntı tarlaları bırakıyor. Kırmızı kenar yansımasını takip edip enkaz topla.",
+            "Uzayda gezegenler birbirine çarpıp kalıntı tarlaları bırakıyor. Turuncu kenar ışığını takip edip enkaz topla.",
             "Hedef: 4 adet gezegen kalıntısı topla",
             "Çekirdek Uyanışı",
             "Kendi gezegenine dokunarak veya ⚙ tuşundan Çekirdek menüsünü açıp ilk geliştirmeni yap.",
@@ -2453,7 +2468,40 @@
             "Proxima Centauri b",
             "Proxima Centauri d",
             "Kepler-16 b (Tatooine)",
-            "M87* (Powehi)"
+            "M87* (Powehi)",
+            "Göktaşı yağmuru! Bir kuyrukluyıldızın bıraktığı kırıntılar, topla",
+            "Dev kuyrukluyıldız! Kuyruğu hep Güneş'in tersine uzanır, içinden geç",
+            "Güneş fırtınası! Kutup ışıkları, yıldızdan gelen parçacıklarla oluşur",
+            "Süpernova! Kanındaki demir de böyle yıldızların içinde oluştu",
+            "Bulutsu: yeni yıldızların doğduğu gaz ve toz bulutu",
+            "Kütleçekim dalgası! Uzakta iki kara delik birleşti, uzay titriyor",
+            "İnci dizisi! Parçalanmış bir kuyrukluyıldız, hepsini topla",
+            "Güneş tutulması! Parlak halka, Güneş'in tacı",
+            "Pulsar: ölü bir yıldızın dönen feneri",
+            "Başıboş gezegen: hiç güneşi yok, karanlıkta dolaşıyor",
+            "Voyager 1: bizden en uzağa giden uzay aracı",
+            "James Webb: evrenin ilk yıldızlarını arayan altın aynalı teleskop",
+            "Hubble: 1990'dan beri evrenin fotoğraflarını çekiyor",
+            "Gülümse! Fotoğrafın çekildi",
+            "Hepsini topladın!",
+            "Buz tozu",
+            "Yıldız ışığı",
+            "Altın tozu",
+            "Manyetik kalkanın seni korudu",
+            "Dönüşüme hazır",
+            "Başıboş gezegen",
+            "boyu büyütüldü",
+            "Gökyüzü Avcısı",
+            "8 farklı gök olayı gör",
+            "Uzayda Poz",
+            "Bir uzay aracına fotoğrafını çektir",
+            "Parçaladın! Parçalar yörüngeye girip sana katılacak",
+            "Parçalanma:",
+            "Senden küçük cisimler çarpınca kırılır. Parçaları yörüngene girer, sonra birer birer düşüp seni büyütür.",
+            "Büyüme ve Hikaye:",
+            "Bar dolunca anlatıcının sözü bitene dek beklenir. Beklemek istemezsen 🗣️ düğmesine bas, hemen dönüşürsün.",
+            "Gök Olayları:",
+            "Kuyrukluyıldız, süpernova, tutulma ve başka gösteriler ara ara çıkar. Kuyruğun içinden geç, bulutsuya gir, uzay araçlarına yaklaş: hepsi ödül verir."
         ];
         const LANG_TEXT = {
         en: [
@@ -2463,7 +2511,7 @@
             "First Spark",
             "WAVE",
             "BOOST",
-            "SINGULARITY LOG • v16.2 •",
+            "SINGULARITY LOG • v17.0 •",
             "STAGES",
             "COSMIC EVOLUTION",
             "Grow from a speck of cosmic dust into realistic spinning worlds, stars and black holes that bend time. Tap your planet to upgrade its core and take on alien fleets.",
@@ -2488,7 +2536,7 @@
             "Tap your planet:",
             "Touch your own planet to open the Core upgrade menu.",
             "Collision debris:",
-            "A red glow at the screen edge and a deep rumble show the direction of a planetary collision that left debris to collect.",
+            "An orange glow at the screen edge and a deep rumble show the direction of a planetary collision that left debris to collect.",
             "Density & mass:",
             "Small but extremely dense bodies (metal cores, pulsars) are stronger than big gas giants. A thin red warning ring marks them when you get close.",
             "Black holes & relativity:",
@@ -2548,7 +2596,7 @@
             "You are a speck of cosmic dust flung out by a supernova. Collect small rocks and ice to build your core.",
             "Goal: Become Halley's Comet",
             "Collision Debris",
-            "Planets are crashing in space and leaving fields of debris. Follow the red glow at the edge and collect the wreckage.",
+            "Planets are crashing in space and leaving fields of debris. Follow the orange glow at the edge and collect the wreckage.",
             "Goal: Collect 4 pieces of planetary debris",
             "The Core Awakens",
             "Touch your own planet or press ⚙ to open the Core menu and buy your first upgrade.",
@@ -3146,7 +3194,40 @@
             "Proxima Centauri b",
             "Proxima Centauri d",
             "Kepler-16 b (Tatooine)",
-            "M87* (Powehi)"
+            "M87* (Powehi)",
+            "Meteor shower! Crumbs left behind by a comet, collect them",
+            "Great comet! Its tail always points away from the Sun, fly through it",
+            "Solar storm! Auroras form from particles streaming off a star",
+            "Supernova! The iron in your blood was made inside stars like this",
+            "Nebula: a cloud of gas and dust where new stars are born",
+            "Gravitational wave! Two distant black holes merged, space is trembling",
+            "String of pearls! A shattered comet, collect every piece",
+            "Solar eclipse! The bright ring is the Sun's corona",
+            "Pulsar: the spinning lighthouse of a dead star",
+            "Rogue planet: it has no sun and wanders in the dark",
+            "Voyager 1: the spacecraft that has travelled farthest from us",
+            "James Webb: the gold-mirrored telescope searching for the first stars",
+            "Hubble: photographing the universe since 1990",
+            "Smile! You've been photographed",
+            "You got them all!",
+            "Ice dust",
+            "Starlight",
+            "Gold dust",
+            "Your magnetic shield protected you",
+            "Ready to evolve",
+            "Rogue planet",
+            "size enlarged",
+            "Sky Hunter",
+            "See 8 different sky events",
+            "Space Selfie",
+            "Have a spacecraft take your photo",
+            "You shattered it! The pieces will orbit you, then join you",
+            "Shattering:",
+            "Smaller bodies break apart when you hit them. Their pieces go into orbit around you, then fall one by one and make you grow.",
+            "Growth & Story:",
+            "When the bar is full, the game waits for the narrator to finish. If you'd rather not wait, press 🗣️ and you evolve at once.",
+            "Sky Events:",
+            "Comets, supernovae, eclipses and more appear from time to time. Fly through the tail, enter the nebula, approach spacecraft: each one rewards you."
         ],
         ja: [
             "宇宙のちり",
@@ -3155,7 +3236,7 @@
             "最初の火花",
             "波動",
             "加速",
-            "特異点の記録 • v16.2 •",
+            "特異点の記録 • v17.0 •",
             "段階",
             "宇宙進化",
             "小さな宇宙のちりから、自転するリアルな惑星、恒星、そして時間をゆがめるブラックホールへと進化しよう。自分の惑星をタップしてコアを強化し、宇宙人の艦隊に立ち向かおう。",
@@ -3180,7 +3261,7 @@
             "惑星をタップ:",
             "自分の惑星に触れるとコア強化メニューが開きます。",
             "衝突のかけら:",
-            "画面の端の赤い光と低い地鳴りは、かけらを残した惑星衝突の方向を示します。",
+            "画面の端のオレンジ色の光と低い地鳴りは、かけらを残した惑星衝突の方向を示します。",
             "密度と質量:",
             "小さくても密度がとても高い天体(金属のコアやパルサー)は、大きなガス惑星より強力です。近づくと細い赤い輪で警告します。",
             "ブラックホールと相対性理論:",
@@ -3240,7 +3321,7 @@
             "あなたは超新星から飛び散った宇宙のちり。小さな岩や氷を集めてコアを作ろう。",
             "目標: ハレー彗星になる",
             "衝突の残がい",
-            "宇宙では惑星同士がぶつかり、かけらの野原を残しています。画面の端の赤い光を追って残がいを集めよう。",
+            "宇宙では惑星同士がぶつかり、かけらの野原を残しています。画面の端のオレンジ色の光を追って残がいを集めよう。",
             "目標: 惑星のかけらを4個集める",
             "コアの目覚め",
             "自分の惑星に触れるか⚙ボタンでコアメニューを開き、最初の強化をしよう。",
@@ -3838,7 +3919,40 @@
             "プロキシマ・ケンタウリb",
             "プロキシマ・ケンタウリd",
             "ケプラー16b (タトゥイーン)",
-            "M87* (ポーヴェヒ)"
+            "M87* (ポーヴェヒ)",
+            "流星群だ！彗星が残したかけらを集めよう",
+            "大彗星だ！尾はいつも太陽と反対向き。中を通り抜けよう",
+            "太陽嵐だ！オーロラは星から飛んでくる粒子で生まれる",
+            "超新星だ！きみの血の中の鉄も、こんな星の中で生まれた",
+            "星雲：新しい星が生まれるガスとちりの雲",
+            "重力波だ！遠くで二つのブラックホールが合体し、空間がふるえている",
+            "真珠の首飾りだ！砕けた彗星のかけらを全部集めよう",
+            "日食だ！明るい輪は太陽のコロナ",
+            "パルサー：死んだ星の回る灯台",
+            "自由浮遊惑星：太陽を持たず、暗やみをさまよう",
+            "ボイジャー1号：いちばん遠くまで行った探査機",
+            "ジェームズ・ウェッブ：最初の星を探す金色の鏡の望遠鏡",
+            "ハッブル：1990年から宇宙を撮り続けている",
+            "はい、チーズ！写真を撮られたよ",
+            "全部集めた！",
+            "氷のちり",
+            "星の光",
+            "金のちり",
+            "磁気の盾が守ってくれた",
+            "進化の準備OK",
+            "自由浮遊惑星",
+            "大きさは拡大表示",
+            "空のハンター",
+            "8種類の天文現象を見る",
+            "宇宙で記念写真",
+            "探査機に写真を撮ってもらう",
+            "砕けた！かけらは軌道を回って、きみの一部になる",
+            "砕ける天体:",
+            "自分より小さな天体はぶつかると砕けます。かけらは軌道に入り、ひとつずつ落ちてきてあなたを大きくします。",
+            "成長と物語:",
+            "バーがいっぱいになると、語りが終わるまで待ちます。待ちたくないときは🗣️を押すとすぐに進化します。",
+            "天文現象:",
+            "彗星、超新星、日食などがときどき現れます。尾を通り抜け、星雲に入り、探査機に近づこう。どれもごほうびがあります。"
         ],
         de: [
             "Kosmischer Staub",
@@ -3847,7 +3961,7 @@
             "Der erste Funke",
             "WELLE",
             "SCHUB",
-            "LOGBUCH DER SINGULARITÄT • v16.2 •",
+            "LOGBUCH DER SINGULARITÄT • v17.0 •",
             "STUFEN",
             "KOSMISCHE EVOLUTION",
             "Werde vom kosmischen Staubkorn zu realistischen Welten, zu Sternen und zu Schwarzen Löchern, die die Zeit krümmen. Tippe auf deinen Planeten, um den Kern zu verbessern, und stelle dich fremden Flotten.",
@@ -3872,7 +3986,7 @@
             "Planet antippen:",
             "Berühre deinen eigenen Planeten, um das Kernmenü zu öffnen.",
             "Trümmer:",
-            "Rotes Leuchten am Bildrand und ein tiefes Grollen zeigen die Richtung einer Kollision, die sammelbare Trümmer hinterlässt.",
+            "Orangefarbenes Leuchten am Bildrand und ein tiefes Grollen zeigen die Richtung einer Kollision, die sammelbare Trümmer hinterlässt.",
             "Dichte & Masse:",
             "Kleine, aber extrem dichte Körper (Metallkerne, Pulsare) sind stärker als große Gasriesen. In der Nähe warnt dich ein dünner roter Ring.",
             "Schwarze Löcher & Relativität:",
@@ -3932,7 +4046,7 @@
             "Du bist ein Staubkorn, das eine Supernova ins All geschleudert hat. Sammle kleine Steine und Eis, um deinen Kern aufzubauen.",
             "Ziel: Werde zum Halleyschen Kometen",
             "Trümmer der Kollision",
-            "Im All prallen Planeten aufeinander und hinterlassen Trümmerfelder. Folge dem roten Leuchten am Rand und sammle die Reste.",
+            "Im All prallen Planeten aufeinander und hinterlassen Trümmerfelder. Folge dem orangefarbenen Leuchten am Rand und sammle die Reste.",
             "Ziel: Sammle 4 Planetentrümmer",
             "Der Kern erwacht",
             "Berühre deinen Planeten oder drücke ⚙, öffne das Kernmenü und kaufe deine erste Verbesserung.",
@@ -4530,7 +4644,40 @@
             "Proxima Centauri b",
             "Proxima Centauri d",
             "Kepler-16 b (Tatooine)",
-            "M87* (Powehi)"
+            "M87* (Powehi)",
+            "Meteorschauer! Krümel eines Kometen, sammle sie ein",
+            "Großer Komet! Sein Schweif zeigt immer von der Sonne weg, flieg hindurch",
+            "Sonnensturm! Polarlichter entstehen durch Teilchen vom Stern",
+            "Supernova! Das Eisen in deinem Blut entstand in solchen Sternen",
+            "Nebel: eine Wolke aus Gas und Staub, in der Sterne geboren werden",
+            "Gravitationswelle! Zwei ferne Schwarze Löcher sind verschmolzen, der Raum bebt",
+            "Perlenkette! Ein zerbrochener Komet, sammle alle Teile",
+            "Sonnenfinsternis! Der helle Ring ist die Korona der Sonne",
+            "Pulsar: der rotierende Leuchtturm eines toten Sterns",
+            "Vagabundplanet: ohne Sonne wandert er durch die Dunkelheit",
+            "Voyager 1: die Raumsonde, die am weitesten von uns entfernt ist",
+            "James Webb: das Teleskop mit Goldspiegel sucht die ersten Sterne",
+            "Hubble: fotografiert seit 1990 das Universum",
+            "Lächeln! Du wurdest fotografiert",
+            "Alle eingesammelt!",
+            "Eisstaub",
+            "Sternenlicht",
+            "Goldstaub",
+            "Dein Magnetschild hat dich geschützt",
+            "Bereit zur Verwandlung",
+            "Vagabundplanet",
+            "vergrößert dargestellt",
+            "Himmelsjäger",
+            "Erlebe 8 verschiedene Himmelsereignisse",
+            "Weltraum-Selfie",
+            "Lass dich von einer Raumsonde fotografieren",
+            "Zertrümmert! Die Teile umkreisen dich und werden eins mit dir",
+            "Zertrümmern:",
+            "Kleinere Körper zerbrechen beim Aufprall. Ihre Teile kreisen um dich, fallen dann nacheinander herab und lassen dich wachsen.",
+            "Wachstum & Geschichte:",
+            "Ist der Balken voll, wartet das Spiel, bis die Erzählung endet. Willst du nicht warten, drücke 🗣️ und du verwandelst dich sofort.",
+            "Himmelsereignisse:",
+            "Kometen, Supernovae, Finsternisse und mehr erscheinen ab und zu. Flieg durch den Schweif, in den Nebel, nah an Raumsonden: Alles wird belohnt."
         ],
         es: [
             "Polvo cósmico",
@@ -4539,7 +4686,7 @@
             "La primera chispa",
             "ONDA",
             "IMPULSO",
-            "DIARIO DE LA SINGULARIDAD • v16.2 •",
+            "DIARIO DE LA SINGULARIDAD • v17.0 •",
             "ETAPAS",
             "EVOLUCIÓN CÓSMICA",
             "Pasa de mota de polvo cósmico a mundos realistas, estrellas y agujeros negros que curvan el tiempo. Toca tu planeta para mejorar su núcleo y desafía a las flotas alienígenas.",
@@ -4564,7 +4711,7 @@
             "Toca tu planeta:",
             "Toca tu propio planeta para abrir el menú del Núcleo.",
             "Restos de colisiones:",
-            "Un brillo rojo en el borde y un temblor grave señalan una colisión que dejó restos para recoger.",
+            "Un brillo naranja en el borde y un temblor grave señalan una colisión que dejó restos para recoger.",
             "Densidad y masa:",
             "Los cuerpos pequeños pero muy densos (núcleos metálicos, púlsares) son más fuertes que los gigantes gaseosos. De cerca los marca un fino anillo rojo.",
             "Agujeros negros y relatividad:",
@@ -4624,7 +4771,7 @@
             "Eres una mota de polvo lanzada por una supernova. Reúne rocas pequeñas y hielo para formar tu núcleo.",
             "Objetivo: Conviértete en el cometa Halley",
             "Restos del choque",
-            "Los planetas chocan en el espacio y dejan campos de restos. Sigue el brillo rojo del borde y recógelos.",
+            "Los planetas chocan en el espacio y dejan campos de restos. Sigue el brillo naranja del borde y recógelos.",
             "Objetivo: Recoge 4 restos de planetas",
             "El núcleo despierta",
             "Toca tu planeta o pulsa ⚙ para abrir el menú del Núcleo y compra tu primera mejora.",
@@ -5222,7 +5369,40 @@
             "Proxima Centauri b",
             "Proxima Centauri d",
             "Kepler-16 b (Tatooine)",
-            "M87* (Powehi)"
+            "M87* (Powehi)",
+            "¡Lluvia de meteoros! Migas que dejó un cometa, recógelas",
+            "¡Gran cometa! Su cola siempre apunta lejos del Sol, atraviésala",
+            "¡Tormenta solar! Las auroras nacen de partículas que llegan de la estrella",
+            "¡Supernova! El hierro de tu sangre se formó dentro de estrellas así",
+            "Nebulosa: nube de gas y polvo donde nacen las estrellas",
+            "¡Onda gravitacional! Dos agujeros negros lejanos se fusionaron, el espacio tiembla",
+            "¡Collar de perlas! Un cometa roto, recoge todos los trozos",
+            "¡Eclipse solar! El anillo brillante es la corona del Sol",
+            "Púlsar: el faro giratorio de una estrella muerta",
+            "Planeta errante: no tiene sol y vaga en la oscuridad",
+            "Voyager 1: la nave que más lejos ha llegado",
+            "James Webb: el telescopio de espejo dorado que busca las primeras estrellas",
+            "Hubble: fotografía el universo desde 1990",
+            "¡Sonríe! Te han hecho una foto",
+            "¡Los tienes todos!",
+            "Polvo de hielo",
+            "Luz de estrella",
+            "Polvo de oro",
+            "Tu escudo magnético te protegió",
+            "Listo para evolucionar",
+            "Planeta errante",
+            "tamaño ampliado",
+            "Cazador del cielo",
+            "Mira 8 fenómenos celestes distintos",
+            "Pose espacial",
+            "Haz que una nave te saque una foto",
+            "¡Lo rompiste! Los trozos te orbitarán y se unirán a ti",
+            "Fragmentación:",
+            "Los cuerpos más pequeños se rompen al chocar. Sus trozos entran en órbita, caen uno a uno y te hacen crecer.",
+            "Crecimiento e historia:",
+            "Con la barra llena, se espera a que termine la narración. Si no quieres esperar, pulsa 🗣️ y evolucionas al instante.",
+            "Fenómenos celestes:",
+            "De vez en cuando aparecen cometas, supernovas, eclipses y más. Atraviesa la cola, entra en la nebulosa, acércate a las naves: todo da recompensa."
         ],
         fr: [
             "Poussière cosmique",
@@ -5231,7 +5411,7 @@
             "La première étincelle",
             "ONDE",
             "ÉLAN",
-            "JOURNAL DE LA SINGULARITÉ • v16.2 •",
+            "JOURNAL DE LA SINGULARITÉ • v17.0 •",
             "ÉTAPES",
             "ÉVOLUTION COSMIQUE",
             "Pars d'un grain de poussière cosmique et deviens un monde réaliste, une étoile, puis un trou noir qui courbe le temps. Touche ta planète pour améliorer son noyau et défie les flottes extraterrestres.",
@@ -5256,7 +5436,7 @@
             "Touche ta planète :",
             "Touche ta propre planète pour ouvrir le menu du Noyau.",
             "Débris de collision :",
-            "Une lueur rouge au bord et un grondement indiquent la direction d'une collision qui a laissé des débris à ramasser.",
+            "Une lueur orange au bord et un grondement indiquent la direction d'une collision qui a laissé des débris à ramasser.",
             "Densité et masse :",
             "Les corps petits mais très denses (noyaux métalliques, pulsars) sont plus forts que les géantes gazeuses. De près, un fin anneau rouge les signale.",
             "Trous noirs et relativité :",
@@ -5316,7 +5496,7 @@
             "Tu es un grain de poussière projeté par une supernova. Rassemble des petites roches et de la glace pour former ton noyau.",
             "Objectif : devenir la comète de Halley",
             "Débris du choc",
-            "Des planètes se percutent dans l'espace et laissent des champs de débris. Suis la lueur rouge au bord et ramasse-les.",
+            "Des planètes se percutent dans l'espace et laissent des champs de débris. Suis la lueur orange au bord et ramasse-les.",
             "Objectif : ramasser 4 débris de planètes",
             "L'éveil du noyau",
             "Touche ta planète ou appuie sur ⚙ pour ouvrir le menu du Noyau et achète ta première amélioration.",
@@ -5914,7 +6094,40 @@
             "Proxima Centauri b",
             "Proxima Centauri d",
             "Kepler-16 b (Tatooine)",
-            "M87* (Powehi)"
+            "M87* (Powehi)",
+            "Pluie de météores ! Les miettes d'une comète, ramasse-les",
+            "Grande comète ! Sa queue pointe toujours à l'opposé du Soleil, traverse-la",
+            "Tempête solaire ! Les aurores naissent des particules venues de l'étoile",
+            "Supernova ! Le fer de ton sang est né dans des étoiles comme celle-ci",
+            "Nébuleuse : un nuage de gaz et de poussière où naissent les étoiles",
+            "Onde gravitationnelle ! Deux trous noirs lointains ont fusionné, l'espace tremble",
+            "Collier de perles ! Une comète brisée, ramasse tous les morceaux",
+            "Éclipse solaire ! L'anneau brillant est la couronne du Soleil",
+            "Pulsar : le phare tournant d'une étoile morte",
+            "Planète errante : sans soleil, elle vagabonde dans le noir",
+            "Voyager 1 : la sonde partie le plus loin de nous",
+            "James Webb : le télescope au miroir doré qui cherche les premières étoiles",
+            "Hubble : photographie l'univers depuis 1990",
+            "Souris ! On t'a pris en photo",
+            "Tu les as tous !",
+            "Poussière de glace",
+            "Lumière d'étoile",
+            "Poussière d'or",
+            "Ton bouclier magnétique t'a protégé",
+            "Prêt à évoluer",
+            "Planète errante",
+            "taille agrandie",
+            "Chasseur de ciel",
+            "Observe 8 phénomènes célestes différents",
+            "Pose spatiale",
+            "Fais-toi photographier par une sonde",
+            "Brisé ! Les morceaux vont t'orbiter puis te rejoindre",
+            "Fragmentation :",
+            "Les corps plus petits se brisent au choc. Leurs morceaux se mettent en orbite, tombent un à un et te font grandir.",
+            "Croissance et récit :",
+            "Quand la barre est pleine, le jeu attend la fin du récit. Pour ne pas attendre, appuie sur 🗣️ et tu évolues aussitôt.",
+            "Phénomènes célestes :",
+            "Comètes, supernovas, éclipses et autres apparaissent parfois. Traverse la queue, entre dans la nébuleuse, approche les sondes : tout est récompensé."
         ]
         };
         const LANG_INFO = {
@@ -6185,6 +6398,100 @@
                 g.connect(this.comp);
                 osc.start(now);
                 osc.stop(now + 0.5);
+            },
+
+            // Kısa yardımcılar: tek ton ve süzülmüş gürültü
+            tone(type, f0, f1, at, dur, vol) {
+                const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+                o.type = type;
+                o.frequency.setValueAtTime(f0, at);
+                if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, at + dur);
+                g.gain.setValueAtTime(0.0008, at);
+                g.gain.linearRampToValueAtTime(vol, at + Math.min(0.012, dur * 0.2));
+                g.gain.exponentialRampToValueAtTime(0.0008, at + dur);
+                o.connect(g);
+                g.connect(this.comp);
+                o.start(at);
+                o.stop(at + dur + 0.02);
+            },
+            hiss(f0, f1, q, at, dur, vol) {
+                if (!this.whiteBuf) {
+                    const n = Math.floor(this.ctx.sampleRate * 0.7);
+                    this.whiteBuf = this.ctx.createBuffer(1, n, this.ctx.sampleRate);
+                    const ch = this.whiteBuf.getChannelData(0);
+                    for (let i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+                }
+                const src = this.ctx.createBufferSource(), bp = this.ctx.createBiquadFilter(), g = this.ctx.createGain();
+                src.buffer = this.whiteBuf;
+                bp.type = 'bandpass';
+                bp.Q.value = q;
+                bp.frequency.setValueAtTime(f0, at);
+                bp.frequency.exponentialRampToValueAtTime(f1, at + dur);
+                g.gain.setValueAtTime(0.0008, at);
+                g.gain.linearRampToValueAtTime(vol, at + 0.008);
+                g.gain.exponentialRampToValueAtTime(0.0008, at + dur);
+                src.connect(bp);
+                bp.connect(g);
+                g.connect(this.comp);
+                src.start(at, Math.random() * 0.2);
+                src.stop(at + dur + 0.02);
+            },
+            ready(key, gap) {
+                if (!this.enabled || !this.ctx || !this.comp) return 0;
+                const now = this.ctx.currentTime;
+                this.last = this.last || {};
+                if (now - (this.last[key] || -1) < gap) return 0;
+                this.last[key] = now;
+                return now + 0.001;
+            },
+            // Kırılma: tok vuruş + çatırtı + dökülen kırıntılar (buzda cam gibi tınlar)
+            playShatter(size, kind) {
+                const t = this.ready('kir', 0.07);
+                if (!t) return;
+                const k = Math.max(0.2, Math.min(1, size));
+                this.tone('sine', 190 - k * 60, 46, t, 0.16 + k * 0.1, 0.07 + k * 0.1);
+                if (kind === 'gas') return this.hiss(900, 180, 0.6, t, 0.4 + k * 0.2, 0.05 + k * 0.05);
+                this.hiss(kind === 'ice' ? 5200 : 1900, kind === 'ice' ? 2600 : 420, 0.8, t, 0.13 + k * 0.12, 0.07 + k * 0.08);
+                for (let i = 0; i < 3 + Math.round(k * 4); i++) {
+                    const at = t + 0.05 + Math.random() * 0.32;
+                    if (kind === 'ice') this.tone('sine', 1900 + Math.random() * 2600, 1800, at, 0.12, 0.012);
+                    else this.hiss(700 + Math.random() * 1500, 500, 4, at, 0.035, 0.05);
+                }
+            },
+            // Parça birleşince: aşama doldukça tizleşen küçük bir nota
+            playMerge(f) {
+                const t = this.ready('birles', 0.055);
+                if (!t) return;
+                const scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+                this.tone('sine', 330 * Math.pow(2, scale[Math.max(0, Math.min(10, Math.floor(f * 10)))] / 12), 330 * Math.pow(2, scale[Math.max(0, Math.min(10, Math.floor(f * 10)))] / 12), t, 0.2, 0.035);
+            },
+            playTick() {
+                const t = this.ready('tik', 0.1);
+                if (t) this.tone('triangle', 1250, 900, t, 0.05, 0.05);
+            },
+            playShutter() {
+                const t = this.ready('foto', 0.3);
+                if (!t) return;
+                this.hiss(4200, 2600, 1.2, t, 0.05, 0.13);
+                this.hiss(3000, 1500, 1.2, t + 0.09, 0.07, 0.11);
+            },
+            // Kütleçekim dalgasının duyulur hali: gitgide tizleşip susan ses
+            playChirp() {
+                const t = this.ready('dalga', 1);
+                if (!t) return;
+                const o = this.ctx.createOscillator(), g = this.ctx.createGain(), at = t + 0.8;
+                o.type = 'sine';
+                o.frequency.setValueAtTime(42, at);
+                o.frequency.exponentialRampToValueAtTime(70, at + 2.4);
+                o.frequency.exponentialRampToValueAtTime(320, at + 3.4);
+                g.gain.setValueAtTime(0.0008, at);
+                g.gain.exponentialRampToValueAtTime(0.09, at + 2);
+                g.gain.exponentialRampToValueAtTime(0.2, at + 3.35);
+                g.gain.exponentialRampToValueAtTime(0.0008, at + 3.8);
+                o.connect(g);
+                g.connect(this.comp);
+                o.start(at);
+                o.stop(at + 3.9);
             }
         };
 
@@ -7013,7 +7320,7 @@
             },
             {
                 title: 'Çarpışma Enkazı',
-                text: 'Uzayda gezegenler birbirine çarpıp kalıntı tarlaları bırakıyor. Kırmızı kenar yansımasını takip edip enkaz topla.',
+                text: 'Uzayda gezegenler birbirine çarpıp kalıntı tarlaları bırakıyor. Turuncu kenar ışığını takip edip enkaz topla.',
                 objective: 'Hedef: 4 adet gezegen kalıntısı topla',
                 rewardKP: 20,
                 check: () => game.stats.debrisCollected >= 4
@@ -7189,6 +7496,8 @@
             { id: 'quiz10', name: 'Gökbilimci', desc: 'Bir turda 10 soruyu doğru bil', check: () => game.stats.quizRight >= 10 },
             { id: 'atlas50', name: 'Kâşif', desc: 'Atlasta 50 dünya aç', check: () => Object.keys(meta.seen).length >= 50 },
             { id: 'atlas200', name: 'Evrenin Haritacısı', desc: 'Atlasta 200 dünya aç', check: () => Object.keys(meta.seen).length >= 200 },
+            { id: 'sky8', name: 'Gökyüzü Avcısı', desc: '8 farklı gök olayı gör', check: () => Object.keys(game.skySeen).filter(k => SKY[k]).length >= 8 },
+            { id: 'photo', name: 'Uzayda Poz', desc: 'Bir uzay aracına fotoğrafını çektir', check: () => game.stats.photos >= 1 },
             { id: 'bh', name: 'Tekillik', desc: 'Kara deliğe evril', check: () => game.player.stage >= FIRST_BH_INDEX }
         ];
 
@@ -8273,7 +8582,7 @@
             return { gravity: 0, armor: 0, boost: 0, moons: 0, pulse: 0, harvest: 0 };
         }
         function newStats() {
-            return { debrisCollected: 0, upgradesBought: 0, shipsDestroyed: 0, eaten: 0, maxCombo: 0, bosses: 0, wormholes: 0, golden: 0, escapes: 0, slings: 0, minis: 0, powerups: 0, found: 0, quizRight: 0 };
+            return { debrisCollected: 0, upgradesBought: 0, shipsDestroyed: 0, eaten: 0, maxCombo: 0, bosses: 0, wormholes: 0, golden: 0, escapes: 0, slings: 0, minis: 0, powerups: 0, found: 0, quizRight: 0, photos: 0 };
         }
 
         const game = {
@@ -8293,6 +8602,11 @@
             upgrades: newUpgrades(),
             stats: newStats(),
             kinds: {},
+            spoken: new Set(),
+            told: new Set(),
+            skySeen: {}, // bu yolculukta görülen gök olayları
+            hitStop: 0,
+            punch: 0,
             powers: { shield: 0, magnet: 0, double: 0, freeze: 0 },
             combo: 0,
             comboTimer: 0,
@@ -8323,7 +8637,6 @@
         let powerups = [];
         let floatTexts = [];
         let powerSpawnTimer = 12;
-        let eventTimer = 45;
         let showerLeft = 0;
         let showerTimer = 0;
         let showerAngle = 0;
@@ -8390,6 +8703,8 @@
             game.player = {
                 x: 0, y: 0, vx: 0, vy: 0,
                 stage: 0,
+                stageT: 0, // bu aşamada geçen süre
+                bank: 0,   // hikaye bitene dek bekleyen fazla kütle
                 mass: 6,
                 radius: st.radius,
                 visualRadius: st.radius,
@@ -8443,7 +8758,14 @@
             powerups = [];
             floatTexts = [];
             powerSpawnTimer = 12;
-            eventTimer = 45;
+            sky = null;
+            skyBag = [];
+            skyIdle = 26; // ilk olay, oyuna alışınca
+            chunks = [];
+            scars = [];
+            game.hitStop = 0;
+            game.punch = 0;
+            game.skySeen = {};
             showerLeft = 0;
             saveTimer = 0;
             notifyQueue.length = 0;
@@ -8495,7 +8817,7 @@
             writeStore(SAVE_KEY, {
                 stage: p.stage, mass: p.mass, moons: p.moons.length, kp: game.kp, storyIdx: game.storyIdx,
                 upgrades: game.upgrades, stats: game.stats, bossIdx: game.bossIdx, reviveUsed: game.reviveUsed, time: game.time,
-                spoken: [...game.spoken], told: [...game.told]
+                spoken: [...game.spoken], told: [...game.told], sky: Object.keys(game.skySeen)
             });
             updateRecords();
         }
@@ -8522,6 +8844,7 @@
             // Eski kayıtlarda bu bilgi yok: geçilmiş aşamalar anlatılmış sayılır
             game.spoken = new Set(Array.isArray(d.spoken) ? d.spoken.filter(Number.isInteger) : Array.from({ length: p.stage }, (_, i) => i));
             game.told = new Set(Array.isArray(d.told) ? d.told.filter(f => typeof f === 'string') : []);
+            for (const k of Array.isArray(d.sky) ? d.sky : []) game.skySeen[k] = 1;
             UPGRADE_DEFS.forEach((u) => {
                 game.upgrades[u.key] = Math.min(u.max, Math.floor(num(d.upgrades && d.upgrades[u.key])));
             });
@@ -8551,8 +8874,11 @@
             menuRecord.textContent = '🏆 ' + T('Rekor: {0}. aşama, {1}', meta.bestStage + 1, N(getStage(meta.bestStage).name));
         }
 
-        function notify(text) {
-            if (notifyQueue.length < 4) notifyQueue.push(text);
+        function notify(text, secs, now) {
+            if (now) { // gök olayı kısa sürer, sıra beklemez
+                notifyQueue.unshift([text, secs]);
+                notifyTimer = Math.min(notifyTimer, 0.01);
+            } else if (notifyQueue.length < 4) notifyQueue.push([text, secs || 2.8]);
         }
 
         function updateNotify(dt) {
@@ -8560,9 +8886,10 @@
                 notifyTimer -= dt;
                 if (notifyTimer <= 0) notifyBox.classList.add('hidden');
             } else if (notifyQueue.length) {
-                notifyBox.textContent = notifyQueue.shift();
+                const [text, secs] = notifyQueue.shift();
+                notifyBox.textContent = text;
                 notifyBox.classList.remove('hidden');
-                notifyTimer = 2.8;
+                notifyTimer = secs;
             }
         }
 
@@ -8607,7 +8934,10 @@
         }
 
         function openSheet(el) {
-            if (game.state === 'playing') game.state = 'paused';
+            if (game.state === 'playing') {
+                game.state = 'paused';
+                if (el !== quizModal) Narrator.cut(); // soru penceresi kendi keser
+            }
             clearInput();
             el.classList.remove('hidden');
         }
@@ -8763,7 +9093,9 @@
         // Önceden kaydedilmiş doğal anlatımlar: ses/<dil>/<ad>.mp3 (Türkçe: VoxCPM2, Apache-2.0; Japonca ve İngilizce: Chatterbox, MIT)
         // Türkçede her cismin kaydı var; uzak gezegenler iki parça: önce adı, sonra hikayesi
         const RECORDED_TR = {"Kozmik Toz":["kozmik-toz"],"Silikat Çakılı":["silikat-cakili"],"Karbonlu Kondrit":["karbonlu-kondrit"],"Demir Göktaşı":["demir-goktasi"],"Buzul Parçası":["buzul-parcasi"],"Dimorphos":["dimorphos"],"Oumuamua (Yıldızlararası)":["oumuamua-yildizlararasi"],"Itokawa":["itokawa"],"Apophis 99942":["apophis-99942"],"Bennu Asteroiti":["bennu-asteroiti"],"Didymos":["didymos"],"2I/Borisov":["2i-borisov"],"Ryugu":["ryugu"],"Shoemaker-Levy 9":["shoemaker-levy-9"],"67P/Churyumov":["67p-churyumov"],"NEOWISE":["neowise"],"Halley Kuyrukluyıldızı":["halley-kuyrukluyildizi"],"Gaspra 951":["gaspra-951"],"Deimos":["deimos"],"Eros 433":["eros-433"],"Arrokoth (Ultima Thule)":["arrokoth-ultima-thule"],"Phobos":["phobos"],"Ida 243":["ida-243"],"Hale-Bopp":["hale-bopp"],"Lutetia 21":["lutetia-21"],"Amalthea":["amalthea"],"Phoebe":["phoebe"],"Psyche 16 (Metal)":["psyche-16-metal"],"Hyperion":["hyperion"],"Nereid":["nereid"],"Mimas (Ölüm Yıldızı)":["mimas-olum-yildizi"],"Proteus":["proteus"],"Hygiea 10":["hygiea-10"],"Miranda":["miranda"],"Enceladus":["enceladus"],"Pallas 2":["pallas-2"],"Vesta 4":["vesta-4"],"Varuna":["varuna"],"Ixion":["ixion"],"Salacia":["salacia"],"Sedna":["sedna"],"Orcus":["orcus"],"Ceres":["ceres"],"Tethys":["tethys"],"Quaoar":["quaoar"],"Dione":["dione"],"Ariel":["ariel"],"Umbriel":["umbriel"],"Charon":["charon"],"Gonggong":["gonggong"],"Makemake":["makemake"],"Iapetus (İki Yüzlü)":["iapetus-iki-yuzlu"],"Oberon":["oberon"],"Rhea":["rhea"],"Haumea":["haumea"],"Titania":["titania"],"Eris":["eris"],"Plüton":["pluton"],"Triton":["triton"],"Europa":["europa"],"Ay (Luna)":["ay-luna"],"İo (Volkanik)":["io-volkanik"],"Kepler-37b":["ad-kepler-37b","hikaye-kepler-37b"],"Draugr (Pulsar Gezegeni)":["draugr-pulsar-gezegeni"],"Callisto":["callisto"],"Merkür":["merkur"],"Titan":["titan"],"Kepler-444b":["ad-kepler-444b","hikaye-kepler-444b"],"Ganymede":["ganymede"],"Kepler-444c":["ad-kepler-444c","hikaye-kepler-444c"],"Mars":["mars"],"Kepler-444d":["ad-kepler-444d","hikaye-kepler-444d"],"Kepler-444e":["ad-kepler-444e","hikaye-kepler-444e"],"Proxima Centauri d":["ad-proxima-centauri-d","hikaye-proxima-centauri-d"],"TRAPPIST-1h":["ad-trappist-1h","hikaye-trappist-1h"],"Kepler-444f":["ad-kepler-444f","hikaye-kepler-444f"],"TRAPPIST-1d":["ad-trappist-1d","hikaye-trappist-1d"],"YZ Ceti b":["ad-yz-ceti-b","hikaye-yz-ceti-b"],"TRAPPIST-1e":["trappist-1e"],"Venüs":["venus"],"TOI-700 e":["ad-toi-700-e","hikaye-toi-700-e"],"Dünya (Terra)":["dunya-terra"],"Proxima Centauri b":["proxima-centauri-b"],"Teegarden c":["ad-teegarden-c","hikaye-teegarden-c"],"YZ Ceti d":["ad-yz-ceti-d","hikaye-yz-ceti-d"],"GJ 1002 b":["ad-gj-1002-b","hikaye-gj-1002-b"],"TRAPPIST-1f":["ad-trappist-1f","hikaye-trappist-1f"],"YZ Ceti c":["ad-yz-ceti-c","hikaye-yz-ceti-c"],"Teegarden b":["ad-teegarden-b","hikaye-teegarden-b"],"Kepler-1649c":["ad-kepler-1649c","hikaye-kepler-1649c"],"TOI-700 d":["ad-toi-700-d","hikaye-toi-700-d"],"Wolf 1069 b":["ad-wolf-1069-b","hikaye-wolf-1069-b"],"TRAPPIST-1c":["ad-trappist-1c","hikaye-trappist-1c"],"GJ 1002 c":["ad-gj-1002-c","hikaye-gj-1002-c"],"Ross 128 b":["ad-ross-128-b","hikaye-ross-128-b"],"TRAPPIST-1b":["ad-trappist-1b","hikaye-trappist-1b"],"GJ 887 e (2026)":["ad-gj-887-e-2026","hikaye-gj-887-e-2026"],"TRAPPIST-1g":["ad-trappist-1g","hikaye-trappist-1g"],"GJ 1061 d":["ad-gj-1061-d","hikaye-gj-1061-d"],"Kepler-186f":["kepler-186f"],"GJ 1132 b":["ad-gj-1132-b","hikaye-gj-1132-b"],"Kepler-78b":["ad-kepler-78b","hikaye-kepler-78b"],"LHS 3844 b":["ad-lhs-3844-b","hikaye-lhs-3844-b"],"TOI-406 b (2024)":["ad-toi-406-b-2024","hikaye-toi-406-b-2024"],"Kepler-442b":["kepler-442b"],"Kepler-1229b":["ad-kepler-1229b","hikaye-kepler-1229b"],"Kepler-62f":["ad-kepler-62f","hikaye-kepler-62f"],"TOI-561 b":["ad-toi-561-b","hikaye-toi-561-b"],"Kepler-10b":["ad-kepler-10b","hikaye-kepler-10b"],"Gliese 581 g":["ad-gliese-581-g","hikaye-gliese-581-g"],"Poltergeist (Pulsar)":["poltergeist-pulsar"],"Phobetor (Pulsar)":["phobetor-pulsar"],"Kepler-36b":["ad-kepler-36b","hikaye-kepler-36b"],"Luyten b":["ad-luyten-b","hikaye-luyten-b"],"K2-141b (Kaya Yağmuru)":["k2-141b-kaya-yagmuru"],"Kepler-138 d":["ad-kepler-138-d","hikaye-kepler-138-d"],"Kepler-296e":["ad-kepler-296e","hikaye-kepler-296e"],"TOI-715 b":["ad-toi-715-b","hikaye-toi-715-b"],"HD 219134 b":["ad-hd-219134-b","hikaye-hd-219134-b"],"CoRoT-7b (Lav Okyanusu)":["corot-7b-lav-okyanusu"],"Kapteyn b":["ad-kapteyn-b","hikaye-kapteyn-b"],"Kepler-62e":["ad-kepler-62e","hikaye-kepler-62e"],"Kepler-452b":["kepler-452b"],"Wolf 1061c":["ad-wolf-1061c","hikaye-wolf-1061c"],"TOI-1452 b (Su Dünyası)":["toi-1452-b-su-dunyasi"],"LHS 1140 b":["ad-lhs-1140-b","hikaye-lhs-1140-b"],"TOI-2285 b":["ad-toi-2285-b","hikaye-toi-2285-b"],"Gliese 667Cc":["ad-gliese-667cc","hikaye-gliese-667cc"],"Tau Ceti e":["ad-tau-ceti-e","hikaye-tau-ceti-e"],"HD 85512 b":["ad-hd-85512-b","hikaye-hd-85512-b"],"Kepler-11b":["ad-kepler-11b","hikaye-kepler-11b"],"Tau Ceti f":["ad-tau-ceti-f","hikaye-tau-ceti-f"],"Kepler-283c":["ad-kepler-283c","hikaye-kepler-283c"],"55 Cancri e (Janssen)":["55-cancri-e-janssen"],"TOI-406 c (2024)":["ad-toi-406-c-2024","hikaye-toi-406-c-2024"],"Kepler-22b":["kepler-22b"],"HD 97658 b":["ad-hd-97658-b","hikaye-hd-97658-b"],"TOI-270 d":["ad-toi-270-d","hikaye-toi-270-d"],"OGLE-2005-BLG-390Lb":["ogle-2005-blg-390lb"],"GJ 357 d":["ad-gj-357-d","hikaye-gj-357-d"],"Gliese 180 c":["ad-gliese-180-c","hikaye-gliese-180-c"],"Kepler-11f":["ad-kepler-11f","hikaye-kepler-11f"],"HD 40307 g":["ad-hd-40307-g","hikaye-hd-40307-g"],"K2-18 b (Hycean)":["k2-18-b-hycean"],"GJ 1214 b (Okyanusya)":["gj-1214-b-okyanusya"],"Kepler-11c":["ad-kepler-11c","hikaye-kepler-11c"],"Kepler-11d":["ad-kepler-11d","hikaye-kepler-11d"],"Dulcinea (Mu Arae c)":["ad-dulcinea-mu-arae-c","hikaye-dulcinea-mu-arae-c"],"TOI-849 b (Çıplak Çekirdek)":["toi-849-b-ciplak-cekirdek"],"Kepler-36c":["ad-kepler-36c","hikaye-kepler-36c"],"Neptün":["neptun"],"Uranüs":["uranus"],"GJ 436 b (Yanan Buz)":["gj-436-b-yanan-buz"],"Kepler-11e":["ad-kepler-11e","hikaye-kepler-11e"],"HAT-P-11 b":["ad-hat-p-11-b","hikaye-hat-p-11-b"],"GJ 3470 b":["ad-gj-3470-b","hikaye-gj-3470-b"],"LTT 9779 b (Ayna Dünya)":["ltt-9779-b-ayna-dunya"],"DS Tucanae Ab (2026)":["ad-ds-tucanae-ab-2026","hikaye-ds-tucanae-ab-2026"],"HAT-P-26 b":["ad-hat-p-26-b","hikaye-hat-p-26-b"],"Kepler-51 b":["ad-kepler-51-b","hikaye-kepler-51-b"],"Harriot (55 Cancri f)":["ad-harriot-55-cancri-f","hikaye-harriot-55-cancri-f"],"Smertrios (HD 149026b)":["ad-smertrios-hd-149026b","hikaye-smertrios-hd-149026b"],"Kepler-16 b (Tatooine)":["kepler-16-b-tatooine"],"Brahe (55 Cancri c)":["ad-brahe-55-cancri-c","hikaye-brahe-55-cancri-c"],"Kepler-51 c":["ad-kepler-51-c","hikaye-kepler-51-c"],"Satürn":["saturn"],"Kepler-51 d":["ad-kepler-51-d","hikaye-kepler-51-d"],"WD 1856 b (2026 JWST)":["wd-1856-b-2026-jwst"],"WASP-107 b (Pamuk Dev)":["wasp-107-b-pamuk-dev"],"GJ 504 b (Pembe Dev)":["gj-504-b-pembe-dev"],"Jüpiter":["jupiter"],"J1407 b (Süper Halka)":["j1407-b-super-halka"],"TIC 172900988 b":["ad-tic-172900988-b","hikaye-tic-172900988-b"],"Gliese 229 B (Kahverengi Cüce)":["gliese-229-b-kahverengi-cuce"],"WASP-43 b":["ad-wasp-43-b","hikaye-wasp-43-b"],"TOI-3757 b (Marshmallow)":["toi-3757-b-marshmallow"],"Hypatia (Iota Dra b)":["ad-hypatia-iota-dra-b","hikaye-hypatia-iota-dra-b"],"Arion (18 Del b)":["ad-arion-18-del-b","hikaye-arion-18-del-b"],"Amateru (Eps Tau b)":["ad-amateru-eps-tau-b","hikaye-amateru-eps-tau-b"],"Meztli (HD 104985b)":["ad-meztli-hd-104985b","hikaye-meztli-hd-104985b"],"Tadmor (Gamma Cep b)":["ad-tadmor-gamma-cep-b","hikaye-tadmor-gamma-cep-b"],"HD 189733 b (Cam Yağmuru)":["hd-189733-b-cam-yagmuru"],"Spe (14 And b)":["ad-spe-14-and-b","hikaye-spe-14-and-b"],"Arkas (41 Lyn b)":["ad-arkas-41-lyn-b","hikaye-arkas-41-lyn-b"],"Lipperhey (55 Cancri d)":["ad-lipperhey-55-cancri-d","hikaye-lipperhey-55-cancri-d"],"Rocinante (Mu Arae d)":["ad-rocinante-mu-arae-d","hikaye-rocinante-mu-arae-d"],"HR 8799 e":["ad-hr-8799-e","hikaye-hr-8799-e"],"TOI-4201 b":["ad-toi-4201-b","hikaye-toi-4201-b"],"Majriti (Ups And d)":["ad-majriti-ups-and-d","hikaye-majriti-ups-and-d"],"Thestias (Pollux b)":["ad-thestias-pollux-b","hikaye-thestias-pollux-b"],"WASP-96 b":["ad-wasp-96-b","hikaye-wasp-96-b"],"Sancho (Mu Arae e)":["ad-sancho-mu-arae-e","hikaye-sancho-mu-arae-e"],"HR 8799 b":["ad-hr-8799-b","hikaye-hr-8799-b"],"HR 8799 c":["ad-hr-8799-c","hikaye-hr-8799-c"],"Quijote (Mu Arae b)":["ad-quijote-mu-arae-b","hikaye-quijote-mu-arae-b"],"HR 8799 d":["ad-hr-8799-d","hikaye-hr-8799-d"],"TrES-2b (Karanlık Dev)":["tres-2b-karanlik-dev"],"Samh (Ups And c)":["ad-samh-ups-and-c","hikaye-samh-ups-and-c"],"Aegir (Eps Eri b)":["ad-aegir-eps-eri-b","hikaye-aegir-eps-eri-b"],"WASP-18 b":["ad-wasp-18-b","hikaye-wasp-18-b"],"Galileo (55 Cancri b)":["ad-galileo-55-cancri-b","hikaye-galileo-55-cancri-b"],"Saffar (Ups And b)":["ad-saffar-ups-and-b","hikaye-saffar-ups-and-b"],"Dimidium (51 Pegasi b)":["dimidium-51-pegasi-b"],"WASP-39 b":["ad-wasp-39-b","hikaye-wasp-39-b"],"Teide 1 (Alt-Yıldız)":["teide-1-alt-yildiz"],"HD 209458 b (Osiris)":["hd-209458-b-osiris"],"Beta Pictoris b":["beta-pictoris-b"],"Kepler-7 b":["ad-kepler-7-b","hikaye-kepler-7-b"],"WASP-121 b":["ad-wasp-121-b","hikaye-wasp-121-b"],"WASP-76 b (Demir Yağmuru)":["wasp-76-b-demir-yagmuru"],"WASP-17 b":["ad-wasp-17-b","hikaye-wasp-17-b"],"KELT-9 b (En Sıcak Dev)":["kelt-9-b-en-sicak-dev"],"WASP-12 b (Yutulan Dev)":["wasp-12-b-yutulan-dev"],"HD 100546 b (Genç Dev)":["hd-100546-b-genc-dev"],"EBLM J0555-57Ab":["eblm-j0555-57ab"],"TRAPPIST-1 Yıldızı":["trappist-1-yildizi"],"Wolf 359":["wolf-359"],"Proxima Centauri":["proxima-centauri"],"Barnard Yıldızı":["barnard-yildizi"],"Luyten Yıldızı":["luyten-yildizi"],"61 Cygni A":["61-cygni-a"],"Epsilon Eridani":["epsilon-eridani"],"Tau Ceti":["tau-ceti"],"Alpha Centauri B":["alpha-centauri-b"],"Güneş (Sol)":["gunes-sol"],"Alpha Centauri A":["alpha-centauri-a"],"Halka Dünya (Fantastik)":["halka-dunya-fantastik"],"Dyson Küresi (Tip II)":["dyson-kuresi-tip-ii"],"Matryoshka Beyni (Tip III)":["matryoshka-beyni-tip-iii"],"Sirius A":["sirius-a"],"Altair":["altair"],"Fomalhaut":["fomalhaut"],"Procyon A":["procyon-a"],"Vega":["vega"],"Spica (Mavi Dev)":["spica-mavi-dev"],"Pollux (Turuncu Dev)":["pollux-turuncu-dev"],"Capella A":["capella-a"],"Arcturus":["arcturus"],"R136a1 (Hiperdev)":["r136a1-hiperdev"],"Aldebaran (Kızıl Dev)":["aldebaran-kizil-dev"],"Canopus":["canopus"],"Rigel (Mavi Süperdev)":["rigel-mavi-superdev"],"Deneb":["deneb"],"Antares":["antares"],"Betelgeuse":["betelgeuse"],"UY Scuti (Üstdev)":["uy-scuti-ustdev"],"VY Canis Majoris":["vy-canis-majoris"],"Stephenson 2-18":["stephenson-2-18"],"Sirius B (Beyaz Cüce)":["sirius-b-beyaz-cuce"],"Nötron Yıldızı":["notron-yildizi"],"Yengeç Pulsarı":["yengec-pulsari"],"Vela Pulsarı":["vela-pulsari"],"SGR 1806-20 (Magnetar)":["sgr-1806-20-magnetar"],"Kuark Yıldızı (Fantastik)":["kuark-yildizi-fantastik"],"Karanlık Madde Yıldızı":["karanlik-madde-yildizi"],"Beyaz Delik (Fantastik)":["beyaz-delik-fantastik"],"Gaia BH1":["gaia-bh1"],"Cygnus X-1":["cygnus-x-1"],"Gaia BH3":["gaia-bh3"],"Sagittarius A*":["sagittarius-a"],"M87* (Powehi)":["m87-powehi"],"TON 618 (Ultrakütleli)":["ton-618-ultrakutleli"],"Phoenix A*":["phoenix-a"],"Kuantum Tekilliği (Omega)":["kuantum-tekilligi-omega"]};
+        const STORY_SEC = [7.6,7.6,7.8,8.2,7.2,7.8,8.4,8.1,6.3,7.8,9.5,7.8,7.3,7.7,6.2,7.9,8.5,5.4,5.6,8.7,7.2,7.5,7.0,7.0,7.0,5.9,6.9,8.4,8.1,5.1,6.9,5.8,4.4,6.4,6.9,5.7,7.3,6.1,6.5,6.1,5.8,7.0,7.5,7.1,8.2,5.5,5.0,6.6,5.4,6.5,7.0,7.3,6.3,5.7,5.6,6.3,6.9,7.7,7.9,7.2,8.1,9.1,9.9,7.0,7.7,9.2,8.2,9.4,6.3,9.3,8.6,10.8,11.0,11.0,8.2,11.5,8.5,11.6,7.9,7.1,9.6,11.0,8.5,7.1,7.7,9.3,9.1,8.3,7.4,10.7,8.0,9.6,10.0,10.5,7.8,9.5,11.7,7.8,9.4,6.2,10.0,9.0,11.0,8.7,7.3,10.5,9.2,9.8,9.3,11.0,7.7,6.9,9.3,9.7,7.7,10.4,9.4,9.1,11.3,5.7,8.3,8.1,8.3,9.1,5.8,10.2,9.3,10.1,9.8,9.4,9.9,10.3,9.9,7.7,8.4,7.2,9.1,9.3,7.2,10.3,10.2,8.7,9.4,7.5,7.3,10.6,9.6,8.9,7.7,9.3,7.5,8.5,7.9,10.4,9.1,9.7,6.9,10.6,8.8,9.0,7.9,8.6,5.9,8.9,9.3,10.2,8.5,6.7,5.8,6.8,9.2,6.8,9.7,6.7,8.9,6.3,8.6,6.9,8.1,7.1,9.8,8.8,10.4,6.4,9.3,7.1,9.3,10.9,8.9,7.6,8.5,9.4,10.3,8.9,7.5,9.7,6.2,7.7,8.5,7.5,9.1,8.7,7.3,6.3,7.6,6.4,6.6,10.6,9.6,7.0,7.6,6.9,5.7,6.3,6.2,6.8,5.7,6.3,6.1,4.7,6.6,5.1,6.5,6.7,9.7,5.3,7.2,7.6,8.6,7.6,7.4,6.0,5.1,5.9,6.5,5.6,4.6,5.8,7.5,5.4,6.2,5.7,5.7,7.4,7.5,6.4,5.9,6.8,7.0,8.0,8.3,8.0,8.5,7.2,8.0,8.4,7.2,8.5,8.1,9.6,7.4,6.7,7.3,8.6]; // hikayelerin süresi (saniye), aşama sırasıyla
         const RECORDED_QUIZ = true, RECORDED_ENDLESS = true;
+        const RECORDED_SKY = new Set(["olay-aferin", "olay-altin", "olay-amiral", "olay-basibos", "olay-bulutsu", "olay-dalga", "olay-firtina", "olay-foto", "olay-hubble", "olay-inci", "olay-karadelik", "olay-kuyruklu", "olay-parca", "olay-pulsar", "olay-sapan", "olay-solucan", "olay-supernova", "olay-tutulma", "olay-voyager", "olay-webb", "olay-yagmur"]);
         const RECORDED_LANGS = ['tr', 'ja', 'en'];
         const RECORDED = { 'Dünya (Terra)': 'dunya', 'Ay (Luna)': 'ay', 'Satürn': 'saturn', 'Güneş (Sol)': 'gunes' };
 
@@ -8774,6 +9106,9 @@
             synth: window.speechSynthesis || null,
             token: 0,
             speaking: false,
+            about: -1,    // şu an anlatılan aşama
+            ending: false, // son parça çalıyor
+            later: [],    // sırada bekleyen gök olayları: [kayıt, son geçerlilik]
             waiting: null,
             keep: [],
 
@@ -8814,6 +9149,8 @@
             stop() {
                 this.token++;
                 this.waiting = null;
+                this.later = [];
+                this.about = -1;
                 if (this.player) this.player.pause();
                 if (this.synth) this.synth.cancel();
                 this.setState(false);
@@ -8825,9 +9162,53 @@
                 const a = SoundEngine;
                 if (a.master && a.enabled) a.master.gain.setTargetAtTime(on ? 0.1 : 0.42, a.ctx.currentTime, 0.12);
             },
+            // Bu dünyanın hikayesi sürüyor mu? Son saniyesinde dönüşüme izin verilir, geçiş akıcı olur
+            telling(i) {
+                if (meta.narr !== 'auto') return false;
+                if (this.waiting === i) return true;
+                if (!this.speaking || this.about !== i) return false;
+                const a = this.player;
+                return !(this.ending && a && a.duration > 0 && (a.duration - a.currentTime) / (a.playbackRate || 1) < 0.9);
+            },
+            // Araya pencere girip hikaye yarım kaldıysa, dönünce baştan anlatılır
+            cut() {
+                const a = this.player, i = this.about;
+                if (!this.speaking || i < 0) return;
+                if (this.ending && a && a.duration > 0 && a.currentTime / a.duration > 0.6) return;
+                game.spoken.delete(i);
+                for (const f of this.filesOf(i) || [getStageFact(i)]) game.told.delete(f);
+            },
+            // Söz bitince sıradaki: önce geçmekte olan gök olayı, sonra yeni dünyanın hikayesi
+            nextUp() {
+                this.setState(false);
+                this.about = -1;
+                if (game.state !== 'playing') {
+                    this.waiting = null;
+                    return;
+                }
+                // Vakti en çabuk geçecek olan önce
+                this.later = this.later.filter(l => performance.now() < l[1]).sort((a, b) => a[1] - b[1]);
+                while (this.later.length) if (this.tellEvent(this.later.shift()[0])) return;
+                const w = this.waiting;
+                this.waiting = null;
+                if (w !== null) this.tellStage(w);
+            },
+            tellEvent(key, ttl) {
+                if (meta.narr !== 'auto' || lang !== 'tr' || !RECORDED_SKY.has(key) || game.told.has(key)) return false;
+                this.prefetch([key]);
+                if (this.speaking) {
+                    if (!this.later.some(l => l[0] === key)) this.later.push([key, performance.now() + (ttl || 9000)]);
+                    return false;
+                }
+                game.told.add(key);
+                this.playFiles([key], () => this.nextUp());
+                return true;
+            },
             say(parts) {
                 if (!this.synth) return this.setState(false);
                 const mine = ++this.token;
+                this.about = -1;
+                this.ending = false;
                 if (this.player) this.player.pause();
                 this.synth.cancel();
                 const text = parts.map(q => this.clean(q)).filter(Boolean);
@@ -8848,10 +9229,7 @@
                 const next = (i) => {
                     if (mine !== this.token) return;
                     if (i >= lines.length) {
-                        this.setState(false);
-                        const w = this.waiting;
-                        this.waiting = null;
-                        if (w !== null && game.state === 'playing') this.tellStage(w);
+                        this.nextUp();
                         return;
                     }
                     const u = new SpeechSynthesisUtterance(lines[i]);
@@ -8890,14 +9268,12 @@
                 if (!files) return fallback();
                 let part = 0;
                 const mine = ++this.token;
+                this.about = -1;
+                this.ending = files.length === 1;
                 if (this.synth) this.synth.cancel();
                 const a = this.player || (this.player = new Audio());
                 const done = () => {
-                    if (mine !== this.token) return;
-                    this.setState(false);
-                    const w = this.waiting;
-                    this.waiting = null;
-                    if (w !== null && game.state === 'playing') this.tellStage(w);
+                    if (mine === this.token) this.nextUp();
                 };
                 const playPart = () => {
                     const now = part;
@@ -8914,6 +9290,7 @@
                         else done();
                     };
                     a.onerror = failed;
+                    this.ending = part === files.length - 1;
                     a.src = `ses/${lang}/${files[part]}.mp3`;
                     a.playbackRate = Math.max(0.75, Math.min(1.3, meta.rate / 0.95));
                     const pr = a.play();
@@ -8927,6 +9304,7 @@
                 game.spoken.add(i);
                 for (const f of this.filesOf(i) || [getStageFact(i)]) game.told.add(f);
                 this.playRecorded(i, () => this.sayStageDevice(i));
+                this.about = i;
             },
             // Kendiliğinden: küçülüp yeniden büyüyünce aynı cismi ve daha önce duyulan hikayeyi tekrarlamaz
             tellStage(i) {
@@ -8940,11 +9318,14 @@
                 }
                 const fresh = files.filter(f => !game.told.has(f));
                 for (const f of fresh) game.told.add(f);
-                if (fresh.length) this.playFiles(fresh, () => this.sayStageDevice(i));
+                if (!fresh.length) return;
+                this.playFiles(fresh, () => this.sayStageDevice(i));
+                this.about = i;
             },
             sayStageDevice(i, nameOnly) {
                 const st = getStage(i);
                 this.say([N(st.name) + '.', nameOnly ? '' : stageSummary(i)]);
+                this.about = i;
             },
             // Art arda dönüşümlerde sözünü kesmez, bitince yalnızca en son dünyayı anlatır
             autoStage(i) {
@@ -9083,6 +9464,7 @@
         }
         function openQuiz() {
             if (!quizReady || game.state !== 'playing') return;
+            Narrator.cut();
             const [q, opts, why] = quizReady;
             const quizNo = QUIZ.indexOf(quizReady) + 1 || 'boy';
             const recorded = lang === 'tr' && RECORDED_QUIZ;
@@ -9174,6 +9556,7 @@
             for (const k of POWER_KEYS) {
                 if (game.powers[k] > 0) chips.push(['', `${POWER_DEFS[k].icon} ${Math.ceil(game.powers[k])}s`]);
             }
+            if (game.player.mass >= getStage(game.player.stage + 1).reqMass - 1e-6) chips.unshift(['ready-chip', '✨ ' + T('Dönüşüme hazır')]);
             if (quest) chips.unshift(['', `🎯 ${quest.text} ${quest.n > 1 ? Math.min(quest.n, game.stats[quest.stat] - quest.from) + '/' + quest.n : ''}`]);
             const key = chips.join('|');
             if (key === powerRowKey) return;
@@ -9332,6 +9715,7 @@
 
         function openPauseModal() {
             if (game.state !== 'playing') return;
+            Narrator.cut();
             Narrator.stop();
             game.state = 'paused';
             clearInput();
@@ -9521,6 +9905,7 @@
                         game.stats.slings++;
                         p.boostEnergy = Math.min(100, p.boostEnergy + 35);
                         addFloat(p.x, p.y - p.visualRadius * 1.8, '🚀 ' + T('Kütleçekim sapanı!') + ` +${kp} KP`, '#7dd3fc');
+                        Narrator.tellEvent('olay-sapan');
                         if (game.stats.slings === 1) notify('🚀 ' + T('Voyager araçları da gezegenlerden böyle hız aldı'));
                         SoundEngine.playPulse();
                         buzz(25);
@@ -9676,7 +10061,7 @@
                 stage: stageIdx,
                 radius: rad,
                 density: density,
-                mass: isBH ? stageStepMass * (playerIsBH ? 0.7 : 3.5) : mini ? Math.max(1.6, (getStage(p.stage + 1).reqMass - getStage(p.stage).reqMass) * 0.12) : Math.max(2.2, stageStepMass * 0.42 * massDensity),
+                mass: isBH ? stageStepMass * (playerIsBH ? 0.7 : 3.5) : mini ? stepMass() * 0.12 : stageStepMass * 0.42 * massDensity,
                 mini,
                 rot: Math.random(),
                 rotSpeed: (0.02 + Math.random() * 0.04) * (RETROGRADE[st.name] ? -1 : 1),
@@ -9735,7 +10120,8 @@
                 hp: def.hp, maxHp: def.hp, kpVal: def.kp, aggressive: true, boss: true, name: def.name,
                 fireCd: 3, hitFlash: 0, contactCd: 0, life: Infinity
             });
-            notify('⚠️ ' + T('Filo Amirali: {0}! İtki ile çarp veya dalga at', T(def.name)));
+            notify('⚠️ ' + T('Filo Amirali: {0}! İtki ile çarp veya dalga at', T(def.name)), 4);
+            Narrator.tellEvent('olay-amiral');
             SoundEngine.playPlanetaryExplosion(0.8, 1);
             buzz(80);
         }
@@ -9766,24 +10152,11 @@
                 vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
                 stage: stageIdx, density: 1, golden: !!golden,
                 radius: p.visualRadius * (golden ? 0.5 : 0.2 + Math.random() * 0.16),
-                mass: step * (golden ? 1.4 : 0.2),
+                mass: step * (golden ? 0.9 : 0.2),
                 rot: Math.random(), rotSpeed: 0.3, cloudRot: 0, tilt: 0,
                 seedKey: Math.floor(Math.random() * 5), trail: [], tidalDebrisCd: 0,
                 poly: golden ? makeShape(stageIdx) : makeIrregularPoly(9)
             });
-        }
-
-        function startRandomEvent() {
-            const ang = Math.random() * Math.PI * 2;
-            if (Math.random() < 0.55) {
-                showerLeft = 22;
-                showerTimer = 0;
-                showerAngle = ang;
-                notify('☄️ ' + T('Meteor yağmuru! Topla ve komboyu büyüt'));
-            } else {
-                spawnRunner(ang, true);
-                notify('🌟 ' + T('Altın kuyrukluyıldız geçiyor, yakala!'));
-            }
         }
 
         function spawnWormhole() {
@@ -9918,9 +10291,11 @@
             }
         }
 
-        function spawnPersistentDebris(x, y, srcRadius, stageIdx, count, spread) {
+        function spawnPersistentDebris(x, y, srcRadius, stageIdx, count, spread, src) {
             const st = getStage(stageIdx);
-            const stepMass = Math.max(2.5, getStage(stageIdx + 1).reqMass - st.reqMass);
+            const px = srcRadius * game.camera.zoom;
+            const cuts = src && px > 4 && st.type !== 'gas' && st.type !== 'star' && st.type !== 'pulsar' ? cutPieces(src, px, Math.max(4, count)) : null;
+            const stepSize = getStage(stageIdx + 1).reqMass - st.reqMass;
             for (let i = 0; i < count; i++) {
                 const a = Math.random() * Math.PI * 2;
                 const spd = (18 + Math.random() * 55) * Math.max(0.6, spread / 28);
@@ -9930,12 +10305,13 @@
                     vx: Math.cos(a) * spd,
                     vy: Math.sin(a) * spd,
                     radius: Math.max(2.6, srcRadius * (0.16 + Math.random() * 0.14)),
-                    mass: Math.max(2, stepMass * 0.22),
+                    mass: stepSize * 0.22,
                     stage: stageIdx,
                     color1: st.c1, color2: st.c2,
                     heat: 0.9,
                     angle: Math.random() * Math.PI * 2,
                     vAng: (Math.random() - 0.5) * 2.2,
+                    cut: cuts && cuts[i],
                     poly: makeIrregularPoly(7)
                 });
             }
@@ -9959,55 +10335,83 @@
             });
         }
 
-        function absorbMass(gain, kpGain) {
+        // ---------------------------------------------------------------------
+        // BÜYÜME TEMPOSU: her dünyada hikayesi duyulacak kadar kalınır. Bar erken dolarsa fazlası birikir,
+        // hikaye biterken dönüşüm başlar. Yavaş kalan oyuncuda ise lokmalar biraz daha doyurucu olur.
+        // ---------------------------------------------------------------------
+        const PACE = 0.62;      // bir lokmanın doyuruculuğu
+        const MIN_STAY = 2.6;   // dönüşüm görüntüsü en az bu kadar sürer
+        const MAX_HOLD = 20;    // ses takılırsa oyun beklemesin
+        // Bu aşamada geçmesi beklenen süre: anlatım açıksa hikayenin uzunluğu, kapalıysa dört saniye kadar
+        function stageGoal() {
+            const i = game.player.stage;
+            if (meta.narr !== 'auto' || (game.spoken.has(i) && Narrator.about !== i)) return 3.8;
+            return lang === 'tr' ? STORY_SEC[i] || 7 : 3 + stageSummary(i).length / (lang === 'ja' ? 7 : 14);
+        }
+        function storyHold() {
             const p = game.player;
-            const dbl = game.powers.double > 0 ? 2 : 1;
-            p.mass += gain * dbl * (1 + game.upgrades.harvest * 0.07);
-            game.kp += Math.round(kpGain * dbl * comboMult());
+            return p.stageT < MIN_STAY || (p.stageT < MAX_HOLD && Narrator.telling(p.stage));
+        }
 
-            let evolved = false;
+        function earnKP(v) {
+            const kp = Math.round(v * (game.powers.double > 0 ? 2 : 1) * comboMult());
+            game.kp += kp;
+            return kp;
+        }
+
+        function absorbMass(gain) {
+            const p = game.player;
+            if (!(gain > 0)) return;
+            const step = stepMass(), next = getStage(p.stage + 1).reqMass;
+            // Bar hikayeyle birlikte dolsun: öne geçende lokma küçülür, geride kalanda büyür
+            const ahead = (p.mass - getStage(p.stage).reqMass) / step - p.stageT / stageGoal();
+            p.mass += gain * (game.powers.double > 0 ? 2 : 1) * (1 + game.upgrades.harvest * 0.07) * Math.max(0.5, Math.min(2.4, 1 - 1.3 * ahead));
+            if (p.mass > next) {
+                const extra = p.mass - next, keep = Math.min(extra, Math.max(0, step * 0.6 - p.bank));
+                p.mass = next;
+                p.bank += keep;
+                game.kp += (extra - keep) / step * 14; // sığmayan parçalar KP'ye dönüşür
+            }
+        }
+
+        function tryEvolve() {
+            const p = game.player;
+            if (p.mass < getStage(p.stage + 1).reqMass - 1e-6 || storyHold()) return;
             const prevStage = p.stage;
             const prevRadius = p.visualRadius;
             const prevPoly = p.poly;
-
-            // Hızlı büyümede birden fazla aşama atlanırsa pürüzsüzce yakala
-            let safety = 0;
-            while (p.mass >= getStage(p.stage + 1).reqMass && safety < 5) {
-                p.stage++;
-                evolved = true;
-                safety++;
+            p.stage++;
+            p.stageT = 0;
+            p.mass = getStage(p.stage).reqMass + Math.min(p.bank, stepMass() * 0.6);
+            p.bank = 0;
+            p.prevStage = prevStage;
+            p.prevRadius = prevRadius;
+            p.prevPoly = prevPoly;
+            const curSt = getStage(p.stage);
+            for (let i = prevStage + 1; i <= p.stage; i++) discover(i);
+            const kindOf = (t) => (t === 'terra' || t === 'eyeball' ? 'terra' : t);
+            if (kindOf(curSt.type) !== kindOf(getStage(prevStage).type) && KIND_INFO[curSt.type] && !game.kinds[curSt.type]) {
+                game.kinds[curSt.type] = 1;
+                notify('✨ ' + T('Yeni tür: {0}', T(KIND_INFO[curSt.type][0])));
             }
-
-            if (evolved) {
-                p.prevStage = prevStage;
-                p.prevRadius = prevRadius;
-                p.prevPoly = prevPoly;
-                const curSt = getStage(p.stage);
-                for (let i = prevStage + 1; i <= p.stage; i++) discover(i);
-                const kindOf = (t) => (t === 'terra' || t === 'eyeball' ? 'terra' : t);
-                if (kindOf(curSt.type) !== kindOf(getStage(prevStage).type) && KIND_INFO[curSt.type] && !game.kinds[curSt.type]) {
-                    game.kinds[curSt.type] = 1;
-                    notify('✨ ' + T('Yeni tür: {0}', T(KIND_INFO[curSt.type][0])));
-                }
-                shockwaves.push({ x: p.x, y: p.y, r: prevRadius, maxR: prevRadius * 5, life: 0.7, maxLife: 0.7, color: curSt.c3 });
-                for (let i = 0; i < 10; i++) {
-                    const a = i / 10 * Math.PI * 2, v = 150 * worldScale();
-                    pushParticle({ x: p.x, y: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, size: prevRadius * 0.16, life: 0.7, maxLife: 0.7, kind: 'spark', color: curSt.c3 });
-                }
-                p.radius = curSt.radius;
-                p.poly = makeShape(p.stage);
-                p.morphTimer = p.morphDuration;
-                p.sprPrev = p.sprCur;
-                p.sprCur = p.sprNext || {};
-                p.sprNext = {};
-
-                SoundEngine.playEvolution();
-                game.evoToastTimer = 0;
-                refreshPlanetInfoBar();
-                Narrator.autoStage(p.stage);
-                checkStoryProgress();
-                saveTimer = 0;
+            shockwaves.push({ x: p.x, y: p.y, r: prevRadius, maxR: prevRadius * 5, life: 0.7, maxLife: 0.7, color: curSt.c3 });
+            for (let i = 0; i < 10; i++) {
+                const a = i / 10 * Math.PI * 2, v = 150 * worldScale();
+                pushParticle({ x: p.x, y: p.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, size: prevRadius * 0.16, life: 0.7, maxLife: 0.7, kind: 'spark', color: curSt.c3 });
             }
+            p.radius = curSt.radius;
+            p.poly = makeShape(p.stage);
+            p.morphTimer = p.morphDuration;
+            p.sprPrev = p.sprCur;
+            p.sprCur = p.sprNext || {};
+            p.sprNext = {};
+
+            SoundEngine.playEvolution();
+            game.evoToastTimer = 0;
+            refreshPlanetInfoBar();
+            Narrator.autoStage(p.stage);
+            checkStoryProgress();
+            saveTimer = 0;
         }
 
         // Kütle kaybında aşama geri düşerse biçim ve yarıçap da birlikte güncellenir
@@ -10016,6 +10420,8 @@
             const from = p.stage;
             while (p.stage > 0 && p.mass < getStage(p.stage).reqMass * 0.94) p.stage--;
             if (p.stage === from) return;
+            p.stageT = 0;
+            p.bank = 0;
             const st = getStage(p.stage);
             p.radius = st.radius;
             p.poly = makeShape(p.stage);
@@ -10040,7 +10446,7 @@
         function erodePlayerMass(fraction, fatalMsg) {
             const p = game.player;
             const armorMult = Math.max(0.45, 1 - game.upgrades.armor * 0.1);
-            const loss = Math.max(1.2, p.mass * fraction * armorMult);
+            const loss = Math.min(p.mass * fraction, stepMass() * 0.7) * armorMult; // bir çarpma en çok bir aşamanın üçte ikisini götürür
             p.mass -= loss;
             SoundEngine.playBounce();
             game.shake = Math.min(8, game.shake + 3.2);
@@ -10115,11 +10521,1135 @@
             updateHUD();
         }
 
+        // ---------------------------------------------------------------------
+        // PARÇALANMA: çarptığın küçük cisim kırılır, parçaları yörüngeye girer, sonra tek tek düşüp bize katılır.
+        // Konumlar oyuncunun yarıçapı cinsinden tutulur; büyürken ve hareket ederken yörünge bozulmaz.
+        // ---------------------------------------------------------------------
+        let chunks = [];
+        let scars = []; // yüzeydeki çarpma izleri
+        const ease3 = (q) => q * q * (3 - 2 * q);
+
+        // Yörünge düzlemi: halkası olanda halkalarla, kara delikte diskle aynı
+        function ringPlane() {
+            const p = game.player, st = getStage(p.stage);
+            if (st.type === 'blackhole') return [p.tilt, 0.17];
+            if (st.hasRings) return [st.fixedTilt !== undefined ? st.fixedTilt : p.tilt, Math.max(0.2, Math.sin(st.incl))];
+            return [p.tilt - 0.14, 0.38];
+        }
+
+        // Cismin o anki resmini çatlaklar boyunca keser: parçalar yan yana durunca yine cismin kendisidir
+        function cutPieces(b, px, n) {
+            const st = getStage(b.stage);
+            const img = (st.irregular || b.poly) && b.stamp ? [b.stamp.cv, 1.3] : b.spr && b.spr.stage === b.stage ? [b.spr.cv, 1] : null;
+            const icy = st.type === 'ice' || st.type === 'comet' || st.type === 'ocean';
+            const m = n - 1, step = Math.PI * 2 / m, a0 = Math.random() * Math.PI * 2;
+            const th = [], bend = [], core = [];
+            for (let i = 0; i < m; i++) {
+                th.push(a0 + step * (i + (Math.random() - 0.5) * 0.4));
+                bend.push((Math.random() - 0.5) * 0.36);
+                core.push(0.28 + Math.random() * 0.2);
+            }
+            const P = (r, t) => [Math.cos(t) * r, Math.sin(t) * r];
+            const polys = [th.map((t, i) => P(core[i], t))];
+            for (let i = 0; i < m; i++) {
+                const j = (i + 1) % m, t0 = th[i], t1 = th[j] + (j ? 0 : Math.PI * 2);
+                const q = [P(core[i], t0), P(0.68, t0 + bend[i])];
+                for (let k = 0; k <= 3; k++) q.push(P(1.02, t0 + (t1 - t0) * k / 3));
+                q.push(P(0.68, t1 + bend[j]), P(core[j], t1));
+                polys.push(q);
+            }
+            const c = Math.max(14, Math.min(80, Math.ceil(px * DPR * 1.5)));
+            const cv = document.createElement('canvas');
+            cv.width = c * polys.length;
+            cv.height = c;
+            const g = cv.getContext('2d');
+            return polys.map((q, i) => {
+                let cx = 0, cy = 0, br = 0;
+                for (const v of q) { cx += v[0] / q.length; cy += v[1] / q.length; }
+                for (const v of q) br = Math.max(br, Math.hypot(v[0] - cx, v[1] - cy));
+                const ext = br * 1.2, k = (c / 2) / ext;
+                const path = (o) => {
+                    g.beginPath();
+                    q.forEach((v, j) => (j ? g.lineTo(v[0] + o, v[1] + o) : g.moveTo(v[0] + o, v[1] + o)));
+                    g.closePath();
+                };
+                g.save();
+                g.translate(c * (i + 0.5), c / 2);
+                g.scale(k, k);
+                g.translate(-cx, -cy);
+                path(br * 0.15); // kırık yüzün kalınlığı
+                g.fillStyle = icy ? '#5b7f95' : '#2a1a14';
+                g.fill();
+                path(0);
+                g.save();
+                g.clip();
+                if (img) g.drawImage(img[0], -img[1], -img[1], img[1] * 2, img[1] * 2);
+                else {
+                    g.fillStyle = st.c2;
+                    g.fillRect(-1.1, -1.1, 2.2, 2.2);
+                }
+                g.fillStyle = 'rgba(255,255,255,0.07)'; // küçük parça karanlıkta kaybolmasın
+                g.fillRect(-1.1, -1.1, 2.2, 2.2);
+                g.restore();
+                g.lineWidth = br * 0.06;
+                g.strokeStyle = icy ? 'rgba(224,242,254,0.6)' : 'rgba(255,190,120,0.45)';
+                g.stroke();
+                g.restore();
+                return { cv, sx: c * i, c, cx, cy, half: ext };
+            });
+        }
+
+        function shatter(b, gain) {
+            const p = game.player, R = p.visualRadius, st = getStage(b.stage);
+            const size = b.radius / R, px = b.radius * game.camera.zoom;
+            const bx = (b.x - p.x) / R, by = (b.y - p.y) / R;
+            const len = Math.hypot(bx, by) || 1, nx = bx / len, ny = by / len;
+            const icy = st.type === 'ice' || st.type === 'comet' || st.type === 'ocean';
+            const hot = st.type === 'star' || st.type === 'pulsar';
+            const soft = hot || st.type === 'gas';
+            const intoBH = getStage(p.stage).type === 'blackhole';
+            const [tilt, sq] = ringPlane();
+            // Çarpma yönünün yörünge düzlemindeki açısı ve oradaki teğet
+            const ux = nx * Math.cos(tilt) + ny * Math.sin(tilt), uy = -nx * Math.sin(tilt) + ny * Math.cos(tilt);
+            const th0 = Math.atan2(uy / sq, ux);
+            const wx = -Math.sin(th0), wy = Math.cos(th0) * sq, wl = Math.hypot(wx, wy) || 1;
+            const tx = (wx * Math.cos(tilt) - wy * Math.sin(tilt)) / wl, ty = (wx * Math.sin(tilt) + wy * Math.cos(tilt)) / wl;
+
+            const crowded = chunks.length > 46;
+            const tiny = px < 3 || crowded;
+            const n = tiny ? 2 : size < 0.3 ? 4 : size < 0.6 ? 6 : 8;
+            const cut = soft || tiny ? null : cutPieces(b, px, n);
+            const push = Math.sqrt(size);
+            const dustCol = soft ? st.c2 : rgbHex(lerpColor(hexToRgb(st.c2), hexToRgb(icy ? '#dbeafe' : '#b09a82'), 0.6)); // savrulan tozun rengi
+            const base = () => ({
+                t: 0, rot: 0, tr: [],
+                fly: 0.7 + Math.random() * 0.35,
+                T: (intoBH ? 1.3 : 2) + Math.random() * (intoBH ? 1.2 : 2),
+                rho: 1.45 + Math.random() * 0.95,
+                th: th0 + (Math.random() - 0.25) * 1.5,
+                front: true, x: bx, y: by, q: 0
+            });
+            const shoot = (c, ox, oy, k) => {
+                const ol = Math.hypot(ox, oy) || 1, s = (0.7 + Math.random() * 1.5) * push * k;
+                c.x0 = c.x = bx + ox * size;
+                c.y0 = c.y = by + oy * size;
+                const out = (0.8 + Math.random() * 1.2) * k, side = (0.7 + Math.random() * 1.9) * k;
+                c.vx = ox / ol * s + nx * out + tx * side;
+                c.vy = oy / ol * s + ny * out + ty * side;
+            };
+            for (let i = 0; i < n; i++) {
+                const c = base();
+                c.m = gain / n;
+                c.vr = (Math.random() - 0.5) * 7;
+                c.color = dustCol;
+                if (cut) {
+                    const q = cut[i];
+                    c.cut = q;
+                    c.s = q.half * size * 1.08;
+                    c.wait = 0.06; // önce çatlar, sonra dağılır
+                    c.heat = icy ? 0.35 : 1;
+                    c.icy = icy;
+                    shoot(c, q.cx, q.cy, 1);
+                } else {
+                    const a = Math.random() * Math.PI * 2, r = Math.random() * 0.5;
+                    c.puff = soft && !tiny;
+                    c.hot = hot;
+                    c.color = [st.c2, st.c3, st.c1][i % 3];
+                    c.s = tiny ? Math.max(0.09, size * 0.4) : size * (0.55 + Math.random() * 0.35);
+                    c.wait = 0;
+                    c.heat = hot ? 1 : 0.5;
+                    shoot(c, Math.cos(a) * r, Math.sin(a) * r, 0.9);
+                }
+                chunks.push(c);
+            }
+            // İnce toz: kütlesi yok, halkayı görünür kılar
+            const dust = crowded ? 0 : Math.round(5 + size * 17);
+            for (let i = 0; i < dust; i++) {
+                const c = base(), a = Math.random() * Math.PI * 2;
+                c.grain = true;
+                c.wait = 0;
+                c.color = i % 3 ? dustCol : st.c3;
+                c.s = 0.045 + Math.random() * 0.05;
+                c.T = 1.4 + Math.random() * 2.6;
+                shoot(c, Math.cos(a) * 0.6, Math.sin(a) * 0.6, 1.5);
+                chunks.push(c);
+            }
+
+            // Çarpma anı: parlama, yüzeyde iz, toz bulutu, kıvılcım
+            const hx = p.x + nx * R, hy = p.y + ny * R;
+            pushParticle({ x: hx, y: hy, vx: p.vx * 0.6, vy: p.vy * 0.6, size: R * (0.4 + size * 0.95), life: 0.22, maxLife: 0.22, kind: 'flash', color: '#fff7ed' });
+            if (!intoBH) scars.push({ x: nx * 0.78, y: ny * 0.78, s: 0.24 + size * 0.42, t: 0, T: 0.9 + size * 0.7 });
+            if (!tiny) {
+                const sc = worldScale();
+                for (let i = 0; i < 3 + Math.round(size * 5); i++) {
+                    const a = Math.atan2(ny, nx) + (Math.random() - 0.5) * 2.4, v = (50 + Math.random() * 130) * sc;
+                    pushParticle({ x: hx, y: hy, vx: p.vx * 0.5 + Math.cos(a) * v, vy: p.vy * 0.5 + Math.sin(a) * v, size: R * 0.09, life: 0.4 + Math.random() * 0.35, maxLife: 0.75, kind: 'ember', color: icy ? '#e0f2fe' : i % 2 ? '#fdba74' : '#fef08a' });
+                }
+                if (size > 0.45) {
+                    pushParticle({ x: hx + nx * R * 0.3, y: hy + ny * R * 0.3, vx: p.vx * 0.5 + nx * 24 * sc, vy: p.vy * 0.5 + ny * 24 * sc, size: b.radius * 0.9, life: 0.9, maxLife: 1.3, kind: 'plume', color: st.c2 });
+                    game.hitStop = 0.05;
+                    game.punch = Math.max(game.punch, Math.min(1, size));
+                    game.shake = Math.min(4, game.shake + 1.6 * size);
+                    buzz(10);
+                }
+            }
+            SoundEngine.playShatter(size, icy ? 'ice' : soft ? 'gas' : 'rock');
+        }
+
+        // Kalıntı ya da toz tek parça olarak yörüngeye alınır
+        function captureChunk(x, y, radius, gain, color, cut) {
+            const p = game.player, R = p.visualRadius, bx = (x - p.x) / R, by = (y - p.y) / R;
+            const [tilt, sq] = ringPlane();
+            const ux = bx * Math.cos(tilt) + by * Math.sin(tilt), uy = -bx * Math.sin(tilt) + by * Math.cos(tilt);
+            chunks.push({
+                t: 0, rot: Math.random() * 6, vr: 3, tr: [], fly: 0.6, T: 1.2 + Math.random() * 1.2, rho: 1.45 + Math.random() * 0.4,
+                th: Math.atan2(uy / sq, ux) + 0.3, front: true, x: bx, y: by, x0: bx, y0: by, vx: bx * 0.5, vy: by * 0.5, q: 0,
+                m: gain, color, cut: cut || null, s: Math.max(0.08, radius / R), wait: 0, heat: 0.3
+            });
+        }
+
+        function updateChunks(dt) {
+            const p = game.player, st = getStage(p.stage);
+            const [tilt, sq] = ringPlane(), ct = Math.cos(tilt), sn = Math.sin(tilt);
+            const bh = st.type === 'blackhole';
+            for (let i = chunks.length - 1; i >= 0; i--) {
+                const c = chunks[i];
+                if (c.wait > 0) {
+                    c.wait -= dt;
+                    c.x = c.x0 + (Math.random() - 0.5) * 0.03;
+                    c.y = c.y0 + (Math.random() - 0.5) * 0.03;
+                    continue;
+                }
+                c.t += dt;
+                c.rot += (c.vr || 0) * dt;
+                if (c.heat > 0) c.heat = Math.max(0, c.heat - dt * 0.75);
+                const q = Math.min(1, c.t / c.T);
+                const rho = 1 + (c.rho - 1) * (1 - q * q * q);
+                c.th += 5.6 / Math.pow(rho, 1.5) * dt; // Kepler: yaklaştıkça hızlanır
+                const z = Math.sin(c.th), rx = Math.cos(c.th) * rho, ry = z * rho * sq;
+                const X = rx * ct - ry * sn, Y = rx * sn + ry * ct;
+                const s = ease3(Math.min(1, c.t / c.fly)), e = (1 - Math.exp(-2.4 * c.t)) / 2.4;
+                const ox = c.x, oy = c.y;
+                c.x = (c.x0 + c.vx * e) * (1 - s) + X * s;
+                c.y = (c.y0 + c.vy * e) * (1 - s) + Y * s;
+                c.dir = Math.atan2(c.y - oy, c.x - ox);
+                c.front = s < 0.55 || z > 0;
+                c.q = q;
+                if (!c.grain && (c.age = (c.age || 0) + dt) > 0.045) {
+                    c.age = 0;
+                    c.tr.unshift(c.x, c.y);
+                    if (c.tr.length > 12) c.tr.length = 12;
+                }
+                // Yüzeye iniş: arkadaysa görünür yana gelmesini bekler
+                if (q >= 1 && (c.grain || z > -0.1)) {
+                    chunks.splice(i, 1);
+                    if (c.grain) continue;
+                    if (!bh) scars.push({ x: c.x * 0.84, y: c.y * 0.84, s: Math.min(0.4, 0.12 + c.s * 0.8), t: 0, T: 0.7 });
+                    const fx = p.x + c.x * p.visualRadius * 0.95, fy = p.y + c.y * p.visualRadius * 0.95, sc = worldScale();
+                    for (let k = 0; k < 2; k++) {
+                        const a = Math.atan2(c.y, c.x) + (Math.random() - 0.5) * 1.6, v = (30 + Math.random() * 60) * sc;
+                        pushParticle({ x: fx, y: fy, vx: p.vx + Math.cos(a) * v, vy: p.vy + Math.sin(a) * v, size: p.visualRadius * 0.07, life: 0.35, maxLife: 0.35, kind: 'spark', color: k ? '#fef08a' : c.color });
+                    }
+                    absorbMass(c.m || 0);
+                    const cur = st.reqMass, next = getStage(p.stage + 1).reqMass;
+                    SoundEngine.playMerge((p.mass - cur) / Math.max(1, next - cur));
+                }
+            }
+            for (let i = scars.length - 1; i >= 0; i--) if ((scars[i].t += dt) >= scars[i].T) scars.splice(i, 1);
+        }
+
+        function drawChunks(front) {
+            const p = game.player, R = p.visualRadius;
+            const bh = getStage(p.stage).type === 'blackhole';
+            const thin = 0.8 / game.camera.zoom;
+            for (const c of chunks) {
+                if (c.front !== front) continue;
+                const x = p.x + c.x * R, y = p.y + c.y * R;
+                if (c.grain) {
+                    ctx.globalAlpha = 0.85 * (1 - c.q * c.q);
+                    ctx.fillStyle = c.color;
+                    const g = Math.max(c.s * R, thin);
+                    ctx.fillRect(x - g / 2, y - g / 2, g, g);
+                    continue;
+                }
+                const fall = c.q > 0.82 ? 1 - (c.q - 0.82) * 2.4 : 1;
+                const h = c.s * R * fall;
+                if (c.tr.length > 3) { // geçtiği yerde ince toz izi
+                    ctx.strokeStyle = bh || c.hot ? '#fdba74' : c.color;
+                    ctx.lineCap = 'round';
+                    for (let k = 0; k + 3 < c.tr.length; k += 4) {
+                        ctx.globalAlpha = 0.34 * (1 - k / c.tr.length);
+                        ctx.lineWidth = Math.max(thin, h * (0.7 - k * 0.04));
+                        ctx.beginPath();
+                        ctx.moveTo(p.x + c.tr[k] * R, p.y + c.tr[k + 1] * R);
+                        const e = Math.min(c.tr.length - 2, k + 4);
+                        ctx.lineTo(p.x + c.tr[e] * R, p.y + c.tr[e + 1] * R);
+                        ctx.stroke();
+                    }
+                }
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.globalAlpha = 1;
+                if (c.puff) {
+                    // Gaz ve plazma: yörünge boyunca uzayan bulut
+                    ctx.rotate(c.dir || 0);
+                    const long = h * (1.5 + c.q * (bh ? 2.4 : 0.9)), wide = h * (0.95 - c.q * 0.3);
+                    if (c.hot) ctx.globalCompositeOperation = 'lighter';
+                    ctx.globalAlpha = 0.92 * (1 - c.q * 0.35);
+                    ctx.drawImage(glowStamp('puf' + c.color, [[0, c.color + 'f0'], [0.45, c.color + '99'], [1, c.color + '00']]), -long, -wide, long * 2, wide * 2);
+                } else if (c.cut) {
+                    if (bh) { // kara delik parçayı makarna gibi uzatır
+                        const k = 1 + c.q * 2.6;
+                        ctx.rotate(c.dir || 0);
+                        ctx.scale(k, 1 / Math.sqrt(k));
+                    }
+                    ctx.rotate(c.rot);
+                    ctx.drawImage(c.cut.cv, c.cut.sx, 0, c.cut.c, c.cut.c, -h, -h, h * 2, h * 2);
+                } else {
+                    ctx.fillStyle = c.color;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, Math.max(h * 0.7, thin), 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                const glow = Math.max(c.heat || 0, bh ? c.q : 0);
+                if (glow > 0.04 && !c.puff) {
+                    ctx.globalAlpha = glow * 0.5;
+                    const e = h * 1.25;
+                    ctx.drawImage(c.icy
+                        ? glowStamp('buzis', [[0, 'rgba(224,242,254,0.8)'], [0.5, 'rgba(125,211,252,0.35)'], [1, 'rgba(125,211,252,0)']])
+                        : glowStamp('kor', [[0, 'rgba(255,237,190,0.95)'], [0.4, 'rgba(251,146,60,0.6)'], [1, 'rgba(234,88,12,0)']]), -e, -e, e * 2, e * 2);
+                }
+                ctx.restore();
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        // Çarpma izi: kayada kor, gaz devinde koyu leke (Jüpiter'e düşen kuyrukluyıldızın bıraktığı gibi), yıldızda parlama
+        function drawScars() {
+            if (!scars.length) return;
+            const p = game.player, R = p.visualRadius, type = getStage(p.stage).type;
+            const stampOf = type === 'gas'
+                ? glowStamp('leke', [[0, 'rgba(30,16,10,0.85)'], [0.45, 'rgba(60,34,22,0.5)'], [1, 'rgba(60,34,22,0)']])
+                : type === 'star' || type === 'pulsar'
+                    ? glowStamp('parla', [[0, 'rgba(255,255,255,1)'], [0.4, 'rgba(255,244,214,0.6)'], [1, 'rgba(255,244,214,0)']])
+                    : glowStamp('kor', [[0, 'rgba(255,237,190,0.95)'], [0.4, 'rgba(251,146,60,0.6)'], [1, 'rgba(234,88,12,0)']]);
+            for (const s of scars) {
+                const k = 1 - s.t / s.T, r = s.s * R * (0.8 + 0.4 * (1 - k));
+                ctx.globalAlpha = Math.min(1, k * 1.4);
+                ctx.drawImage(stampOf, p.x + s.x * R - r, p.y + s.y * R - r, r * 2, r * 2);
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        // ---------------------------------------------------------------------
+        // GÖK OLAYLARI: yolculuğu çeşitlendiren kısa gösteriler. Her birinin gerçek bir karşılığı var.
+        // bg: evrenin arkasına (ekran), world: cisimlerin arkasına (evren), over: her şeyin üstüne (ekran) çizer
+        // ---------------------------------------------------------------------
+        let sky = null; // süren olay: { id, t, ... }
+        let skyBag = [];
+        let skyIdle = 14;
+        const TAIL_ANG = Math.atan2(0.65, 0.76); // ışık sol üstten gelir; kuyruk ve rüzgâr ters yöne uzanır
+        const TAU = Math.PI * 2;
+        const spanOf = () => Math.hypot(W, H) / computeBaseZoom();
+        const stepMass = () => {
+            const p = game.player;
+            return Math.max(1, getStage(p.stage + 1).reqMass - getStage(p.stage).reqMass);
+        };
+        const skyArt = new Map();
+        function art(key, w, h, paint) {
+            let c = skyArt.get(key);
+            if (!c) {
+                c = document.createElement('canvas');
+                c.width = w;
+                c.height = h;
+                paint(c.getContext('2d'), w, h);
+                skyArt.set(key, c);
+            }
+            return c;
+        }
+        // Yumuşak başlayıp yumuşak biten görünürlük
+        const fadeIO = (t, dur, a, b) => Math.max(0, Math.min(1, t / a, (dur - t) / b));
+
+        function tailArt(key, w, h, n, head, spread, bend, cols, thick) {
+            return art(key, w, h, (g) => {
+                g.globalCompositeOperation = 'lighter';
+                g.lineCap = 'round';
+                for (let i = 0; i < n; i++) {
+                    const f = (i + Math.random()) / n - 0.5, l = w * (0.5 + 0.48 * Math.random());
+                    const y0 = h * (0.5 - bend * 0.5) + f * head, y1 = y0 + f * spread + bend * h * (0.35 + 0.5 * Math.random());
+                    const gr = g.createLinearGradient(0, 0, l, 0), c = cols[i % cols.length], a = 0.55 + Math.random() * 0.45;
+                    gr.addColorStop(0, `rgba(${c},0)`);
+                    gr.addColorStop(0.07, `rgba(${c},${0.17 * a})`);
+                    gr.addColorStop(0.4, `rgba(${c},${0.08 * a})`);
+                    gr.addColorStop(1, `rgba(${c},0)`);
+                    g.strokeStyle = gr;
+                    g.lineWidth = thick * (0.3 + Math.random());
+                    g.beginPath();
+                    g.moveTo(0, y0);
+                    g.quadraticCurveTo(l * 0.45, y0 + f * spread * 0.4 + bend * h * 0.06, l, y1);
+                    g.stroke();
+                }
+            });
+        }
+        const ionTail = () => tailArt('iyon', 640, 110, 70, 26, 62, 0, ['125,190,255', '90,150,255', '186,230,253'], 3.4);
+        const dustTail = () => tailArt('toz', 640, 300, 90, 40, 120, 0.42, ['255,236,196', '255,222,170', '255,246,226'], 9);
+
+        // Gaz bulutları gürültüden, satır satır boyanır: her karede birkaç satır, oyun takılmaz
+        const smooth = (a, b, x) => ease3(Math.max(0, Math.min(1, (x - a) / (b - a))));
+        function cloudPainter(size, shade) {
+            const cv = document.createElement('canvas');
+            cv.width = cv.height = size;
+            const g = cv.getContext('2d'), row = g.createImageData(size, 1);
+            let y = 0;
+            return {
+                cv,
+                paint(n) {
+                    for (; n > 0 && y < size; n--, y++) {
+                        const v = y / size * 2 - 1;
+                        for (let x = 0; x < size; x++) {
+                            const c = shade(x / size * 2 - 1, v), k = x * 4;
+                            row.data[k] = c[0];
+                            row.data[k + 1] = c[1];
+                            row.data[k + 2] = c[2];
+                            row.data[k + 3] = c[3];
+                        }
+                        g.putImageData(row, 0, y);
+                    }
+                }
+            };
+        }
+        const NEBULA_PAL = [['#ff4f93', '#5b7bff', '#ffe0c2'], ['#ff7a33', '#2bb8b0', '#ffe9bd'], ['#8f57ff', '#2f9dff', '#ffb0dc']];
+        function nebulaShade(pal, seed) {
+            const A = hexToRgb(pal[0]), B = hexToRgb(pal[1]), C = hexToRgb(pal[2]), out = [0, 0, 0, 0];
+            return (u, v) => {
+                const r = Math.hypot(u, v);
+                out[3] = 0;
+                if (r > 1) return out;
+                const wx = fbm3(u * 1.3 + 3, v * 1.3, 0, 1, 3, seed), wy = fbm3(u * 1.3, v * 1.3 + 7, 4, 1, 3, seed);
+                const d = fbm3(u * 1.9 + wx * 1.9, v * 1.9 + wy * 1.9, 9, 1, 4, seed);
+                const ridge = 1 - Math.abs(2 * fbm3(u * 2.6 + wy * 2.2, v * 2.6 + wx * 2.2, 2, 1, 4, seed) - 1);
+                const lane = smooth(0.5, 0.66, fbm3(u * 2.3 - wx * 1.6, v * 2.3 + 5, 6, 1, 3, seed));
+                const edge = smooth(0.98, 0.3, r + (wx - 0.5) * 0.75);
+                const I = edge * Math.max(0, smooth(0.27, 0.72, d) * 0.95 + Math.pow(ridge, 7) * 0.42) * (1 - lane * 0.8);
+                const m = smooth(0.4, 0.6, wy), hot = smooth(0.55, 1.05, I);
+                for (let k = 0; k < 3; k++) {
+                    const base = A[k] + (B[k] - A[k]) * m;
+                    out[k] = Math.min(255, (base + (C[k] - base) * hot) * (0.72 + I * 0.5));
+                }
+                out[3] = Math.min(255, I * 235);
+                return out;
+            };
+        }
+        // Patlamış yıldızın kabuğu: ince liflerden örülü, içi boş küre
+        function remnantShade(seed) {
+            const pal = ['#ff7f5c', '#57c8ff', '#ff5fa8'].map(hexToRgb), out = [0, 0, 0, 0];
+            return (u, v) => {
+                const r = Math.hypot(u, v);
+                out[3] = 0;
+                if (r > 0.99) return out;
+                const w = fbm3(u * 2.1, v * 2.1, 1, 1, 3, seed);
+                const fil = 1 - Math.abs(2 * fbm3(u * 4.4 + w * 2.4, v * 4.4 - w * 2.4, 5, 1, 4, seed) - 1);
+                const R0 = 0.74 + (w - 0.5) * 0.42;
+                const shell = Math.exp(-Math.pow((r - R0) / 0.12, 2)), inner = smooth(R0, R0 * 0.55, r) * 0.32;
+                const I = (shell + inner) * (0.14 + Math.pow(fil, 7) * 1.5) * smooth(0.99, 0.86, r);
+                const t = fbm3(u * 1.7 + 9, v * 1.7, 8, 1, 2, seed), a = smooth(0.4, 0.52, t), b = smooth(0.52, 0.64, t);
+                for (let k = 0; k < 3; k++) {
+                    const c = pal[0][k] + (pal[1][k] - pal[0][k]) * a, e = c + (pal[2][k] - c) * b;
+                    out[k] = Math.min(255, e + (255 - e) * smooth(0.6, 1.3, I) * 0.8);
+                }
+                out[3] = Math.min(255, I * 215);
+                return out;
+            };
+        }
+        const coronaArt = () => art('tac', 512, 512, (g, w) => {
+            const c = w / 2, r = c * 0.3;
+            g.translate(c, c);
+            g.globalCompositeOperation = 'lighter';
+            const soft = g.createRadialGradient(0, 0, r * 0.95, 0, 0, c * 0.95);
+            soft.addColorStop(0, 'rgba(255,255,255,0.95)');
+            soft.addColorStop(0.08, 'rgba(236,244,255,0.5)');
+            soft.addColorStop(0.35, 'rgba(190,214,255,0.14)');
+            soft.addColorStop(1, 'rgba(150,190,255,0)');
+            g.fillStyle = soft;
+            g.fillRect(-c, -c, w, w);
+            for (let i = 0; i < 150; i++) { // taç telleri: ekvator yönünde daha uzun
+                const a = Math.random() * TAU, l = r * (1.25 + Math.random() * (0.7 + 1.5 * Math.abs(Math.cos(a - 0.4))));
+                const gr = g.createLinearGradient(Math.cos(a) * r, Math.sin(a) * r, Math.cos(a) * l, Math.sin(a) * l);
+                gr.addColorStop(0, 'rgba(255,255,255,0.3)');
+                gr.addColorStop(1, 'rgba(200,220,255,0)');
+                g.strokeStyle = gr;
+                g.lineWidth = 1 + Math.random() * 5;
+                g.beginPath();
+                g.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+                g.lineTo(Math.cos(a + (Math.random() - 0.5) * 0.1) * l, Math.sin(a + (Math.random() - 0.5) * 0.1) * l);
+                g.stroke();
+            }
+        });
+        const beamArt = () => art('huzme', 512, 128, (g, w, h) => {
+            for (let x = 0; x < w; x += 2) {
+                const f = x / w, half = 2 + f * h * 0.46;
+                const gr = g.createLinearGradient(0, h / 2 - half, 0, h / 2 + half), a = 0.5 * Math.pow(1 - f, 1.3);
+                gr.addColorStop(0, 'rgba(147,197,253,0)');
+                gr.addColorStop(0.5, `rgba(224,242,254,${a})`);
+                gr.addColorStop(1, 'rgba(147,197,253,0)');
+                g.fillStyle = gr;
+                g.fillRect(x, h / 2 - half, 2, half * 2);
+            }
+        });
+
+        // Uzay araçları: sade çizimler (-1..1 birimlik alanda)
+        const CRAFT = {
+            voyager: {
+                key: 'Voyager 1: bizden en uzağa giden uzay aracı', name: 'Voyager 1',
+                paint(g) {
+                    g.strokeStyle = '#cbd5e1';
+                    g.lineWidth = 0.025;
+                    g.beginPath();
+                    g.moveTo(0.05, 0.05); g.lineTo(0.95, -0.72);
+                    g.moveTo(-0.05, 0.1); g.lineTo(-0.72, 0.62);
+                    g.moveTo(0.05, 0.12); g.lineTo(0.62, 0.55);
+                    g.stroke();
+                    g.lineWidth = 0.012;
+                    for (let i = 1; i < 7; i++) {
+                        g.beginPath();
+                        g.moveTo(0.05 + i * 0.13, 0.05 - i * 0.111 - 0.03);
+                        g.lineTo(0.05 + i * 0.13 + 0.05, 0.05 - i * 0.111 + 0.05);
+                        g.stroke();
+                    }
+                    g.fillStyle = '#475569';
+                    g.save(); g.translate(-0.66, 0.57); g.rotate(-0.72); g.fillRect(-0.2, -0.075, 0.4, 0.15); g.restore();
+                    g.fillStyle = '#94a3b8';
+                    g.fillRect(0.54, 0.46, 0.17, 0.13);
+                    g.fillStyle = '#1e293b';
+                    g.fillRect(-0.22, 0.05, 0.44, 0.28);
+                    g.fillStyle = '#eab308'; // altın plak
+                    g.beginPath(); g.arc(0.05, 0.245, 0.07, 0, TAU); g.fill();
+                    const d = g.createRadialGradient(-0.12, -0.24, 0.05, 0, -0.1, 0.5);
+                    d.addColorStop(0, '#ffffff'); d.addColorStop(1, '#94a3b8');
+                    g.fillStyle = d;
+                    g.beginPath(); g.ellipse(0, -0.1, 0.46, 0.3, -0.25, 0, TAU); g.fill();
+                    g.fillStyle = '#64748b';
+                    g.beginPath(); g.ellipse(0.02, -0.12, 0.09, 0.06, -0.25, 0, TAU); g.fill();
+                }
+            },
+            webb: {
+                key: 'James Webb: evrenin ilk yıldızlarını arayan altın aynalı teleskop', name: 'James Webb',
+                paint(g) {
+                    for (let i = 0; i < 4; i++) { // güneş kalkanı
+                        g.fillStyle = ['#7c6f8f', '#a99bb8', '#cbbfd6', '#e9e2ef'][i];
+                        g.beginPath();
+                        g.moveTo(-0.95 + i * 0.03, 0.42 - i * 0.045);
+                        g.lineTo(-0.1, 0.24 - i * 0.05);
+                        g.lineTo(0.95 - i * 0.03, 0.42 - i * 0.045);
+                        g.lineTo(0.1, 0.74 - i * 0.06);
+                        g.closePath();
+                        g.fill();
+                    }
+                    const s = 0.142;
+                    const hex = (x, y) => {
+                        const gr = g.createLinearGradient(x - s, y - s, x + s, y + s);
+                        gr.addColorStop(0, '#fff3b8'); gr.addColorStop(0.5, '#f2b632'); gr.addColorStop(1, '#a86a10');
+                        g.fillStyle = gr;
+                        g.beginPath();
+                        for (let k = 0; k < 6; k++) g.lineTo(x + Math.cos(k * TAU / 6) * s * 0.94, y + Math.sin(k * TAU / 6) * s * 0.94);
+                        g.closePath();
+                        g.fill();
+                    };
+                    for (let q = -2; q <= 2; q++) for (let r = -2; r <= 2; r++) {
+                        if (Math.abs(q + r) > 2 || (!q && !r)) continue;
+                        hex(q * s * 1.5, -0.28 + (r + q / 2) * s * 1.732);
+                    }
+                    g.strokeStyle = '#334155';
+                    g.lineWidth = 0.022;
+                    g.beginPath();
+                    g.moveTo(-0.38, 0.18); g.lineTo(0, -0.3); g.lineTo(0.38, 0.18);
+                    g.moveTo(0, -0.3); g.lineTo(0, -0.8);
+                    g.stroke();
+                    g.fillStyle = '#1e293b';
+                    g.beginPath(); g.arc(0, -0.3, 0.055, 0, TAU); g.fill();
+                }
+            },
+            hubble: {
+                key: 'Hubble: 1990\'dan beri evrenin fotoğraflarını çekiyor', name: 'Hubble',
+                paint(g) {
+                    g.rotate(-0.42);
+                    for (const s of [-1, 1]) {
+                        g.fillStyle = '#b98a2e';
+                        g.fillRect(-0.34, s > 0 ? 0.3 : -0.86, 0.68, 0.56);
+                        g.strokeStyle = '#5c4415';
+                        g.lineWidth = 0.014;
+                        g.beginPath();
+                        for (let i = 1; i < 5; i++) { const x = -0.34 + i * 0.136; g.moveTo(x, s > 0 ? 0.3 : -0.86); g.lineTo(x, s > 0 ? 0.86 : -0.3); }
+                        g.moveTo(-0.34, s * 0.58); g.lineTo(0.34, s * 0.58);
+                        g.stroke();
+                        g.strokeStyle = '#94a3b8';
+                        g.lineWidth = 0.03;
+                        g.beginPath(); g.moveTo(0, s * 0.18); g.lineTo(0, s * 0.32); g.stroke();
+                    }
+                    const b = g.createLinearGradient(0, -0.22, 0, 0.22);
+                    b.addColorStop(0, '#ffffff'); b.addColorStop(0.45, '#cbd5e1'); b.addColorStop(1, '#64748b');
+                    g.fillStyle = b;
+                    g.fillRect(-0.72, -0.2, 0.95, 0.4);
+                    g.fillRect(0.2, -0.155, 0.52, 0.31);
+                    g.fillStyle = 'rgba(71,85,105,0.7)';
+                    for (const x of [-0.5, -0.18, 0.2]) g.fillRect(x, -0.2, 0.02, 0.4);
+                    g.fillStyle = '#0f172a';
+                    g.beginPath(); g.ellipse(0.72, 0, 0.05, 0.155, 0, 0, TAU); g.fill();
+                    g.fillStyle = '#e2e8f0'; // açık kapak
+                    g.beginPath(); g.ellipse(0.8, -0.24, 0.16, 0.05, -0.9, 0, TAU); g.fill();
+                }
+            }
+        };
+
+        const SKY = {
+            yagmur: {
+                icon: '☄️', key: 'Göktaşı yağmuru! Bir kuyrukluyıldızın bıraktığı kırıntılar, topla', dur: 9, w: 2,
+                start() {
+                    showerLeft = 24;
+                    showerTimer = 0;
+                    showerAngle = Math.random() * TAU;
+                }
+            },
+            altin: {
+                icon: '🌟', key: 'Altın kuyrukluyıldız geçiyor, yakala!', dur: 10, w: 1,
+                start() { spawnRunner(Math.random() * TAU, true); }
+            },
+            kuyruklu: {
+                icon: '☄️', key: 'Dev kuyrukluyıldız! Kuyruğu hep Güneş\'in tersine uzanır, içinden geç', dur: 18, w: 2,
+                start(e) {
+                    const p = game.player, s = spanOf(), a = Math.random() * TAU, side = (Math.random() < 0.5 ? -1 : 1) * p.visualRadius * 5;
+                    e.a = a;
+                    e.x = p.x - Math.cos(a) * s * 0.5 - Math.sin(a) * side;
+                    e.y = p.y - Math.sin(a) * s * 0.5 + Math.cos(a) * side;
+                    e.k = 0.5;
+                    e.v = s * 0.062;
+                    e.poly = makeShape(IDX_HALLEY);
+                    e.holder = {};
+                    e.dust = 0;
+                },
+                step(e, dt) {
+                    const p = game.player, r = p.visualRadius * e.k;
+                    e.x += (Math.cos(e.a) * e.v + p.vx * 0.45) * dt; // bir süre bize eşlik eder
+                    e.y += (Math.sin(e.a) * e.v + p.vy * 0.45) * dt;
+                    const dx = p.x - e.x, dy = p.y - e.y, cx = Math.cos(TAIL_ANG), cy = Math.sin(TAIL_ANG);
+                    const along = dx * cx + dy * cy, across = Math.abs(dx * cy - dy * cx);
+                    if (Math.hypot(dx, dy) < p.visualRadius + r) {
+                        const b = { x: e.x, y: e.y, radius: r, stage: IDX_HALLEY, poly: e.poly, stamp: e.holder.stamp };
+                        shatter(b, stepMass() * 0.55);
+                        const kp = earnKP(25);
+                        addFloat(e.x, e.y, `+${kp} KP`, '#bae6fd');
+                        e.t = this.dur;
+                        return;
+                    }
+                    e.dust -= dt;
+                    if (along > 0 && along < r * 26 && across < p.visualRadius * 0.9 + along * 0.1 && e.dust <= 0) {
+                        e.dust = 0.2;
+                        const a = Math.random() * TAU, d = p.visualRadius * 2.2;
+                        captureChunk(p.x + Math.cos(a) * d, p.y + Math.sin(a) * d, p.visualRadius * 0.09, stepMass() * 0.02, '#e0f2fe');
+                        game.kp += 1;
+                        if (!e.said) {
+                            e.said = true;
+                            addFloat(p.x, p.y - p.visualRadius * 1.8, '❄️ ' + T('Buz tozu'), '#bae6fd');
+                            SoundEngine.playUpgrade();
+                        }
+                    }
+                },
+                world(e) {
+                    const r = game.player.visualRadius * e.k, L = r * 38;
+                    ctx.save();
+                    ctx.translate(e.x, e.y);
+                    ctx.globalCompositeOperation = 'lighter';
+                    ctx.globalAlpha = fadeIO(e.t, this.dur, 1, 2);
+                    ctx.rotate(TAIL_ANG);
+                    ctx.drawImage(dustTail(), -r * 1.6, -L * 0.4 * 0.29, L * 0.86, L * 0.4);
+                    ctx.drawImage(ionTail(), -r * 1.6, -L * 0.085, L, L * 0.17);
+                    ctx.drawImage(glowStamp('koma', [[0, 'rgba(240,253,250,0.95)'], [0.18, 'rgba(167,243,208,0.5)'], [0.5, 'rgba(94,234,212,0.16)'], [1, 'rgba(94,234,212,0)']]), -r * 4.6, -r * 4.6, r * 9.2, r * 9.2);
+                    ctx.restore();
+                    drawCelestialBody(e.x, e.y, r * 0.8, IDX_HALLEY, e.t * 0.03, 0, 0, 1, e.poly, 1, e.holder);
+                }
+            },
+            firtina: {
+                icon: '🌬️', key: 'Güneş fırtınası! Kutup ışıkları, yıldızdan gelen parçacıklarla oluşur', dur: 11, w: 2,
+                when: (t) => t !== 'star' && t !== 'pulsar' && t !== 'blackhole',
+                start(e) {
+                    e.lines = [];
+                    for (let i = 0; i < 130; i++) e.lines.push([Math.random(), Math.random() - 0.5, 0.6 + Math.random() * 0.9, 5 + Math.random() * 24, ['#fde68a', '#fdba74', '#fca5a5', '#fef3c7'][i % 4]]);
+                },
+                step(e, dt) {
+                    const p = game.player, k = fadeIO(e.t, this.dur, 1.4, 2), f = 34 * worldScale() * k * dt;
+                    const cx = Math.cos(TAIL_ANG), cy = Math.sin(TAIL_ANG);
+                    p.vx += cx * f;
+                    p.vy += cy * f;
+                    for (const b of bodies) { b.vx += cx * f * 0.8; b.vy += cy * f * 0.8; }
+                    if (!e.gift && e.t > 2.2) {
+                        e.gift = true;
+                        p.boostEnergy = 100;
+                        p.boostLocked = false;
+                        if (hasAurora()) {
+                            game.powers.shield = Math.max(game.powers.shield, 7);
+                            addFloat(p.x, p.y - p.visualRadius * 1.9, '🧲 ' + T('Manyetik kalkanın seni korudu'), '#86efac');
+                            SoundEngine.playUpgrade();
+                        }
+                    }
+                },
+                over(e) {
+                    const k = fadeIO(e.t, this.dur, 1.2, 2), D = Math.hypot(W, H);
+                    ctx.save();
+                    ctx.translate(W / 2, H / 2);
+                    ctx.rotate(TAIL_ANG);
+                    ctx.globalCompositeOperation = 'lighter';
+                    if (e.t < 1.7) { // cephe: parlak dalga
+                        ctx.globalAlpha = 0.55;
+                        const x = -D * 0.8 + e.t / 1.7 * D * 1.6;
+                        ctx.drawImage(art('cephe', 256, 4, (g, w, h) => {
+                            const gr = g.createLinearGradient(0, 0, w, 0);
+                            gr.addColorStop(0, 'rgba(251,146,60,0)');
+                            gr.addColorStop(0.8, 'rgba(253,186,116,0.55)');
+                            gr.addColorStop(0.94, 'rgba(255,247,220,0.8)');
+                            gr.addColorStop(1, 'rgba(255,247,220,0)');
+                            g.fillStyle = gr;
+                            g.fillRect(0, 0, w, h);
+                        }), x - D * 0.3, -D / 2, D * 0.3, D);
+                    }
+                    ctx.lineCap = 'round';
+                    for (let i = 0; i < 4; i++) { // her renk tek seferde çizilir
+                        ctx.globalAlpha = k * (0.34 + i * 0.07);
+                        ctx.strokeStyle = e.lines[i][4];
+                        ctx.lineWidth = 1 + i * 0.3;
+                        ctx.beginPath();
+                        for (let j = i; j < e.lines.length; j += 4) {
+                            const [u, w, v, l] = e.lines[j], x = ((u + e.t * v * 1.15) % 1) * D * 1.2 - D * 0.6;
+                            ctx.moveTo(x, w * D);
+                            ctx.lineTo(x - l * v, w * D);
+                        }
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                    ctx.globalAlpha = k * 0.07;
+                    ctx.fillStyle = '#fb923c';
+                    ctx.fillRect(0, 0, W, H);
+                    ctx.globalAlpha = 1;
+                }
+            },
+            supernova: {
+                icon: '💥', key: 'Süpernova! Kanındaki demir de böyle yıldızların içinde oluştu', dur: 20, w: 2,
+                start(e) {
+                    e.sx = W * (0.24 + Math.random() * 0.52);
+                    e.sy = H * (0.3 + Math.random() * 0.16);
+                    e.ox = game.bgOffsetX;
+                    e.oy = game.bgOffsetY;
+                    e.rot = Math.random() * TAU;
+                    e.art = cloudPainter(224, remnantShade(Math.floor(Math.random() * 1e4)));
+                },
+                step(e) {
+                    e.art.paint(4);
+                    if (!e.boom && e.t > 1.3) {
+                        e.boom = true;
+                        SoundEngine.playPlanetaryExplosion(0.9, 1);
+                        if (!REDUCED_MOTION) game.shake = Math.max(game.shake, 4);
+                        const p = game.player, R = p.visualRadius;
+                        for (let i = 0; i < 9; i++) { // ağır elementler: altın ve demir tozu
+                            const a = i / 9 * TAU + Math.random() * 0.4, d = R * (5 + Math.random() * 6);
+                            debris.push({
+                                x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d, vx: 0, vy: 0, radius: R * 0.16, mass: stepMass() * 0.05, gold: true, kp: 5,
+                                stage: p.stage, color1: '#a16207', color2: i % 2 ? '#fcd34d' : '#e2b45c', heat: 0, angle: Math.random() * 6, vAng: 1.5, poly: makeIrregularPoly(6)
+                            });
+                        }
+                    }
+                },
+                bg(e) {
+                    const x = e.sx - (game.bgOffsetX - e.ox) * 0.03, y = e.sy - (game.bgOffsetY - e.oy) * 0.03, M = Math.min(W, H, 620);
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.globalCompositeOperation = 'lighter';
+                    if (e.t > 1.2) {
+                        const q = (e.t - 1.2) / (this.dur - 1.2), s = M * (0.06 + 0.62 * (1 - Math.pow(1 - q, 2.6)));
+                        ctx.save();
+                        ctx.rotate(e.rot + q * 0.12);
+                        ctx.globalAlpha = Math.min(1, (this.dur - e.t) / 6) * Math.min(1, (e.t - 1.2) * 2);
+                        ctx.drawImage(e.art.cv, -s / 2, -s / 2, s, s);
+                        ctx.restore();
+                    }
+                    const b = e.t < 1.3 ? Math.pow(e.t / 1.3, 3) : Math.max(0.12, 1 - (e.t - 1.3) / 3.5), r = M * 0.05 + b * M * 0.24;
+                    ctx.globalAlpha = Math.min(1, b + 0.1) * Math.min(1, (this.dur - e.t) / 3);
+                    ctx.drawImage(glowStamp('nova', [[0, 'rgba(255,255,255,1)'], [0.12, 'rgba(219,234,254,0.85)'], [0.4, 'rgba(147,197,253,0.24)'], [1, 'rgba(147,197,253,0)']]), -r, -r, r * 2, r * 2);
+                    if (b > 0.3) { // teleskop görüntüsündeki gibi ışık kolları
+                        ctx.strokeStyle = '#e0f2fe';
+                        ctx.lineWidth = 1.2;
+                        ctx.globalAlpha = b * 0.6;
+                        ctx.beginPath();
+                        for (const a of [0, Math.PI / 2]) {
+                            ctx.moveTo(-Math.cos(a) * r * 1.5, -Math.sin(a) * r * 1.5);
+                            ctx.lineTo(Math.cos(a) * r * 1.5, Math.sin(a) * r * 1.5);
+                        }
+                        ctx.stroke();
+                    }
+                    ctx.restore();
+                },
+                over(e) {
+                    if (e.t < 1.25 || e.t > 2.6) return;
+                    ctx.globalAlpha = (REDUCED_MOTION ? 0.12 : 0.38) * (1 - (e.t - 1.25) / 1.35);
+                    ctx.fillStyle = '#e8f1ff';
+                    ctx.fillRect(0, 0, W, H);
+                    ctx.globalAlpha = 1;
+                }
+            },
+            bulutsu: {
+                icon: '🌫️', key: 'Bulutsu: yeni yıldızların doğduğu gaz ve toz bulutu', dur: 24, w: 2,
+                start(e) {
+                    const p = game.player, s = spanOf(), v = Math.hypot(p.vx, p.vy), a = v > 8 ? Math.atan2(p.vy, p.vx) : Math.random() * TAU;
+                    e.size = s * 1.05;
+                    e.x = p.x + Math.cos(a) * s * 0.42;
+                    e.y = p.y + Math.sin(a) * s * 0.42;
+                    e.pal = NEBULA_PAL[Math.floor(Math.random() * 3)];
+                    e.art = cloudPainter(300, nebulaShade(e.pal, Math.floor(Math.random() * 1e4)));
+                    e.stars = [];
+                    for (let i = 0; i < 12; i++) {
+                        const b = Math.random() * TAU, r = Math.sqrt(Math.random()) * 0.33;
+                        e.stars.push({ x: Math.cos(b) * r, y: Math.sin(b) * r, at: 2.5 + i * 1.1 + Math.random(), s: 0.6 + Math.random() * 0.7 });
+                    }
+                    e.gas = 0;
+                },
+                step(e, dt) {
+                    e.art.paint(4);
+                    const p = game.player, dx = (p.x - e.x) / e.size, dy = (p.y - e.y) / e.size;
+                    e.gas -= dt;
+                    if (Math.hypot(dx, dy) < 0.3 && e.gas <= 0 && e.t > 2) {
+                        e.gas = 0.45;
+                        const a = Math.random() * TAU;
+                        captureChunk(p.x + Math.cos(a) * p.visualRadius * 2.3, p.y + Math.sin(a) * p.visualRadius * 2.3, p.visualRadius * 0.12, stepMass() * 0.025, e.pal[Math.floor(Math.random() * 3)]);
+                    }
+                    for (const s of e.stars) {
+                        if (s.got || e.t < s.at) continue;
+                        if (Math.hypot(p.x - e.x - s.x * e.size, p.y - e.y - s.y * e.size) < p.visualRadius * 2.4) {
+                            s.got = true;
+                            const kp = earnKP(4);
+                            addFloat(p.x, p.y - p.visualRadius * 1.7, `✨ ${T('Yıldız ışığı')} +${kp} KP`, '#fef9c3');
+                            SoundEngine.playMerge(1);
+                        }
+                    }
+                },
+                world(e) {
+                    const k = fadeIO(e.t, this.dur, 3, 4), s = e.size;
+                    ctx.save();
+                    ctx.translate(e.x, e.y);
+                    ctx.globalAlpha = k * 0.85;
+                    ctx.drawImage(e.art.cv, -s / 2, -s / 2, s, s);
+                    ctx.globalCompositeOperation = 'lighter';
+                    const u = game.player.visualRadius;
+                    for (const q of e.stars) {
+                        const g = Math.min(1, (e.t - q.at) / 1.2);
+                        if (g <= 0) continue;
+                        const r = u * q.s * (q.got ? 0.6 : 1) * (1.5 - 0.5 * g + 0.12 * Math.sin(e.t * 5 + q.at));
+                        ctx.globalAlpha = k * g * (q.got ? 0.35 : 1);
+                        ctx.drawImage(glowStamp('yeniyildiz', [[0, 'rgba(255,255,255,1)'], [0.1, 'rgba(219,234,254,0.9)'], [0.32, 'rgba(147,197,253,0.3)'], [1, 'rgba(147,197,253,0)']]), q.x * s - r, q.y * s - r, r * 2, r * 2);
+                    }
+                    ctx.restore();
+                }
+            },
+            dalga: {
+                icon: '〰️', key: 'Kütleçekim dalgası! Uzakta iki kara delik birleşti, uzay titriyor', dur: 7, w: 1,
+                start(e) {
+                    e.a = Math.random() * Math.PI;
+                    SoundEngine.playChirp();
+                },
+                step(e, dt) {
+                    // Dalga geçerken yakındaki küçük cisimler bize doğru savrulur
+                    const p = game.player, k = this.amp(e.t) * 1500 * worldScale() * dt;
+                    for (const b of bodies) {
+                        const dx = p.x - b.x, dy = p.y - b.y, d = Math.hypot(dx, dy) || 1;
+                        if (d > p.visualRadius * 16 || !canPlayerEat(b)) continue;
+                        b.vx += dx / d * k;
+                        b.vy += dy / d * k;
+                    }
+                },
+                amp: (t) => (t < 0.8 ? 0 : t < 4.2 ? 0.006 + 0.034 * Math.pow((t - 0.8) / 3.4, 2.4) : 0.04 * Math.exp(-(t - 4.2) * 2.6)) * (REDUCED_MOTION ? 0.25 : 1),
+                // Sıklaşan titreşim: gerçek ölçümlerdeki gibi hızlanıp söner
+                wave(e) {
+                    const t = Math.max(0, e.t - 0.8);
+                    return this.amp(e.t) * Math.sin(TAU * (1.1 * t + 0.34 * t * t));
+                },
+                over(e) {
+                    ctx.save();
+                    ctx.translate(W / 2, H / 2);
+                    ctx.rotate(e.a);
+                    const D = Math.hypot(W, H);
+                    ctx.strokeStyle = '#a5b4fc';
+                    for (let i = 0; i < 5; i++) {
+                        const x = ((e.t * 0.42 + i / 5) % 1) * D * 1.3 - D * 0.65;
+                        for (let k = 0; k < 5; k++) {
+                            ctx.globalAlpha = 0.17 * (1 - k / 5) * Math.min(1, this.amp(e.t) * 60);
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.arc(x - D * 1.6 - k * 7, 0, D * 1.6, -0.5, 0.5);
+                            ctx.stroke();
+                        }
+                    }
+                    ctx.restore();
+                    ctx.globalAlpha = 1;
+                }
+            },
+            inci: {
+                icon: '📿', key: 'İnci dizisi! Parçalanmış bir kuyrukluyıldız, hepsini topla', dur: 16, w: 2,
+                start(e) {
+                    const p = game.player, s = spanOf(), a = Math.random() * TAU, side = p.visualRadius * (Math.random() < 0.5 ? -2.5 : 2.5), v = 105 * worldScale();
+                    e.got = 0;
+                    e.n = 10;
+                    for (let i = 0; i < e.n; i++) {
+                        const back = s * 0.5 + i * p.visualRadius * 2.5, w = Math.sin(i * 0.5) * p.visualRadius * 0.5 + side;
+                        bodies.push({
+                            x: p.x - Math.cos(a) * back - Math.sin(a) * w, y: p.y - Math.sin(a) * back + Math.cos(a) * w,
+                            vx: Math.cos(a) * v, vy: Math.sin(a) * v, stage: IDX_HALLEY, density: 1, pearl: true, mini: false,
+                            radius: p.visualRadius * (0.3 - Math.abs(i - 4.5) * 0.02), mass: stepMass() * 0.13,
+                            rot: Math.random(), rotSpeed: 0.3, cloudRot: 0, tilt: 0, seedKey: i % 5, trail: [], tidalDebrisCd: 0, poly: makeIrregularPoly(9)
+                        });
+                    }
+                },
+                take(e) {
+                    if (++e.got !== e.n) return;
+                    const kp = earnKP(45), p = game.player;
+                    addFloat(p.x, p.y - p.visualRadius * 2, `📿 ${T('Hepsini topladın!')} +${kp} KP`, '#fef08a');
+                    SoundEngine.playEvolution();
+                    Narrator.tellEvent('olay-aferin');
+                }
+            },
+            arac: {
+                icon: '🛰️', dur: 19, w: 3,
+                when: (t) => t !== 'blackhole',
+                start(e) {
+                    const left = Object.keys(CRAFT).filter(k => !game.skySeen['arac_' + k]), all = left.length ? left : Object.keys(CRAFT);
+                    e.kind = all[Math.floor(Math.random() * all.length)];
+                    game.skySeen['arac_' + e.kind] = 1;
+                    const p = game.player, s = spanOf(), a = Math.random() * TAU, side = (Math.random() < 0.5 ? -1 : 1) * p.visualRadius * 3.8;
+                    e.a = a;
+                    e.x = p.x - Math.cos(a) * s * 0.52 - Math.sin(a) * side;
+                    e.y = p.y - Math.sin(a) * s * 0.52 + Math.cos(a) * side;
+                    e.v = s * 0.07;
+                    e.near = 0;
+                    e.say = 'olay-' + e.kind;
+                    e.key = CRAFT[e.kind].key;
+                },
+                step(e, dt) {
+                    const p = game.player;
+                    e.x += (Math.cos(e.a) * e.v + p.vx * 0.5) * dt;
+                    e.y += (Math.sin(e.a) * e.v + p.vy * 0.5) * dt;
+                    if (e.flash > 0) e.flash -= dt;
+                    if (e.shot || Math.hypot(p.x - e.x, p.y - e.y) > p.visualRadius * 5.5) return;
+                    if ((e.near += dt) < 0.5) return;
+                    e.shot = true;
+                    e.flash = 0.45;
+                    const kp = earnKP(20);
+                    game.stats.photos++;
+                    addFloat(p.x, p.y - p.visualRadius * 1.9, `📸 ${T('Gülümse! Fotoğrafın çekildi')} +${kp} KP`, '#fef9c3');
+                    SoundEngine.playShutter();
+                    Narrator.tellEvent('olay-foto');
+                },
+                world(e) {
+                    const s = game.player.visualRadius * 2, c = CRAFT[e.kind];
+                    ctx.save();
+                    ctx.translate(e.x, e.y);
+                    ctx.globalAlpha = fadeIO(e.t, this.dur, 0.6, 1.5);
+                    ctx.rotate(Math.sin(e.t * 0.35) * 0.22);
+                    ctx.drawImage(art('arac_' + e.kind, 256, 256, (g) => {
+                        g.translate(128, 128);
+                        g.scale(126, 126);
+                        g.lineJoin = 'round';
+                        c.paint(g);
+                    }), -s, -s, s * 2, s * 2);
+                    if (e.flash > 0) {
+                        const r = s * 2.6 * (e.flash / 0.45);
+                        ctx.globalCompositeOperation = 'lighter';
+                        ctx.drawImage(glowStamp('flas', [[0, 'rgba(255,255,255,1)'], [0.3, 'rgba(224,242,254,0.6)'], [1, 'rgba(224,242,254,0)']]), -r, -r, r * 2, r * 2);
+                    }
+                    ctx.restore();
+                },
+                label: (e) => [CRAFT[e.kind].name, T('boyu büyütüldü')]
+            },
+            tutulma: {
+                icon: '🌑', key: 'Güneş tutulması! Parlak halka, Güneş\'in tacı', dur: 14, w: 2,
+                when: (t) => t !== 'star' && t !== 'pulsar' && t !== 'blackhole',
+                start(e) {
+                    e.sx = W * (0.3 + Math.random() * 0.4);
+                    e.sy = Math.max(230, H * 0.34);
+                },
+                over(e) {
+                    const r = Math.min(W, H, 620) * 0.085, u = e.t;
+                    const show = fadeIO(u, this.dur, 1, 1.2);
+                    const off = u < 4 ? (4 - Math.max(1, u)) / 3 : u > 9.4 ? (u - 9.4) / 3 : 0; // ay diskinin uzaklığı
+                    const tot = Math.max(0, Math.min(1, (u - 3.7) / 0.5, (9.7 - u) / 0.5)); // tam tutulma
+                    ctx.fillStyle = '#02040c';
+                    ctx.globalAlpha = show * (0.16 * (1 - Math.min(1, off)) + 0.46 * tot);
+                    ctx.fillRect(0, 0, W, H);
+                    ctx.save();
+                    ctx.translate(e.sx, e.sy);
+                    ctx.globalCompositeOperation = 'lighter';
+                    const c = r / 0.3;
+                    ctx.globalAlpha = show * tot;
+                    ctx.drawImage(coronaArt(), -c, -c, c * 2, c * 2);
+                    ctx.globalAlpha = show * (1 - tot * 0.85);
+                    const g = r * (2.6 - tot);
+                    ctx.drawImage(glowStamp('gunes', [[0, 'rgba(255,255,255,1)'], [0.34, 'rgba(255,250,230,1)'], [0.42, 'rgba(255,226,150,0.45)'], [1, 'rgba(255,200,110,0)']]), -g, -g, g * 2, g * 2);
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.globalAlpha = show * Math.min(1, u / 1.4);
+                    ctx.fillStyle = '#03050b';
+                    ctx.beginPath();
+                    ctx.arc(off * r * 2.5, -off * r * 0.9, r * 1.02, 0, TAU);
+                    ctx.fill();
+                    if ((u > 3.5 && u < 4.3) || (u > 9.2 && u < 10)) { // elmas yüzük
+                        const s = u < 6 ? 1 : -1, k = 1 - Math.abs(u - (u < 6 ? 3.9 : 9.6)) / 0.4, d = r * 1.3 * k;
+                        ctx.globalCompositeOperation = 'lighter';
+                        ctx.globalAlpha = k;
+                        ctx.drawImage(glowStamp('flas', [[0, 'rgba(255,255,255,1)'], [0.3, 'rgba(224,242,254,0.6)'], [1, 'rgba(224,242,254,0)']]), -s * r * 0.92 - d, s * r * 0.34 - d, d * 2, d * 2);
+                    }
+                    ctx.restore();
+                    ctx.globalAlpha = 1;
+                }
+            },
+            pulsar: {
+                icon: '💫', key: 'Pulsar: ölü bir yıldızın dönen feneri', dur: 12, w: 1,
+                start(e) {
+                    e.right = Math.random() < 0.5;
+                    e.sx = W * (e.right ? 0.88 : 0.12);
+                    e.sy = Math.max(225, H * 0.3);
+                    e.a = Math.random() * TAU;
+                },
+                step(e, dt) {
+                    e.a += dt * 2.6;
+                    const p = game.player, [x, y] = toScreen(p.x, p.y);
+                    const d = Math.abs(((Math.atan2(y - e.sy, x - e.sx) - e.a) % Math.PI + Math.PI * 1.5) % Math.PI - Math.PI / 2);
+                    e.lit = Math.max(0, (e.lit || 0) - dt * 3);
+                    if (d < 0.12 && e.t > 0.8 && e.lit <= 0) { // ışık üstümüzden geçti
+                        e.lit = 1;
+                        p.boostEnergy = Math.min(100, p.boostEnergy + 14);
+                        game.kp += 2;
+                        SoundEngine.playTick();
+                    }
+                },
+                over(e) {
+                    const k = fadeIO(e.t, this.dur, 0.9, 1.4), D = Math.hypot(W, H) * 1.15, r = Math.min(W, H, 620) * 0.03;
+                    ctx.save();
+                    ctx.translate(e.sx, e.sy);
+                    ctx.globalAlpha = k * 0.75;
+                    for (const a of [e.a, e.a + Math.PI]) {
+                        if (Math.cos(a) * (e.right ? 1 : -1) > 0.45) continue; // ekranın dışına bakan huzme
+                        ctx.save();
+                        ctx.rotate(a);
+                        ctx.drawImage(beamArt(), 0, -D * 0.09, D, D * 0.18);
+                        ctx.restore();
+                    }
+                    ctx.globalCompositeOperation = 'lighter';
+                    ctx.globalAlpha = k;
+                    const g = r * 3.4;
+                    ctx.drawImage(glowStamp('nova', [[0, 'rgba(255,255,255,1)'], [0.12, 'rgba(219,234,254,0.85)'], [0.4, 'rgba(147,197,253,0.24)'], [1, 'rgba(147,197,253,0)']]), -g, -g, g * 2, g * 2);
+                    ctx.restore();
+                    ctx.globalAlpha = 1;
+                }
+            },
+            basibos: {
+                icon: '🌑', key: 'Başıboş gezegen: hiç güneşi yok, karanlıkta dolaşıyor', dur: 14, w: 1,
+                when: (t, i) => t !== 'blackhole' && i >= 6,
+                start(e) {
+                    if (giants.length > 2) giants.shift();
+                    const before = giants.length, p = game.player, s = spanOf(), v = Math.hypot(p.vx, p.vy), a = v > 8 ? Math.atan2(p.vy, p.vx) : Math.random() * TAU;
+                    const r = p.visualRadius * 5.5, side = (Math.random() < 0.5 ? -1 : 1) * (r + p.visualRadius * 3);
+                    addGiant(findStageIndex('TrES-2b', 155), p.x + Math.cos(a) * (s * 0.42 + r) - Math.sin(a) * side, p.y + Math.sin(a) * (s * 0.42 + r) + Math.cos(a) * side, 5.5);
+                    const g = giants[before];
+                    if (!g) return;
+                    g.rogue = g.seen = true;
+                    e.g = g;
+                    e.vx = -Math.cos(a) * s * 0.085;
+                    e.vy = -Math.sin(a) * s * 0.085;
+                },
+                step(e, dt) {
+                    if (!e.g) return;
+                    const p = game.player;
+                    e.g.x += (e.vx + p.vx * 0.3) * dt;
+                    e.g.y += (e.vy + p.vy * 0.3) * dt;
+                }
+            }
+        };
+
+        // Manyetik alanı ya da kalın havası olan dünyalarda kutup ışığı görünür
+        function hasAurora() {
+            const st = getStage(game.player.stage);
+            return !st.irregular && (!!st.atmo || st.type === 'gas' || st.type === 'terra' || st.type === 'eyeball' || st.type === 'ocean');
+        }
+        function drawAurora() {
+            if (!sky || sky.id !== 'firtina' || !hasAurora()) return;
+            const p = game.player, st = getStage(p.stage), R = p.visualRadius, k = fadeIO(sky.t - 1.2, 9, 1.5, 2);
+            if (k <= 0) return;
+            const curtain = art('perde', 16, 96, (g, w, h) => {
+                const gr = g.createLinearGradient(0, h, 0, 0);
+                gr.addColorStop(0, 'rgba(74,222,128,0)');
+                gr.addColorStop(0.14, 'rgba(110,255,160,0.95)');
+                gr.addColorStop(0.5, 'rgba(45,212,191,0.45)');
+                gr.addColorStop(0.8, 'rgba(192,132,252,0.3)');
+                gr.addColorStop(1, 'rgba(192,132,252,0)');
+                g.fillStyle = gr;
+                g.fillRect(0, 0, w, h);
+            });
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((st.fixedTilt !== undefined && st.fixedTilt < 1 ? st.fixedTilt : p.tilt) * 0.8);
+            ctx.globalCompositeOperation = 'lighter';
+            for (const s of [1, -1]) {
+                ctx.save();
+                ctx.scale(1, s);
+                for (let i = 0; i < 15; i++) {
+                    const f = i / 14 * Math.PI, w = Math.sin(sky.t * 2.6 + i * 1.3 + s);
+                    const x = -Math.cos(f) * R * 0.6, y = -R * 0.8 + Math.sin(f) * R * 0.15, h = R * (0.42 + 0.16 * w);
+                    ctx.globalAlpha = k * (0.6 + 0.35 * w);
+                    ctx.drawImage(curtain, x - R * 0.07, y - h, R * 0.14, h);
+                }
+                ctx.restore();
+            }
+            ctx.restore();
+            ctx.globalAlpha = 1;
+        }
+
+        function startSky(id) {
+            const p = game.player, type = getStage(p.stage).type;
+            const fits = (k) => !SKY[k].when || SKY[k].when(type, p.stage);
+            if (!id) {
+                if (!skyBag.some(fits)) skyBag = shuffle(Object.keys(SKY).filter(k => !sky || k !== sky.id));
+                const i = skyBag.findIndex(fits);
+                if (i < 0) return;
+                id = skyBag.splice(i, 1)[0];
+            }
+            sky = { id, t: 0 };
+            const d = SKY[id];
+            if (d.start) d.start(sky);
+            game.skySeen[id] = 1;
+            notify(d.icon + ' ' + T(sky.key || d.key), 5, true);
+            Narrator.tellEvent(sky.say || 'olay-' + id);
+        }
+        function endSky() {
+            sky = null;
+            skyIdle = 13 + Math.random() * 12;
+        }
+        function updateSky(dt) {
+            if (sky) {
+                sky.t += dt;
+                const d = SKY[sky.id], type = getStage(game.player.stage).type;
+                if (d.step) d.step(sky, dt);
+                if (sky && (sky.t >= d.dur || (d.when && !d.when(type, game.player.stage)))) endSky();
+            } else if (game.introT <= 0 && !ships.some(s => s.boss)) {
+                skyIdle -= dt;
+                if (skyIdle <= 0) startSky();
+            }
+        }
+
         // =====================================================================
         // 11. ANA FİZİK VE GÜNCELLEME DÖNGÜSÜ
         // =====================================================================
         function updatePlaying(dt) {
             const p = game.player;
+            if (game.hitStop > 0) { // büyük çarpmada bir anlık duraklama, vuruşu hissettirir
+                game.hitStop -= dt;
+                dt *= 0.15;
+            }
+            tryEvolve();
+            p.stageT += dt;
             const pSt = getStage(p.stage);
             game.time += dt;
             if (game.shake > 0) game.shake = Math.max(0, game.shake - dt * 16);
@@ -10136,6 +11666,7 @@
             slowTick += dt;
             if (slowTick > 0.5) {
                 slowTick = 0;
+                if (!Narrator.speaking && p.stageT > 0.6) Narrator.autoStage(p.stage); // yarım kalan hikaye
                 checkStoryProgress();
                 checkAchievements();
             }
@@ -10239,7 +11770,8 @@
             game.bgOffsetX += p.vx * bgK;
             game.bgOffsetY += p.vy * bgK;
 
-            const targetZoom = computeBaseZoom() * game.userZoomMult;
+            game.punch = Math.max(0, game.punch - dt * 3.2);
+            const targetZoom = computeBaseZoom() * game.userZoomMult * (1 + game.punch * 0.08);
             if (game.introT > 0) {
                 // Açılış: evrene uzaktan bak, sonra yavaşça yaklaş
                 game.introT = Math.max(0, game.introT - dt);
@@ -10304,6 +11836,7 @@
                     const bhRange = Math.max(b.radius * 9.5, (b.radius + p.visualRadius) * 4.8);
                     if (dist < bhRange) {
                         p.inBlackHolePull = true;
+                        if (!Narrator.speaking) Narrator.tellEvent('olay-karadelik');
                         const k = Math.pow(1 - dist / bhRange, 1.35);
                         const pull = k * 330 * scaleFactor;
                         p.vx -= (dx / dist) * pull * dt;
@@ -10314,7 +11847,7 @@
                             playerBeingTorn = true;
                             const tearK = Math.max(0.15, 1 - dist / rocheR);
                             const armorMult = Math.max(0.45, 1 - game.upgrades.armor * 0.1);
-                            p.mass -= p.mass * (0.055 + tearK * 0.14) * armorMult * dt * (game.powers.shield > 0 ? 0.3 : 1);
+                            p.mass -= Math.min(p.mass, stepMass() * 14) * (0.04 + tearK * 0.1) * armorMult * dt * (game.powers.shield > 0 ? 0.3 : 1);
 
                             if (Math.random() < 0.52) {
                                 const nx = dx / dist, ny = dy / dist;
@@ -10344,28 +11877,34 @@
                 const sumR = p.visualRadius + b.radius;
                 if (dist < sumR * 0.96) {
                     if (canEat) {
-                        absorbing.push({
-                            offsetX: b.x - p.x, offsetY: b.y - p.y,
-                            radius: b.radius, stage: b.stage, rot: b.rot,
-                            seedKey: b.seedKey, poly: b.poly, spr: b.spr, stamp: b.stamp, t: 0
-                        });
                         addCombo();
                         game.stats.eaten++;
                         if (b.mini) game.stats.minis++;
                         if (!b.golden && b.seedKey >= 0) discover(b.stage);
-                        const kpBefore = game.kp;
-                        absorbMass(Math.max(2, b.mass * 0.88), b.golden ? 40 + Math.round(p.stage * 0.5) : Math.max(1, Math.round(1 + b.stage * 0.22)));
+                        const kpWon = earnKP(b.golden ? 40 + Math.round(p.stage * 0.5) : Math.max(1, Math.round(1 + b.stage * 0.22)));
+                        const gain = b.mass * 0.88 * PACE;
                         if (b.golden) {
                             game.stats.golden++;
                             SoundEngine.playUpgrade();
                         }
-                        if (b.golden || game.combo % 5 === 0) addFloat(b.x, b.y, `+${Math.round(game.kp - kpBefore)} KP`, '#fde68a');
+                        if (b.golden || game.combo % 5 === 0) addFloat(b.x, b.y, `+${kpWon} KP`, '#fde68a');
                         if (bst.type === 'blackhole' && playerIsBH) {
+                            absorbing.push({
+                                offsetX: b.x - p.x, offsetY: b.y - p.y,
+                                radius: b.radius, stage: b.stage, rot: b.rot,
+                                seedKey: b.seedKey, poly: b.poly, spr: b.spr, stamp: b.stamp, t: 0
+                            });
+                            absorbMass(gain);
                             spawnBlackHoleMergerFX(b.x, b.y, p.visualRadius);
                         } else {
-                            spawnMicroImpact(b.x, b.y, bst.c2, b.radius);
-                            SoundEngine.playCrunch(b.radius / Math.max(8, p.visualRadius));
+                            shatter(b, gain);
+                            if (b.radius > p.visualRadius * 0.3 && !game.told.has('olay-parca')) {
+                                if (!game.skySeen.parca) notify('💥 ' + T('Parçaladın! Parçalar yörüngeye girip sana katılacak'), 4.5);
+                                game.skySeen.parca = 1;
+                                Narrator.tellEvent('olay-parca', 30000);
+                            }
                         }
+                        if (b.pearl && sky && sky.id === 'inci') SKY.inci.take(sky);
                         bodies.splice(i, 1);
                         continue;
                     } else if (bst.type === 'blackhole') {
@@ -10508,7 +12047,7 @@
                             big.mass += sml.mass * 0.45;
                             big.radius = Math.max(big.radius, Math.min(big.radius * 1.05, getStage(big.stage + 1).radius * 1.12));
                             if (sml.radius > p.visualRadius * 0.34) {
-                                spawnPersistentDebris(mx, my, sml.radius, sml.stage, 6, sml.radius * 2.3);
+                                spawnPersistentDebris(mx, my, sml.radius, sml.stage, 6, sml.radius * 2.3, sml);
                                 spawnPlanetaryCollisionFX(mx, my, sml.radius * 1.15, sml.stage, true);
                             }
                             bodies.splice(delIdx, 1);
@@ -10542,13 +12081,16 @@
                 }
                 if (dist < p.visualRadius + dItem.radius) {
                     game.stats.debrisCollected++;
-                    absorbMass(dItem.mass, 2);
+                    captureChunk(dItem.x, dItem.y, dItem.radius, dItem.mass * PACE, dItem.color2, dItem.cut);
+                    const kpWon = earnKP(dItem.kp || 2);
+                    if (dItem.gold) addFloat(dItem.x, dItem.y, `${T('Altın tozu')} +${kpWon} KP`, '#fcd34d');
                     SoundEngine.playCrunch(0.35);
                     debris.splice(i, 1);
                     checkStoryProgress();
                 }
             }
 
+            updateChunks(dt);
             for (let i = absorbing.length - 1; i >= 0; i--) {
                 const ab = absorbing[i];
                 ab.t += dt * 4.2;
@@ -10683,11 +12225,7 @@
             }
 
             // Kozmik olaylar
-            eventTimer -= dt;
-            if (eventTimer <= 0) {
-                eventTimer = 45 + Math.random() * 25;
-                startRandomEvent();
-            }
+            updateSky(dt);
             if (showerLeft > 0) {
                 showerTimer -= dt;
                 if (showerTimer <= 0) {
@@ -10723,6 +12261,7 @@
                     game.camera.y = p.y;
                     p.trail.length = 0; // eski konumdan çizgi çekilmesin
                     game.stats.wormholes++;
+                    Narrator.tellEvent('olay-solucan');
                     projectiles = [];
                     giants = [];
                     giantTimer = 0;
@@ -11221,7 +12760,7 @@
             if (game.powers.shield > 0) {
                 const fade = game.powers.shield < 2 ? 0.45 + 0.55 * Math.abs(Math.sin(game.time * 8)) : 1;
                 ctx.save();
-                ctx.globalAlpha = fade;
+                ctx.globalAlpha = fade * (sky && sky.id === 'firtina' ? 0.3 : 1); // kutup ışıkları görünsün
                 const g = ctx.createRadialGradient(p.x, p.y, p.visualRadius * 1.1, p.x, p.y, p.visualRadius * 1.5);
                 g.addColorStop(0, 'rgba(56, 189, 248, 0)');
                 g.addColorStop(0.85, 'rgba(56, 189, 248, 0.35)');
@@ -11289,7 +12828,7 @@
                 const p = game.player, lim = p.visualRadius * 7;
                 const near = [];
                 for (const b of bodies) {
-                    if (b.mass <= 0 || b.rotSpeed === 0.3) continue;
+                    if (b.mass <= 0 || b.rotSpeed === 0.3 || b.pearl) continue;
                     const d = Math.hypot(b.x - p.x, b.y - p.y) - b.radius;
                     if (d < lim) near.push([d, b]);
                 }
@@ -11328,9 +12867,11 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
                 ctx.font = '700 13px -apple-system, "Segoe UI", sans-serif';
                 ctx.lineWidth = 3;
                 ctx.strokeStyle = 'rgba(2, 6, 18, 0.8)';
-                ctx.strokeText(N(st.name), lx, ly);
+                const label = g.rogue ? T('Başıboş gezegen') : N(st.name);
+                ctx.strokeText(label, lx, ly);
                 ctx.fillStyle = '#e2e8f0';
-                ctx.fillText(N(st.name), lx, ly);
+                ctx.fillText(label, lx, ly);
+                if (g.rogue) continue;
                 ctx.font = '500 11px -apple-system, "Segoe UI", sans-serif';
                 ctx.strokeText(st.kmText || (st.kmText = formatKm(st.km)), lx, ly + 15);
                 ctx.fillStyle = '#94a3b8';
@@ -11358,6 +12899,19 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
             for (const pu of powerups) pointer(pu.x, pu.y, POWER_DEFS[pu.kind].color);
             for (const s of ships) if (s.boss) pointer(s.x, s.y, '#f87171');
             for (const b of bodies) if (b.golden) pointer(b.x, b.y, '#fde047');
+            const ev = sky && SKY[sky.id];
+            if (ev && ev.world && sky.id !== 'bulutsu' && sky.t < ev.dur - 2) pointer(sky.x, sky.y, '#a5f3fc');
+            if (ev && ev.label) {
+                const [x, y] = toScreen(sky.x, sky.y), ly = y + game.player.visualRadius * 1.9 * game.camera.zoom + 13;
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = 'rgba(2, 6, 18, 0.8)';
+                ev.label(sky).forEach((t, i) => {
+                    ctx.font = (i ? '500 10px' : '700 12px') + ' -apple-system, "Segoe UI", sans-serif';
+                    ctx.strokeText(t, x, ly + i * 13);
+                    ctx.fillStyle = i ? '#94a3b8' : '#fde68a';
+                    ctx.fillText(t, x, ly + i * 13);
+                });
+            }
             ctx.restore();
         }
 
@@ -11366,6 +12920,16 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
                 ctx.save();
                 ctx.translate(d.x, d.y);
                 ctx.rotate(d.angle);
+                if (d.cut) {
+                    const h = d.radius * 1.5;
+                    ctx.drawImage(d.cut.cv, d.cut.sx, 0, d.cut.c, d.cut.c, -h, -h, h * 2, h * 2);
+                    if (d.heat > 0.1) {
+                        ctx.globalAlpha = Math.min(1, d.heat) * 0.6;
+                        ctx.drawImage(glowStamp('kor', [[0, 'rgba(255,237,190,0.95)'], [0.4, 'rgba(251,146,60,0.6)'], [1, 'rgba(234,88,12,0)']]), -h * 1.2, -h * 1.2, h * 2.4, h * 2.4);
+                    }
+                    ctx.restore();
+                    continue;
+                }
                 ctx.beginPath();
                 for (let i = 0; i < d.poly.length; i++) {
                     const px = Math.cos(d.poly[i].ang) * d.radius * d.poly[i].rad;
@@ -11578,6 +13142,21 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
             }
         }
 
+        // Başıboş gezegen: ışık almaz, yalnızca kenarı belli belirsiz seçilir
+        function drawRogueShade(g) {
+            const r = g.radius * 1.04;
+            ctx.drawImage(stamp('golge', 128, (c, S) => {
+                const gr = c.createRadialGradient(S * 0.54, S * 0.54, S * 0.1, S / 2, S / 2, S / 2);
+                gr.addColorStop(0, 'rgba(2,4,11,0.97)');
+                gr.addColorStop(0.82, 'rgba(3,6,16,0.93)');
+                gr.addColorStop(0.955, 'rgba(30,52,92,0.62)');
+                gr.addColorStop(0.985, 'rgba(80,120,180,0.22)');
+                gr.addColorStop(1, 'rgba(96,150,220,0)');
+                c.fillStyle = gr;
+                c.fillRect(0, 0, S, S);
+            }), g.x - r, g.y - r, r * 2, r * 2);
+        }
+
         function drawWormholesAndProjectiles() {
             for (const wh of wormholes) {
                 ctx.save();
@@ -11692,7 +13271,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
                 ctx.save();
                 const er = Math.min(W, H) * 0.26;
                 ctx.globalAlpha = k;
-                ctx.drawImage(glowStamp('edge', [[0, 'rgba(239,68,68,0.48)'], [1, 'rgba(239,68,68,0)']]), ex - er, ey - er, er * 2, er * 2);
+                ctx.drawImage(glowStamp('edge', [[0, 'rgba(251,146,60,0.34)'], [1, 'rgba(251,146,60,0)']]), ex - er, ey - er, er * 2, er * 2);
                 ctx.restore();
             }
         }
@@ -11869,23 +13448,37 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
             drawDeepSpace();
             const p = game.player;
             if (!p) return;
+            const ev = sky && SKY[sky.id];
+            if (ev && ev.bg) ev.bg(sky);
+            // Kütleçekim dalgası uzayı bir yönde uzatır, öbür yönde sıkıştırır
+            const wave = ev && ev.wave ? ev.wave(sky) : 0;
+            const bend = wave ? `rotate(${sky.a}rad) scale(${1.05 + wave}, ${1.05 - wave}) rotate(${-sky.a}rad)` : '';
+            if (bgCanvas.style.transform !== bend) bgCanvas.style.transform = bend;
 
             ctx.save();
             const shaking = game.shake > 0 && game.state === 'playing' && !REDUCED_MOTION;
             const sx = shaking ? (Math.random() - 0.5) * game.shake : 0;
             const sy = shaking ? (Math.random() - 0.5) * game.shake : 0;
             ctx.translate(W * 0.5 + sx, H * 0.5 + sy);
+            if (wave) {
+                ctx.rotate(sky.a);
+                ctx.scale(1 + wave, 1 - wave);
+                ctx.rotate(-sky.a);
+            }
             ctx.scale(game.camera.zoom, game.camera.zoom);
             pixelScale = game.camera.zoom * DPR;
             ctx.translate(-game.camera.x, -game.camera.y);
 
             // Yalnızca ekrana değen cisimler çizilir (çoğu cisim görüş dışındadır)
             const halfW = W * 0.5 / game.camera.zoom, halfH = H * 0.5 / game.camera.zoom;
+            if (ev && ev.world && sky.id === 'bulutsu') ev.world(sky);
             for (const g of giants) {
                 const pad = g.radius * (getStage(g.stage).hasRings ? 5.6 : 2.4);
                 if (Math.abs(g.x - game.camera.x) > halfW + pad || Math.abs(g.y - game.camera.y) > halfH + pad) continue;
                 drawCelestialBody(g.x, g.y, g.radius, g.stage, g.rot, g.cloudRot, g.tilt, g.seedKey, null, undefined, g);
+                if (g.rogue) drawRogueShade(g);
             }
+            if (ev && ev.world && sky.id !== 'bulutsu') ev.world(sky);
             drawWormholesAndProjectiles();
             drawDebrisAndAbsorbing();
             for (const b of bodies) {
@@ -11908,10 +13501,15 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
 
             drawPowerups();
             drawShips();
+            drawChunks(false);
             drawPlayerBody(p);
+            drawScars();
+            drawAurora();
+            drawChunks(true);
             drawParticlesAndShockwaves();
             ctx.restore();
 
+            if (ev && ev.over) ev.over(sky);
             drawTimeDilationOverlay();
             drawCollisionEdgeGlows();
             drawScreenHints();
@@ -12177,7 +13775,10 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
         }
         // İlk dil: kayıtlı seçim, yoksa cihazın dili. Oyunu önceden oynamış olanlarda Türkçe kalır.
         const deviceLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+        const firstTime = !readStore(META_KEY);
         applyLanguage(meta.lang || (meta.bestStage > 0 ? 'tr' : LANG_INFO[deviceLang] ? deviceLang : 'en'));
+        if (firstTime && lang === 'tr') meta.narr = 'auto'; // Türkçede masalcı kayıtlı: ilk oyunda kendiliğinden anlatır
+        showNarr();
 
         // =====================================================================
         // 14. ANA OYUN DÖNGÜSÜ
