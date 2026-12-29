@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kozmik Evrim - Ses denemesi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#04070f;color:#eef2fa;font:16px/1.5 -apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:30px;line-height:1.1;margin:0 0 8px}
+p{color:#b6c0d4;margin:0 0 8px}
+a{color:#ffd27a}
+.top{display:flex;justify-content:space-between;align-items:center;margin:28px 0 10px}
+h2{font-size:22px;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.all{background:#ffd27a;color:#1b1204;font-weight:700;border:0;border-radius:12px;padding:11px 16px}
+.row{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#0e1524;border:1px solid #223049;border-radius:16px;padding:13px;margin-bottom:9px}
+.row i{flex:none;width:46px;height:46px;border-radius:50%}
+.row span{flex:1;min-width:0}
+.row b{display:block;font-size:17px}
+.row small{display:block;font-size:14px;color:#a9b4ca}
+.row em{font-style:normal;flex:none;width:44px;height:44px;border-radius:50%;background:#1c2942;display:grid;place-items:center}
+.row.on{border-color:#ffd27a;background:#1a1c26}
+.row.on em{background:#ffd27a;color:#1b1204}
+button:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
+#msg{color:#ffb4a8}
+</style>
+</head>
+<body>
+<main>
+<h1>Ses denemesi</h1>
+<p>Bir gezegene dokun, anlatımını dinle. Durdurmak için yeniden dokun. <a href="./">Oyunu aç</a></p>
+<p id="msg" role="status"></p>
+<section lang="tr">
+<div class="top"><h2>Türkçe</h2><button class="all" type="button" data-l="tr">▶ Hepsini çal</button></div>
+<button class="row" type="button" data-l="tr" data-src="ses/tr/dunya.mp3"><i style="background:radial-gradient(circle at 32% 32%,#7cc4ff,#1d5fae 50%,#071225)"></i><span><b>Dünya</b><small>Dünya. Bildiğimiz tek yaşam yuvası. Yüzeyinin büyük bölümünü okyanuslar kaplar. Görünmez bir manyetik alan da bizi, Güneş&#x27;ten gelen zararlı parçacıklardan korur.</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="tr" data-src="ses/tr/ay.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f1efe9,#99958e 50%,#1b1a19)"></i><span><b>Ay</b><small>Ay. Dünya&#x27;nın sadık yol arkadaşı. Denizlerimizdeki gelgitleri o yaratır. Ve bize, hep aynı yüzünü gösterir.</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="tr" data-src="ses/tr/saturn.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f7e6b8,#c8a468 50%,#2c2010)"></i><span><b>Satürn</b><small>Satürn. Buzdan ve kayadan oluşan görkemli halkalarıyla ünlü bir gaz devi. Öylesine hafif ki, yeterince büyük bir havuz olsaydı, suyun üstünde yüzerdi.</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="tr" data-src="ses/tr/gunes.mp3"><i style="background:radial-gradient(circle at 32% 32%,#fffbe6,#ffc84a 50%,#d9691a)"></i><span><b>Güneş</b><small>Güneş. Bize yaşam veren yıldız. Kalbinde, her saniye milyonlarca ton hidrojen, helyuma dönüşür. Işığı bize yaklaşık sekiz dakikada ulaşır.</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="tr" data-src="ses/tr/karadelik.mp3"><i style="background:radial-gradient(circle at 50% 50%,#000 45%,#ffb25e 52%,#3a1605 72%)"></i><span><b>Kara delik</b><small>Kara delik. Kütleçekimi öylesine güçlü ki, çok yaklaşan ışık bile geri dönemez. Parlak görünen kısım, çevresinde hızla dönen sıcak gazdır.</small></span><em aria-hidden="true">▶</em></button>
+</section>
+<section lang="ja">
+<div class="top"><h2>日本語</h2><button class="all" type="button" data-l="ja">▶ すべて再生</button></div>
+<button class="row" type="button" data-l="ja" data-src="ses/ja/dunya.mp3"><i style="background:radial-gradient(circle at 32% 32%,#7cc4ff,#1d5fae 50%,#071225)"></i><span><b>地球</b><small>地球。わたしたちが知る、ただひとつの、いのちの星です。表面のほとんどは海におおわれ、目に見えない磁場が、太陽からの有害な粒子を防いでくれます。</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="ja" data-src="ses/ja/ay.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f1efe9,#99958e 50%,#1b1a19)"></i><span><b>月</b><small>月。地球にずっと寄りそう、たいせつな仲間です。海の満ち引きを起こし、いつも同じ顔を、わたしたちに見せています。</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="ja" data-src="ses/ja/saturn.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f7e6b8,#c8a468 50%,#2c2010)"></i><span><b>土星</b><small>土星。氷と岩でできた、みごとな環で知られるガスの惑星です。とても軽いので、もし大きなプールがあれば、水に浮かんでしまいます。</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="ja" data-src="ses/ja/gunes.mp3"><i style="background:radial-gradient(circle at 32% 32%,#fffbe6,#ffc84a 50%,#d9691a)"></i><span><b>太陽</b><small>太陽。わたしたちに、いのちを与えてくれる星です。その光は、およそ八分かけて、地球に届きます。</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="ja" data-src="ses/ja/karadelik.mp3"><i style="background:radial-gradient(circle at 50% 50%,#000 45%,#ffb25e 52%,#3a1605 72%)"></i><span><b>ブラックホール</b><small>ブラックホール。重力がとても強く、近づきすぎた光さえ、二度と戻れません。明るく見えるのは、まわりを高速で回る、熱いガスです。</small></span><em aria-hidden="true">▶</em></button>
+</section>
+<section lang="en">
+<div class="top"><h2>English</h2><button class="all" type="button" data-l="en">▶ Play all</button></div>
+<button class="row" type="button" data-l="en" data-src="ses/en/dunya.mp3"><i style="background:radial-gradient(circle at 32% 32%,#7cc4ff,#1d5fae 50%,#071225)"></i><span><b>Earth</b><small>Earth. The only home of life we know. Oceans cover most of its surface, and an invisible magnetic field shields us from harmful particles streaming from the Sun.</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="en" data-src="ses/en/ay.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f1efe9,#99958e 50%,#1b1a19)"></i><span><b>The Moon</b><small>The Moon. Earth&#x27;s faithful companion. It pulls the tides across our seas, and always shows us the very same face.</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="en" data-src="ses/en/saturn.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f7e6b8,#c8a468 50%,#2c2010)"></i><span><b>Saturn</b><small>Saturn. A gas giant, famous for its magnificent rings of ice and rock. It is so light that, in a big enough pool, it would float.</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="en" data-src="ses/en/gunes.mp3"><i style="background:radial-gradient(circle at 32% 32%,#fffbe6,#ffc84a 50%,#d9691a)"></i><span><b>The Sun</b><small>The Sun. The star that gives us life. Deep in its heart, millions of tons of hydrogen turn into helium every second. Its light takes about eight minutes to reach us.</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="en" data-src="ses/en/karadelik.mp3"><i style="background:radial-gradient(circle at 50% 50%,#000 45%,#ffb25e 52%,#3a1605 72%)"></i><span><b>A black hole</b><small>A black hole. Its gravity is so strong that even light, if it comes too close, can never return. The bright part you see is hot gas, racing around it.</small></span><em aria-hidden="true">▶</em></button>
+</section>
+</main>
+<script>
+const player = new Audio();
+const msg = document.getElementById('msg');
+let current = null, queue = [], timer = 0;
+function mark(row) {
+    if (current) { current.classList.remove('on'); current.querySelector('em').textContent = '▶'; }
+    current = row;
+    if (row) { row.classList.add('on'); row.querySelector('em').textContent = '■'; }
+}
+function play(row) {
+    clearTimeout(timer);
+    msg.textContent = '';
+    mark(row);
+    player.src = row.dataset.src;
+    player.play().catch((e) => {
+        if (e.name === 'AbortError') return;
+        msg.textContent = 'Ses açılamadı. İnternetini kontrol edip yeniden dokun.';
+        queue = [];
+        mark(null);
+    });
+}
+player.onended = () => {
+    const next = queue.shift();
+    if (next) timer = setTimeout(() => play(next), 500);
+    else mark(null);
+};
+document.querySelectorAll('.row').forEach((r) => r.addEventListener('click', () => {
+    clearTimeout(timer);
+    queue = [];
+    if (r === current) { player.pause(); mark(null); } else play(r);
+}));
+document.querySelectorAll('.all').forEach((b) => b.addEventListener('click', () => {
+    queue = [...document.querySelectorAll('.row[data-l="' + b.dataset.l + '"]')];
+    play(queue.shift());
+}));
+</script>
+</body>
+</html>

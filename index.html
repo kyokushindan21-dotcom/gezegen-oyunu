@@ -1433,7 +1433,7 @@
     <div id="startOverlay" class="fixed inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/45">
         <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border border-indigo-400/25">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-semibold mb-3">
-                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v15.0 • <span id="menuStageCount">264</span> AŞAMA
+                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v15.1 • <span id="menuStageCount">264</span> AŞAMA
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-200 bg-clip-text text-transparent">
                 KOZMİK EVRİM
@@ -1770,7 +1770,7 @@
             "İlk Kıvılcım",
             "DALGA",
             "İTKİ",
-            "TEKİLLİK GÜNLÜĞÜ • v15.0 •",
+            "TEKİLLİK GÜNLÜĞÜ • v15.1 •",
             "AŞAMA",
             "KOZMİK EVRİM",
             "Bir kozmik toz zerresinden kendi ekseninde dönen gerçekçi dünyalara, yıldızlara ve zamanı büken kara deliklere evril. Gezegenine dokunup çekirdeğini geliştir, uzaylı filolarına meydan oku.",
@@ -2463,7 +2463,7 @@
             "First Spark",
             "WAVE",
             "BOOST",
-            "SINGULARITY LOG • v15.0 •",
+            "SINGULARITY LOG • v15.1 •",
             "STAGES",
             "COSMIC EVOLUTION",
             "Grow from a speck of cosmic dust into realistic spinning worlds, stars and black holes that bend time. Tap your planet to upgrade its core and take on alien fleets.",
@@ -3155,7 +3155,7 @@
             "最初の火花",
             "波動",
             "加速",
-            "特異点の記録 • v15.0 •",
+            "特異点の記録 • v15.1 •",
             "段階",
             "宇宙進化",
             "小さな宇宙のちりから、自転するリアルな惑星、恒星、そして時間をゆがめるブラックホールへと進化しよう。自分の惑星をタップしてコアを強化し、宇宙人の艦隊に立ち向かおう。",
@@ -3847,7 +3847,7 @@
             "Der erste Funke",
             "WELLE",
             "SCHUB",
-            "LOGBUCH DER SINGULARITÄT • v15.0 •",
+            "LOGBUCH DER SINGULARITÄT • v15.1 •",
             "STUFEN",
             "KOSMISCHE EVOLUTION",
             "Werde vom kosmischen Staubkorn zu realistischen Welten, zu Sternen und zu Schwarzen Löchern, die die Zeit krümmen. Tippe auf deinen Planeten, um den Kern zu verbessern, und stelle dich fremden Flotten.",
@@ -4539,7 +4539,7 @@
             "La primera chispa",
             "ONDA",
             "IMPULSO",
-            "DIARIO DE LA SINGULARIDAD • v15.0 •",
+            "DIARIO DE LA SINGULARIDAD • v15.1 •",
             "ETAPAS",
             "EVOLUCIÓN CÓSMICA",
             "Pasa de mota de polvo cósmico a mundos realistas, estrellas y agujeros negros que curvan el tiempo. Toca tu planeta para mejorar su núcleo y desafía a las flotas alienígenas.",
@@ -5231,7 +5231,7 @@
             "La première étincelle",
             "ONDE",
             "ÉLAN",
-            "JOURNAL DE LA SINGULARITÉ • v15.0 •",
+            "JOURNAL DE LA SINGULARITÉ • v15.1 •",
             "ÉTAPES",
             "ÉVOLUTION COSMIQUE",
             "Pars d'un grain de poussière cosmique et deviens un monde réaliste, une étoile, puis un trou noir qui courbe le temps. Touche ta planète pour améliorer son noyau et défie les flottes extraterrestres.",
@@ -8642,7 +8642,12 @@
         // ---------------------------------------------------------------------
         // ANLATICI: cihazdaki en doğal sesi seçer, cümle cümle okur
         // ---------------------------------------------------------------------
+        // Önceden kaydedilmiş doğal anlatımlar: ses/<dil>/<ad>.mp3 (Chatterbox Multilingual v3, MIT)
+        const RECORDED_LANGS = ['tr', 'ja', 'en'];
+        const RECORDED = { 'Dünya (Terra)': 'dunya', 'Ay (Luna)': 'ay', 'Satürn': 'saturn', 'Güneş (Sol)': 'gunes' };
+
         const Narrator = {
+            player: null,
             synth: window.speechSynthesis || null,
             token: 0,
             speaking: false,
@@ -8686,6 +8691,7 @@
             stop() {
                 this.token++;
                 this.waiting = null;
+                if (this.player) this.player.pause();
                 if (this.synth) this.synth.cancel();
                 this.setState(false);
             },
@@ -8697,8 +8703,9 @@
                 if (a.master && a.enabled) a.master.gain.setTargetAtTime(on ? 0.1 : 0.42, a.ctx.currentTime, 0.12);
             },
             say(parts) {
-                if (!this.synth) return;
+                if (!this.synth) return this.setState(false);
                 const mine = ++this.token;
+                if (this.player) this.player.pause();
                 this.synth.cancel();
                 const text = parts.map(q => this.clean(q)).filter(Boolean);
                 const lines = [];
@@ -8747,13 +8754,41 @@
                 this.setState(true);
                 setTimeout(() => next(0), 60);
             },
+            // Kayıt varsa onu çalar; yoksa ya da açılmazsa verilen yedeği (telefonun sesi) kullanır
+            playRecorded(i, fallback) {
+                const file = RECORDED_LANGS.includes(lang) && RECORDED[getStage(i).name];
+                if (!file) return fallback();
+                const mine = ++this.token;
+                if (this.synth) this.synth.cancel();
+                const a = this.player || (this.player = new Audio());
+                const done = () => {
+                    if (mine !== this.token) return;
+                    this.setState(false);
+                    const w = this.waiting;
+                    this.waiting = null;
+                    if (w !== null && game.state === 'playing') this.sayStage(w);
+                };
+                const failed = () => {
+                    if (mine === this.token) fallback();
+                };
+                a.onended = done;
+                a.onerror = failed;
+                a.src = `ses/${lang}/${file}.mp3`;
+                a.playbackRate = Math.max(0.75, Math.min(1.3, meta.rate / 0.95));
+                this.setState(true);
+                const pr = a.play();
+                if (pr) pr.catch(failed);
+            },
             sayStage(i) {
+                this.playRecorded(i, () => this.sayStageDevice(i));
+            },
+            sayStageDevice(i) {
                 const st = getStage(i);
                 this.say([N(st.name) + '.', stageSummary(i)]);
             },
             // Art arda dönüşümlerde sözünü kesmez, bitince yalnızca en son dünyayı anlatır
             autoStage(i) {
-                if (meta.narr !== 'auto' || !this.synth) return;
+                if (meta.narr !== 'auto') return;
                 if (this.speaking) this.waiting = i;
                 else this.sayStage(i);
             },
@@ -11840,7 +11875,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
             Narrator.toggle(() => Narrator.sayStage(game.player.stage));
         });
         speakBtn.addEventListener('keydown', (e) => e.stopPropagation());
-        $id('cardSpeakBtn').addEventListener('click', () => Narrator.toggle(() => Narrator.say([$id('cardName').textContent + '.', $id('cardKind').textContent + '.', stageSummary(cardStage), $id('cardKindInfo').textContent])));
+        $id('cardSpeakBtn').addEventListener('click', () => Narrator.toggle(() => Narrator.playRecorded(cardStage, () => Narrator.say([$id('cardName').textContent + '.', $id('cardKind').textContent + '.', stageSummary(cardStage), $id('cardKindInfo').textContent]))));
         $id('quizSpeakBtn').addEventListener('click', () => Narrator.toggle(() => Narrator.say(quizSpeech)));
         for (const l in LANG_INFO) {
             const o = document.createElement('option');
@@ -11859,7 +11894,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
             fillVoices();
         });
         const showNarr = () => {
-            for (const id of ['speakBtn', 'cardSpeakBtn', 'quizSpeakBtn']) $id(id).classList.toggle('hidden', meta.narr === 'off' || !Narrator.synth);
+            for (const id of ['speakBtn', 'cardSpeakBtn', 'quizSpeakBtn']) $id(id).classList.toggle('hidden', meta.narr === 'off');
         };
         narrSelect.addEventListener('change', () => {
             meta.narr = narrSelect.value;
@@ -11871,7 +11906,7 @@ b.label = N(getStage(b.stage).name).replace(/ ?[(（].*/, '') + (!r ? '' : ' •
         voiceSelect.addEventListener('change', () => {
             meta.voices[lang] = voiceSelect.value;
             saveMeta();
-            Narrator.sayStage(IDX_EARTH);
+            Narrator.sayStageDevice(IDX_EARTH); // seçilen telefon sesini duyur
         });
         rateRange.addEventListener('change', () => {
             meta.rate = +rateRange.value || 0.95;
