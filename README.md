@@ -32,3 +32,10 @@ Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara 
 - 6 geliştirme, 4 geçici güçlendirme ve kombo sistemi
 - 60, 120, 180 ve 240. aşamalarda filo amiralleri
 - 18 başarım, rekor ve otomatik kayıt (kayıt yalnızca o tarayıcıda durur)
+
+## Telefona ekleme
+
+- **iPhone (Safari):** Daha Fazla (•••) → Paylaş → Ana Ekrana Ekle → "Web Uygulaması Olarak Aç" açık → Ekle
+- **Android (Chrome):** ⋮ → Yükle ve kısayol oluştur (eski sürümlerde Ana ekrana ekle) → Yükle
+
+Bir kez açıldıktan sonra internet olmadan da açılır; anlatım kayıtları için internet gerekir.

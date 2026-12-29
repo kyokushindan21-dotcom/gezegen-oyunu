@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Kozmik Evrim - Meteordan Kara Deliğe</title>
+    <!-- Ana ekrana eklenince uygulama gibi: kendi simgesi, tam ekran, tarayıcı çubukları yok -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="simge/simge-180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="simge/simge-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Kozmik Evrim">
+    <meta name="theme-color" content="#05060f">
     <meta name="claude:search" content="Kozmik Evrim: tarayıcıda oynanan Türkçe uzay büyüme oyunu. Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara deliğe evrilirsin. Dokunmatik joystick, güçlendirmeler, filo amiralleri, başarımlar ve otomatik kayıt içerir. Agar.io benzeri evrim oyunu.">
     <style>
         /* Tailwind yardımcı sınıfları (önceden derlendi, internet gerekmez) */
@@ -757,9 +766,6 @@
   .pb-1 {
     padding-bottom: var(--spacing);
   }
-  .pb-2 {
-    padding-bottom: calc(var(--spacing) * 2);
-  }
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
   }
@@ -1263,6 +1269,10 @@
         .safe-top {
             padding-top: max(10px, env(safe-area-inset-top));
         }
+        #hudLayer { /* telefon yan çevrilince düğmeler çentiğin altında kalmasın */
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
         .safe-bottom {
             padding-bottom: max(14px, env(safe-area-inset-bottom));
         }
@@ -1426,7 +1436,7 @@
         </div>
 
         <!-- Alt Aksiyon Butonları (Sağ Alt) -->
-        <div class="safe-bottom px-4 pb-2 w-full flex items-end justify-between">
+        <div class="safe-bottom px-4 w-full flex items-end justify-between">
             <button id="quizBtn" type="button" class="invisible pointer-events-auto glass-panel rounded-2xl px-3 py-2 text-xs font-bold text-amber-200 border border-amber-400/45 cursor-pointer"></button>
             <div class="flex items-center gap-3 pointer-events-auto">
                 <button id="pulseBtn" type="button" class="action-orb w-14 h-14 rounded-full flex flex-col items-center justify-center relative">
@@ -1445,7 +1455,7 @@
     <div id="startOverlay" class="fixed inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/45">
         <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border border-indigo-400/25">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-semibold mb-3">
-                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v17.0 • <span id="menuStageCount">264</span> AŞAMA
+                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v17.1 • <span id="menuStageCount">264</span> AŞAMA
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-200 bg-clip-text text-transparent">
                 KOZMİK EVRİM
@@ -1711,6 +1721,19 @@
         let bgFrame = 0;
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
+        // Ana ekrandan açılınca telefon asıl ekran boyunu biraz geç bildirebilir
+        const fitScreen = () => {
+            if (window.innerWidth !== W || window.innerHeight !== H) resizeCanvas();
+        };
+        for (const ev of ['load', 'pageshow', 'orientationchange']) window.addEventListener(ev, () => {
+            fitScreen();
+            setTimeout(fitScreen, 350);
+        });
+
+        // İnternet yokken de açılabilsin (yalnızca kendi sayfasında; kopyalarında kapalı)
+        if ('serviceWorker' in navigator && /(^|\.)github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname)) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+        }
 
         const hudLayer = document.getElementById('hudLayer');
         const startOverlay = document.getElementById('startOverlay');
@@ -1785,7 +1808,7 @@
             "İlk Kıvılcım",
             "DALGA",
             "İTKİ",
-            "TEKİLLİK GÜNLÜĞÜ • v17.0 •",
+            "TEKİLLİK GÜNLÜĞÜ • v17.1 •",
             "AŞAMA",
             "KOZMİK EVRİM",
             "Bir kozmik toz zerresinden kendi ekseninde dönen gerçekçi dünyalara, yıldızlara ve zamanı büken kara deliklere evril. Gezegenine dokunup çekirdeğini geliştir, uzaylı filolarına meydan oku.",
@@ -2511,7 +2534,7 @@
             "First Spark",
             "WAVE",
             "BOOST",
-            "SINGULARITY LOG • v17.0 •",
+            "SINGULARITY LOG • v17.1 •",
             "STAGES",
             "COSMIC EVOLUTION",
             "Grow from a speck of cosmic dust into realistic spinning worlds, stars and black holes that bend time. Tap your planet to upgrade its core and take on alien fleets.",
@@ -3236,7 +3259,7 @@
             "最初の火花",
             "波動",
             "加速",
-            "特異点の記録 • v17.0 •",
+            "特異点の記録 • v17.1 •",
             "段階",
             "宇宙進化",
             "小さな宇宙のちりから、自転するリアルな惑星、恒星、そして時間をゆがめるブラックホールへと進化しよう。自分の惑星をタップしてコアを強化し、宇宙人の艦隊に立ち向かおう。",
@@ -3961,7 +3984,7 @@
             "Der erste Funke",
             "WELLE",
             "SCHUB",
-            "LOGBUCH DER SINGULARITÄT • v17.0 •",
+            "LOGBUCH DER SINGULARITÄT • v17.1 •",
             "STUFEN",
             "KOSMISCHE EVOLUTION",
             "Werde vom kosmischen Staubkorn zu realistischen Welten, zu Sternen und zu Schwarzen Löchern, die die Zeit krümmen. Tippe auf deinen Planeten, um den Kern zu verbessern, und stelle dich fremden Flotten.",
@@ -4686,7 +4709,7 @@
             "La primera chispa",
             "ONDA",
             "IMPULSO",
-            "DIARIO DE LA SINGULARIDAD • v17.0 •",
+            "DIARIO DE LA SINGULARIDAD • v17.1 •",
             "ETAPAS",
             "EVOLUCIÓN CÓSMICA",
             "Pasa de mota de polvo cósmico a mundos realistas, estrellas y agujeros negros que curvan el tiempo. Toca tu planeta para mejorar su núcleo y desafía a las flotas alienígenas.",
@@ -5411,7 +5434,7 @@
             "La première étincelle",
             "ONDE",
             "ÉLAN",
-            "JOURNAL DE LA SINGULARITÉ • v17.0 •",
+            "JOURNAL DE LA SINGULARITÉ • v17.1 •",
             "ÉTAPES",
             "ÉVOLUTION COSMIQUE",
             "Pars d'un grain de poussière cosmique et deviens un monde réaliste, une étoile, puis un trou noir qui courbe le temps. Touche ta planète pour améliorer son noyau et défie les flottes extraterrestres.",
