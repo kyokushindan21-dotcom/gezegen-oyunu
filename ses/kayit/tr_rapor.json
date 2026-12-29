@@ -1,0 +1,37 @@
+{
+ "dunya": {
+  "score": 1.0,
+  "sec": 10.7,
+  "take": 0,
+  "heard": "Dünya bildiğimiz tek yaşam yuvası. Yüzeyinin büyük bölümünü okyanuslar kaplar. Görünmez bir manyetik alanda bizi, güneşten gelen zararlı parçacıklardan korur.",
+  "text": "Dünya. Bildiğimiz tek yaşam yuvası. Yüzeyinin büyük bölümünü okyanuslar kaplar. Görünmez bir manyetik alan da bizi, Güneş'ten gelen zararlı parçacıklardan korur."
+ },
+ "ay": {
+  "score": 1.0,
+  "sec": 7.6,
+  "take": 0,
+  "heard": "Ay dünyanın sadık yol arkadaşı denizlerimizdeki gelgitleri o yaratır ve bize hep aynı yüzünü gösterir.",
+  "text": "Ay. Dünya'nın sadık yol arkadaşı. Denizlerimizdeki gelgitleri o yaratır. Ve bize, hep aynı yüzünü gösterir."
+ },
+ "saturn": {
+  "score": 1.0,
+  "sec": 12.1,
+  "take": 0,
+  "heard": "Satürn, buzdan ve kayadan oluşan görkemli halkalarıyla ünlü bir gaz devi, öylesine hafif ki yeterince büyük bir havuz olsaydı suyun üstünde yüzerdi.",
+  "text": "Satürn. Buzdan ve kayadan oluşan görkemli halkalarıyla ünlü bir gaz devi. Öylesine hafif ki, yeterince büyük bir havuz olsaydı, suyun üstünde yüzerdi."
+ },
+ "gunes": {
+  "score": 0.978,
+  "sec": 9.6,
+  "take": 0,
+  "heard": "Güneş bize yaşam veren yıldız. Kalbinde her saniye milyonlarca ton hidrojen heluma dönüşür. İşi bize yaklaşık sekiz dakikada ulaşır.",
+  "text": "Güneş. Bize yaşam veren yıldız. Kalbinde, her saniye milyonlarca ton hidrojen, helyuma dönüşür. Işığı bize yaklaşık sekiz dakikada ulaşır."
+ },
+ "karadelik": {
+  "score": 1.0,
+  "sec": 11.0,
+  "take": 0,
+  "heard": "Karadelik, kütleçe kimi öylesine güçlü ki çok yaklaşan ışık bile geri dönemez. Parlak görünen kısım, çevresinde hızla dönen sıcak gazdır.",
+  "text": "Kara delik. Kütleçekimi öylesine güçlü ki, çok yaklaşan ışık bile geri dönemez. Parlak görünen kısım, çevresinde hızla dönen sıcak gazdır."
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "dunya": {
+  "score": 1.0,
+  "sec": 9.8,
+  "take": 0,
+  "heard": "Earth. The only home of life we know. Oceans cover most of its surface, and an invisible magnetic field shields us from harmful particles streaming from the sun.",
+  "text": "Earth. The only home of life we know. Oceans cover most of its surface, and an invisible magnetic field shields us from harmful particles streaming from the Sun."
+ },
+ "ay": {
+  "score": 1.0,
+  "sec": 7.2,
+  "take": 0,
+  "heard": "the moon, Earth's faithful companion, it pulls the tides across our seas and always shows us the very same face.",
+  "text": "The Moon. Earth's faithful companion. It pulls the tides across our seas, and always shows us the very same face."
+ },
+ "saturn": {
+  "score": 0.975,
+  "sec": 7.3,
+  "take": 2,
+  "heard": "pattern, a gas giant famous for its magnificent rings of ice and rock. It is so light that in a big enough pool it would float.",
+  "text": "Saturn. A gas giant, famous for its magnificent rings of ice and rock. It is so light that, in a big enough pool, it would float."
+ },
+ "gunes": {
+  "score": 1.0,
+  "sec": 10.1,
+  "take": 0,
+  "heard": "the sun. The star that gives us life. Deep in its heart, millions of tons of hydrogen turn into helium every second. Its light takes about eight minutes to reach us.",
+  "text": "The Sun. The star that gives us life. Deep in its heart, millions of tons of hydrogen turn into helium every second. Its light takes about eight minutes to reach us."
+ },
+ "karadelik": {
+  "score": 0.996,
+  "sec": 8.8,
+  "take": 0,
+  "heard": "black hole. Its gravity is so strong that even light, if it comes too close, can never return. The bright part you see is hot gas racing around it.",
+  "text": "A black hole. Its gravity is so strong that even light, if it comes too close, can never return. The bright part you see is hot gas, racing around it."
+ }
+}
