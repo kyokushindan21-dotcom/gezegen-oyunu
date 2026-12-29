@@ -4,10 +4,1136 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Kozmik Evrim - Meteordan Kara Deliğe</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="claude:search" content="Kozmik Evrim: tarayıcıda oynanan Türkçe uzay büyüme oyunu. Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara deliğe evrilirsin. Dokunmatik joystick, güçlendirmeler, filo amiralleri, başarımlar ve otomatik kayıt içerir. Agar.io benzeri evrim oyunu.">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        /* Tailwind yardımcı sınıfları (önceden derlendi, internet gerekmez) */
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-orange-400: oklch(75% 0.183 55.934);
+    --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-amber-200: oklch(92.4% 0.12 95.746);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-sky-200: oklch(90.1% 0.058 230.902);
+    --color-sky-300: oklch(82.8% 0.111 230.318);
+    --color-sky-400: oklch(74.6% 0.16 232.661);
+    --color-sky-500: oklch(68.5% 0.169 237.323);
+    --color-indigo-200: oklch(87% 0.065 274.039);
+    --color-indigo-300: oklch(78.5% 0.115 274.713);
+    --color-indigo-400: oklch(67.3% 0.182 276.935);
+    --color-indigo-500: oklch(58.5% 0.233 277.117);
+    --color-indigo-950: oklch(25.7% 0.09 281.288);
+    --color-rose-200: oklch(89.2% 0.058 10.001);
+    --color-rose-400: oklch(71.2% 0.194 13.428);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-slate-950: oklch(12.9% 0.042 264.695);
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-sm: 24rem;
+    --container-md: 28rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --tracking-tight: -0.025em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --blur-sm: 8px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-auto {
+    pointer-events: auto;
+  }
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .z-10 {
+    z-index: 10;
+  }
+  .z-20 {
+    z-index: 20;
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .ml-0\.5 {
+    margin-left: calc(var(--spacing) * 0.5);
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
+  .h-14 {
+    height: calc(var(--spacing) * 14);
+  }
+  .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
+  .h-\[68px\] {
+    height: 68px;
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-\[86vh\] {
+    max-height: 86vh;
+  }
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+  .w-14 {
+    width: calc(var(--spacing) * 14);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
+  .w-\[68px\] {
+    width: 68px;
+  }
+  .w-\[92\%\] {
+    width: 92%;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-\[360px\] {
+    max-width: 360px;
+  }
+  .max-w-\[680px\] {
+    max-width: 680px;
+  }
+  .max-w-\[calc\(100\%-78px\)\] {
+    max-width: calc(100% - 78px);
+  }
+  .max-w-md {
+    max-width: var(--container-md);
+  }
+  .max-w-sm {
+    max-width: var(--container-sm);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .shrink {
+    flex-shrink: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .cursor-default {
+    cursor: default;
+  }
+  .cursor-not-allowed {
+    cursor: not-allowed;
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .resize {
+    resize: both;
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-3xl {
+    border-radius: var(--radius-3xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-amber-400\/25 {
+    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-400) 25%, transparent);
+    }
+  }
+  .border-amber-400\/30 {
+    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-400) 30%, transparent);
+    }
+  }
+  .border-amber-400\/35 {
+    border-color: color-mix(in srgb, oklch(82.8% 0.189 84.429) 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-amber-400) 35%, transparent);
+    }
+  }
+  .border-indigo-400\/25 {
+    border-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-400) 25%, transparent);
+    }
+  }
+  .border-indigo-400\/30 {
+    border-color: color-mix(in srgb, oklch(67.3% 0.182 276.935) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-indigo-400) 30%, transparent);
+    }
+  }
+  .border-rose-400\/35 {
+    border-color: color-mix(in srgb, oklch(71.2% 0.194 13.428) 35%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-rose-400) 35%, transparent);
+    }
+  }
+  .border-sky-400\/30 {
+    border-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-sky-400) 30%, transparent);
+    }
+  }
+  .border-sky-400\/45 {
+    border-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-sky-400) 45%, transparent);
+    }
+  }
+  .border-slate-700 {
+    border-color: var(--color-slate-700);
+  }
+  .border-slate-700\/50 {
+    border-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-700) 50%, transparent);
+    }
+  }
+  .border-slate-700\/60 {
+    border-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-700) 60%, transparent);
+    }
+  }
+  .bg-amber-500 {
+    background-color: var(--color-amber-500);
+  }
+  .bg-amber-500\/20 {
+    background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-amber-500) 20%, transparent);
+    }
+  }
+  .bg-indigo-500\/20 {
+    background-color: color-mix(in srgb, oklch(58.5% 0.233 277.117) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-500) 20%, transparent);
+    }
+  }
+  .bg-indigo-950\/80 {
+    background-color: color-mix(in srgb, oklch(25.7% 0.09 281.288) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-indigo-950) 80%, transparent);
+    }
+  }
+  .bg-sky-500\/20 {
+    background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-500) 20%, transparent);
+    }
+  }
+  .bg-slate-700\/60 {
+    background-color: color-mix(in srgb, oklch(37.2% 0.044 257.287) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-700) 60%, transparent);
+    }
+  }
+  .bg-slate-800 {
+    background-color: var(--color-slate-800);
+  }
+  .bg-slate-800\/70 {
+    background-color: color-mix(in srgb, oklch(27.9% 0.041 260.031) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-800) 70%, transparent);
+    }
+  }
+  .bg-slate-800\/90 {
+    background-color: color-mix(in srgb, oklch(27.9% 0.041 260.031) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-800) 90%, transparent);
+    }
+  }
+  .bg-slate-900\/70 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 70%, transparent);
+    }
+  }
+  .bg-slate-900\/75 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 75%, transparent);
+    }
+  }
+  .bg-slate-900\/80 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 80%, transparent);
+    }
+  }
+  .bg-slate-950\/45 {
+    background-color: color-mix(in srgb, oklch(12.9% 0.042 264.695) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 45%, transparent);
+    }
+  }
+  .bg-slate-950\/65 {
+    background-color: color-mix(in srgb, oklch(12.9% 0.042 264.695) 65%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 65%, transparent);
+    }
+  }
+  .bg-slate-950\/75 {
+    background-color: color-mix(in srgb, oklch(12.9% 0.042 264.695) 75%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 75%, transparent);
+    }
+  }
+  .bg-gradient-to-r {
+    --tw-gradient-position: to right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-sky-300 {
+    --tw-gradient-from: var(--color-sky-300);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .from-sky-400 {
+    --tw-gradient-from: var(--color-sky-400);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-amber-300 {
+    --tw-gradient-via: var(--color-amber-300);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .via-indigo-200 {
+    --tw-gradient-via: var(--color-indigo-200);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-amber-200 {
+    --tw-gradient-to: var(--color-amber-200);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-orange-400 {
+    --tw-gradient-to: var(--color-orange-400);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .bg-clip-text {
+    background-clip: text;
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .px-1 {
+    padding-inline: var(--spacing);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+  .pr-1 {
+    padding-right: var(--spacing);
+  }
+  .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+  .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[9px\] {
+    font-size: 9px;
+  }
+  .text-\[10\.5px\] {
+    font-size: 10.5px;
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11\.5px\] {
+    font-size: 11.5px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tracking-wide {
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .text-amber-100 {
+    color: var(--color-amber-100);
+  }
+  .text-amber-200 {
+    color: var(--color-amber-200);
+  }
+  .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+  .text-indigo-200 {
+    color: var(--color-indigo-200);
+  }
+  .text-indigo-300 {
+    color: var(--color-indigo-300);
+  }
+  .text-rose-200 {
+    color: var(--color-rose-200);
+  }
+  .text-sky-200 {
+    color: var(--color-sky-200);
+  }
+  .text-sky-300 {
+    color: var(--color-sky-300);
+  }
+  .text-slate-200 {
+    color: var(--color-slate-200);
+  }
+  .text-slate-200\/95 {
+    color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-slate-200) 95%, transparent);
+    }
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-950 {
+    color: var(--color-slate-950);
+  }
+  .text-transparent {
+    color: transparent;
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .filter {
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
+  .backdrop-blur-\[2px\] {
+    --tw-backdrop-blur: blur(2px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-150 {
+    --tw-duration: 150ms;
+    transition-duration: 150ms;
+  }
+  .duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+  @media (hover: hover) {
+    .hover\:bg-amber-400:hover {
+      background-color: var(--color-amber-400);
+    }
+    .hover\:text-white:hover {
+      color: var(--color-white);
+    }
+  }
+  @media (width >= 40rem) {
+    .sm\:w-16 {
+      width: calc(var(--spacing) * 16);
+    }
+    .sm\:px-4 {
+      padding-inline: calc(var(--spacing) * 4);
+    }
+    .sm\:text-4xl {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+    .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+    }
+  }
+}
 
+        /* Oyuna özel stiller */
+        @layer components {
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -29,10 +1155,9 @@
 
         #gameCanvas {
             display: block;
-            width: 100vw;
-            height: 100vh;
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
             z-index: 1;
         }
 
@@ -107,6 +1232,15 @@
             background: rgba(148, 163, 184, 0.35);
             border-radius: 9999px;
         }
+        .modal-scroll { touch-action: pan-y; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+        button:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 2px; }
+        .power-chip { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 700;
+            background: rgba(8, 13, 28, 0.82); border: 1px solid rgba(148, 163, 184, 0.35); color: #f1f5f9; }
+        .combo-chip { border-color: rgba(251, 191, 36, 0.7); color: #fde68a; }
+        .notify { animation: notifyIn 0.25s ease-out; }
+        @keyframes notifyIn { from { opacity: 0; transform: translateY(-8px); } }
+        @media (prefers-reduced-motion: reduce) { .notify { animation: none; } }
+        }
     </style>
 </head>
 <body>
@@ -124,7 +1258,7 @@
                         <span id="hudStageName" class="text-[11.5px] font-bold text-amber-100 truncate">Kozmik Toz</span>
                         <span id="evoToastTitle" class="hidden"></span>
                     </div>
-                    <span id="hudStageBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/25 shrink-0">1/260</span>
+                    <span id="hudStageBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/25 shrink-0">1</span>
                 </div>
                 <div id="evoToastFact" class="text-[10.5px] text-slate-200/95 leading-snug mt-0.5"></div>
             </div>
@@ -148,6 +1282,7 @@
                         <button id="zoomInBtn" type="button" class="hud-chip-btn" title="Yakınlaştır">+</button>
                         <button id="guideBtn" type="button" class="hud-chip-btn" title="Evrim & Hikaye Rehberi">📖</button>
                         <button id="soundBtn" type="button" class="hud-chip-btn" title="Ses Aç/Kapat">🔊</button>
+                        <button id="pauseBtn" type="button" class="hud-chip-btn" title="Duraklat">⏸</button>
                     </div>
                 </div>
 
@@ -161,6 +1296,11 @@
                 <div id="bhWarning" class="hidden glass-panel rounded-full px-3 py-0.5 text-[10px] font-bold text-sky-200 border border-sky-400/45 bg-indigo-950/80">
                     ⏳ ZAMAN BÜKÜLMESİ x1.0
                 </div>
+
+                <!-- Aktif güçlendirmeler ve kombo -->
+                <div id="powerRow" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+                <!-- Olay / başarım bildirimi -->
+                <div id="notifyBox" class="hidden notify glass-panel rounded-2xl px-3 py-1.5 text-xs font-bold text-amber-200 text-center max-w-[360px]"></div>
 
                 <!-- Oyunu Dondurmayan İnce Hikaye Şeridi -->
                 <div id="storyBanner" class="hidden glass-panel pointer-events-auto rounded-2xl px-3 py-2 max-w-[360px] w-[92%] border border-indigo-400/30">
@@ -198,7 +1338,7 @@
     <div id="startOverlay" class="fixed inset-0 z-20 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-[2px]">
         <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border border-indigo-400/25">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-semibold mb-3">
-                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v11.0 • 260+ AŞAMA
+                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v12.0 • <span id="menuStageCount">264</span> AŞAMA
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-200 bg-clip-text text-transparent">
                 KOZMİK EVRİM
@@ -225,7 +1365,9 @@
                 </div>
             </div>
 
-            <button id="startBtn" type="button" class="btn-cosmic w-full mt-5 py-3.5 rounded-2xl text-white font-bold text-sm tracking-wide cursor-pointer">
+            <div id="menuRecord" class="hidden text-xs text-amber-200 font-semibold mt-4"></div>
+            <button id="continueBtn" type="button" class="hidden btn-cosmic w-full mt-4 py-3.5 rounded-2xl text-white font-bold text-sm tracking-wide cursor-pointer"></button>
+            <button id="startBtn" type="button" class="btn-cosmic w-full mt-3 py-3.5 rounded-2xl text-white font-bold text-sm tracking-wide cursor-pointer">
                 HİKAYE MODUNA BAŞLA
             </button>
             <div class="flex items-center justify-center gap-3 mt-3">
@@ -248,7 +1390,7 @@
                     <p class="text-[11px] text-slate-400">Kozmik Puan (KP) ile özelliklerini güçlendir</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 text-xs font-bold">
+                    <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/35 text-amber-300 text-xs font-bold shrink-0 whitespace-nowrap">
                         KP: <span id="coreKP">0</span>
                     </span>
                     <button id="closeCoreBtn" type="button" class="hud-chip-btn">✕</button>
@@ -280,10 +1422,19 @@
                     <p>• <strong>Kalıntı Çarpışmaları:</strong> Kırmızı kenar yansıması ve sismik ses, arkada toplanabilir kalıntı bırakan gezegen çarpışmasının yönünü gösterir.</p>
                     <p>• <strong>Yoğunluk & Kütle Farkı:</strong> Küçük ama aşırı yoğun cisimler (metal çekirdekler, pulsarlar) büyük gaz devlerinden daha güçlüdür; yaklaşınca ince kırmızı uyarı halkasıyla belli olurlar.</p>
                     <p>• <strong>Kara Delikler & Görelilik:</strong> Yaklaştıkça dış evrende zaman hızlanır ve gelgit kuvveti seni parça parça çeker. Kara delikler birbirini yiyebilir.</p>
+                    <p>• <strong>Güçlendirmeler:</strong> 🛡️ Kalkan hasarı engeller, 🧲 Mıknatıs uzaktan çeker, ✨ Çift Hasat kütle ve KP'yi ikiye katlar, ❄️ Donma evreni yavaşlatır.</p>
+                    <p>• <strong>Kombo:</strong> Ara vermeden yuttukça KP çarpanın 3 kata kadar çıkar.</p>
+                    <p>• <strong>Uydu Kalkanı:</strong> Uyduların düşman plazmasını senin yerine karşılar, ama bu sırada yok olur.</p>
+                    <p>• <strong>Filo Amiralleri:</strong> 60, 120, 180 ve 240. aşamalarda gelirler. Yalnızca ⚡ İtki ile çarparak veya 🌀 Dalga ile hasar alırlar.</p>
+                    <p>• <strong>Klavye:</strong> WASD / oklar, Boşluk veya Shift itki, E dalga, C çekirdek, M ses, P veya Esc duraklat, fare tekerleği yakınlaştırma.</p>
                     <p>• <strong>Uzay Gemileri:</strong> Büyüdükçe daha devasa filolar gelir. ⚡ İtki veya 🌀 Dalga ile saldırıp kalkanlarını kır.</p>
                 </div>
                 <div class="bg-slate-900/75 rounded-2xl p-3 border border-slate-700/50">
-                    <div id="guideStagesTitle" class="font-bold text-sky-300 mb-1.5">260 Aşamalık Evrim Yolu</div>
+                    <div id="guideAchTitle" class="font-bold text-amber-300 mb-1.5">🏆 Başarımlar</div>
+                    <div id="guideAchList" class="space-y-1.5 text-[11px]"></div>
+                </div>
+                <div class="bg-slate-900/75 rounded-2xl p-3 border border-slate-700/50">
+                    <div id="guideStagesTitle" class="font-bold text-sky-300 mb-1.5">Evrim Yolu</div>
                     <div id="guideStagesList" class="grid grid-cols-2 gap-1 text-[10.5px]"></div>
                 </div>
             </div>
@@ -306,9 +1457,23 @@
                     <div id="goKP" class="font-bold text-amber-300 mt-0.5">0</div>
                 </div>
             </div>
-            <button id="restartBtn" type="button" class="btn-cosmic w-full mt-5 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer">
+            <div id="goRecord" class="text-xs text-sky-200 mt-3"></div>
+            <button id="reviveBtn" type="button" class="btn-cosmic w-full mt-4 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer">
+                🛡️ İKİNCİ ŞANS (kütlenin %15'i gider)
+            </button>
+            <button id="restartBtn" type="button" class="w-full mt-3 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer bg-slate-800/70 border border-slate-700/60">
                 YENİDEN BAŞLA
             </button>
+        </div>
+    </div>
+
+    <!-- Duraklatma Penceresi -->
+    <div id="pauseModal" class="hidden fixed inset-0 z-30 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm">
+        <div class="glass-panel rounded-3xl p-6 max-w-sm w-full text-center border border-sky-400/30">
+            <h2 class="text-xl font-extrabold text-white">Duraklatıldı</h2>
+            <p id="pauseInfo" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+            <button id="resumeBtn" type="button" class="btn-cosmic w-full mt-5 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer">DEVAM ET</button>
+            <button id="toMenuBtn" type="button" class="w-full mt-3 py-3 rounded-2xl text-white font-bold text-sm cursor-pointer bg-slate-800/70 border border-slate-700/60">Kaydet ve ana menüye dön</button>
         </div>
     </div>
 
@@ -331,6 +1496,9 @@
             DPR = Math.min(2, window.devicePixelRatio || 1);
             canvas.width = Math.floor(W * DPR);
             canvas.height = Math.floor(H * DPR);
+            // 100vh mobil Safari'de innerHeight'tan büyük olabilir; görüntü esnemesin diye boyut sabitlenir
+            canvas.style.width = W + 'px';
+            canvas.style.height = H + 'px';
             ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
         }
         window.addEventListener('resize', resizeCanvas);
@@ -383,6 +1551,29 @@
         const gameOverReason = document.getElementById('gameOverReason');
         const goStage = document.getElementById('goStage');
         const goKP = document.getElementById('goKP');
+        const goRecord = document.getElementById('goRecord');
+        const reviveBtn = document.getElementById('reviveBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const menuRecord = document.getElementById('menuRecord');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const pauseModal = document.getElementById('pauseModal');
+        const pauseInfo = document.getElementById('pauseInfo');
+        const resumeBtn = document.getElementById('resumeBtn');
+        const toMenuBtn = document.getElementById('toMenuBtn');
+        const powerRow = document.getElementById('powerRow');
+        const notifyBox = document.getElementById('notifyBox');
+        const guideAchTitle = document.getElementById('guideAchTitle');
+        const guideAchList = document.getElementById('guideAchList');
+
+        const REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        function setText(el, v) {
+            const t = String(v);
+            if (el.textContent !== t) el.textContent = t;
+        }
+        function buzz(ms) {
+            try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) {}
+        }
 
         // =====================================================================
         // 2. DENGELİ VE YUMUŞAK SİNEMATİK SES MOTORU
@@ -412,7 +1603,7 @@
                         this.comp = comp;
 
                         // Yumuşak kahverengi/pembe gürültü tamponu
-                        const len = this.ctx.sampleRate * 1.4;
+                        const len = Math.floor(this.ctx.sampleRate * 1.4);
                         const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
                         const ch = buf.getChannelData(0);
                         let last = 0;
@@ -422,20 +1613,53 @@
                             ch[i] = last * 2.6;
                         }
                         this.noiseBuf = buf;
+                        this.startAmbient();
                     }
-                    if (this.ctx.state === 'suspended') {
+                    if (this.ctx.state !== 'running') {
                         this.ctx.resume();
                     }
                 } catch (_) {}
             },
 
+            // Çok kısık, yavaş nefes alan uzay ambiyansı
+            startAmbient() {
+                const g = this.ctx.createGain();
+                g.gain.value = 0.035;
+                const lp = this.ctx.createBiquadFilter();
+                lp.type = 'lowpass';
+                lp.frequency.value = 420;
+                g.connect(lp);
+                lp.connect(this.comp);
+                [65.41, 98.0, 130.81, 164.81].forEach((f, i) => {
+                    const o = this.ctx.createOscillator();
+                    const og = this.ctx.createGain();
+                    const lfo = this.ctx.createOscillator();
+                    const lg = this.ctx.createGain();
+                    o.type = i < 2 ? 'sine' : 'triangle';
+                    o.frequency.value = f;
+                    o.detune.value = (i - 1.5) * 5;
+                    og.gain.value = 0.5;
+                    lfo.frequency.value = 0.035 + i * 0.017;
+                    lg.gain.value = 0.45;
+                    lfo.connect(lg);
+                    lg.connect(og.gain);
+                    o.connect(og);
+                    og.connect(g);
+                    o.start();
+                    lfo.start();
+                });
+            },
+
             toggle() {
                 this.enabled = !this.enabled;
+                this.init();
                 if (this.master && this.ctx) {
                     this.master.gain.setTargetAtTime(this.enabled ? 0.42 : 0, this.ctx.currentTime, 0.04);
                 }
                 soundBtn.textContent = this.enabled ? '🔊' : '🔇';
                 menuSoundBtn.textContent = this.enabled ? '🔊 Ses: Açık' : '🔇 Ses: Kapalı';
+                meta.sound = this.enabled;
+                saveMeta();
             },
 
             playCrunch(ratio) {
@@ -576,7 +1800,7 @@
         };
 
         // =====================================================================
-        // 3. 260 AŞAMALIK GERÇEK KEŞFEDİLMİŞ & FANTASTİK KOZMİK EVRİM TABLOSU
+        // 3. 264 AŞAMALIK GERÇEK KEŞFEDİLMİŞ & FANTASTİK KOZMİK EVRİM TABLOSU
         // =====================================================================
         // Biçim: [Ad, Tip, Renk1, Renk2, Renk3, Opsiyonlar]
         const STAGE_RAW = [
@@ -870,10 +2094,15 @@
             c2: row[3],
             c3: row[4],
             ...(row[5] || {}),
-            // 260 aşama boyunca hızlı ve akıcı büyüme eğrisi
-            reqMass: i === 0 ? 0 : Math.round(7 * Math.pow(1.062, i)),
-            radius: Math.round(12 * Math.pow(1.0185, i))
+            reqMass: 0,
+            radius: 12 * Math.pow(1.0185, i)
         }));
+
+        // Kütle eğrisi: her aşama en az 4 birim ister, böylece ilk 40 aşama tek lokmada atlanmaz
+        for (let i = 1; i < STAGES.length; i++) {
+            const step = Math.max(4, 7 * Math.pow(1.062, i - 1) * 0.062);
+            STAGES[i].reqMass = STAGES[i - 1].reqMass + step;
+        }
 
         const FIRST_BH_INDEX = Math.max(0, STAGES.findIndex(s => s.type === 'blackhole'));
 
@@ -894,7 +2123,7 @@
             if (idx < STAGES.length) return STAGES[Math.max(0, idx)];
             const extra = idx - STAGES.length + 1;
             return {
-                name: `Kozmik Tekillik ${extra + 1}`,
+                name: `Kozmik Tekillik ${extra}`,
                 type: 'blackhole',
                 c1: '#000000',
                 c2: extra % 2 === 0 ? '#a855f7' : '#38bdf8',
@@ -904,7 +2133,7 @@
             };
         }
 
-        // Kısa, öğretici astronomi bilgileri (260+ aşama için)
+        // Kısa, öğretici astronomi bilgileri (tüm aşamalar için)
         const STAGE_FACTS = {
             "Kozmik Toz": "Yıldızların ve gezegenlerin yapı taşı olan mikroskobik silikat ve karbon tanecikleri.",
             "Silikat Çakılı": "Genç yıldız disklerinde statik elektrikle birleşen ilk kayalık kümelenmeler.",
@@ -924,7 +2153,7 @@
             "Apophis 99942": "2029 yılında Dünya'ya uydulardan bile daha yakın geçecek olan asteroit.",
             "Arrokoth (Ultima Thule)": "New Horizons'ın ziyaret ettiği, Kuiper Kuşağı'ndaki kardan adam şekilli cisim.",
             "Psyche 16 (Metal)": "Büyük ölçüde demir ve nikelden oluşan, dev bir metalik asteroit çekirdeği.",
-            "Vesta 4": "Asteroit kuşağının en parlak ikinci cismi; dev bir çarpma kraterine sahip.",
+            "Vesta 4": "Asteroit kuşağının en parlak ve en ağır ikinci cismi; dev bir çarpma kraterine sahip.",
             "Phobos": "Mars'ın en yakın uydusu; her yüzyılda gezegene yaklaşık 2 metre daha yaklaşıyor.",
             "Mimas (Ölüm Yıldızı)": "Dev Herschel krateri nedeniyle Yıldız Savaşları'ndaki Ölüm Yıldızı'na benzeyen uydu.",
             "Enceladus": "Güney kutbundan uzaya dev su buharı gayzerleri püskürten buzlu Satürn uydusu.",
@@ -1002,6 +2231,8 @@
             if (STAGE_FACTS[st.name]) return STAGE_FACTS[st.name];
 
             const n = st.name;
+            // Yıldız adları (ör. "Tau Ceti", "TRAPPIST-1 Yıldızı") ötegezegen metnine düşmesin
+            if (st.type === 'star') return "Çekirdeğindeki nükleer füzyonla çevresine muazzam ışık ve ısı yayan dev plazma küresi.";
             if (n.indexOf("TRAPPIST-1") === 0) return "40 ışık yılı uzaktaki kızıl cüce TRAPPIST-1'in etrafında dönen Dünya boyutlu ötegezegen.";
             if (n.indexOf("Kepler-") === 0) return "NASA'nın Kepler Uzay Teleskobu tarafından geçiş yöntemiyle keşfedilen ötegezegen.";
             if (n.indexOf("TOI-") === 0) return "TESS Uzay Teleskobu'nun yakın yıldızlar etrafında tespit ettiği yeni nesil ötegezegen.";
@@ -1071,6 +2302,12 @@
                 return playerIsBH && bPower <= pPower * 0.96;
             }
             return bPower <= pPower * 0.94;
+        }
+
+        // Tüm hızlar oyuncu boyutuyla birlikte büyür; ekrandaki hız son aşamalarda da sabit kalır
+        function worldScale() {
+            const r = game.player ? game.player.visualRadius : 14;
+            return Math.pow(Math.max(10, r) / 14, 0.94);
         }
 
         // =====================================================================
@@ -1156,9 +2393,57 @@
             { key: 'gravity', icon: '🧲', name: 'Kütleçekim Alanı', desc: 'Yakındaki küçük cisimleri ve kalıntıları daha güçlü çeker.', baseCost: 18, max: 6 },
             { key: 'armor', icon: '🛡️', name: 'Kabuk Direnci', desc: 'Çarpışmalarda ve kara delik gelgitinde kütle kaybını azaltır.', baseCost: 22, max: 5 },
             { key: 'boost', icon: '⚡', name: 'İyon İtkisi', desc: 'İtki hızını ve enerji dolum hızını artırır.', baseCost: 20, max: 6 },
-            { key: 'moons', icon: '🌙', name: 'Yörünge Uyduları', desc: 'Maksimum doğal uydu sayını ve dönüş hızını artırır.', baseCost: 26, max: 5 },
-            { key: 'pulse', icon: '🌀', name: 'Kütleçekim Dalgası', desc: 'Dalga menzilini artırır ve bekleme süresini kısaltır.', baseCost: 24, max: 5 }
+            { key: 'moons', icon: '🌙', name: 'Yörünge Uyduları', desc: 'Uydu sınırını ve kazanma hızını artırır. Her uydu bir plazma atışını karşılar.', baseCost: 26, max: 5 },
+            { key: 'pulse', icon: '🌀', name: 'Kütleçekim Dalgası', desc: 'Dalga menzilini artırır ve bekleme süresini kısaltır.', baseCost: 24, max: 5 },
+            { key: 'harvest', icon: '🌾', name: 'Madde Verimi', desc: 'Yuttuğun her cisimden seviye başına %7 fazla kütle kazandırır.', baseCost: 30, max: 6 }
         ];
+
+        // Geçici güçlendirmeler
+        const POWER_DEFS = {
+            shield: { icon: '🛡️', name: 'Kalkan', dur: 8, color: '#38bdf8' },
+            magnet: { icon: '🧲', name: 'Mıknatıs', dur: 10, color: '#f87171' },
+            double: { icon: '✨', name: 'Çift Hasat', dur: 12, color: '#fbbf24' },
+            freeze: { icon: '❄️', name: 'Donma', dur: 7, color: '#a5f3fc' }
+        };
+        const POWER_KEYS = Object.keys(POWER_DEFS);
+
+        const BOSSES = [
+            { stage: 59, name: 'Demir Avcı', hp: 8, kp: 120 },
+            { stage: 119, name: 'Bulutsu Kraliçesi', hp: 12, kp: 220 },
+            { stage: 179, name: 'Yıldız Yiyen', hp: 16, kp: 340 },
+            { stage: 239, name: 'Ufkun Bekçisi', hp: 22, kp: 500 }
+        ];
+
+        const ACHIEVEMENTS = [
+            { id: 'eat100', name: 'Obur Gezegen', desc: '100 cisim yut', check: () => game.stats.eaten >= 100 },
+            { id: 'combo20', name: 'Zincirleme Reaksiyon', desc: '20 kombo yap', check: () => game.stats.maxCombo >= 20 },
+            { id: 'ships10', name: 'Filo Avcısı', desc: '10 uzay aracı imha et', check: () => game.stats.shipsDestroyed >= 10 },
+            { id: 'golden', name: 'Altın Kuyruk', desc: 'Altın kuyrukluyıldızı yakala', check: () => game.stats.golden >= 1 },
+            { id: 'worm3', name: 'Uzay Gezgini', desc: '3 solucan deliğinden geç', check: () => game.stats.wormholes >= 3 },
+            { id: 'escape', name: 'Ufuktan Dönüş', desc: 'Gelgit parçalanmasından sağ kurtul', check: () => game.stats.escapes >= 1 },
+            { id: 'boss1', name: 'Amiral Düştü', desc: 'İlk filo amiralini yen', check: () => game.stats.bosses >= 1 },
+            { id: 'boss4', name: 'Galaksinin Hakimi', desc: 'Dört amirali de yen', check: () => game.stats.bosses >= 4 },
+            { id: 'core', name: 'Kusursuz Çekirdek', desc: 'Bir geliştirmeyi sonuna kadar aç', check: () => UPGRADE_DEFS.some(u => game.upgrades[u.key] >= u.max) },
+            { id: 'earth', name: 'Mavi Yuva', desc: 'Dünya aşamasına ulaş', check: () => game.player.stage >= IDX_EARTH },
+            { id: 'sun', name: 'Ateşleme', desc: 'Güneş aşamasına ulaş', check: () => game.player.stage >= IDX_SUN },
+            { id: 'bh', name: 'Tekillik', desc: 'Kara deliğe evril', check: () => game.player.stage >= FIRST_BH_INDEX }
+        ];
+
+        // Kalıcı kayıt (depolama kapalıysa oyun kayıtsız çalışır)
+        const SAVE_KEY = 'kozmikEvrim.save.v1';
+        const META_KEY = 'kozmikEvrim.meta.v1';
+        function readStore(key) {
+            try { return JSON.parse(localStorage.getItem(key)); } catch (_) { return null; }
+        }
+        function writeStore(key, val) {
+            try {
+                if (val === null) localStorage.removeItem(key);
+                else localStorage.setItem(key, JSON.stringify(val));
+            } catch (_) {}
+        }
+        const meta = Object.assign({ bestStage: 0, bestKP: 0, ach: {}, sound: true }, readStore(META_KEY) || {});
+        if (!meta.ach || typeof meta.ach !== 'object') meta.ach = {};
+        function saveMeta() { writeStore(META_KEY, meta); }
 
         // =====================================================================
         // 6. YARDIMCI FONKSİYONLAR & 3D PROSEDÜREL GEZEGEN DOKUSU
@@ -1254,7 +2539,13 @@
 
         function buildPlanetTexture(stageIdx, seedKey) {
             const key = `${stageIdx}_${seedKey}`;
-            if (textureCache.has(key)) return textureCache.get(key);
+            const hit = textureCache.get(key);
+            if (hit) {
+                // En son kullanılanı sona taşı (LRU)
+                textureCache.delete(key);
+                textureCache.set(key, hit);
+                return hit;
+            }
             if (texturesBuiltThisFrame >= 2) return null;
             texturesBuiltThisFrame++;
 
@@ -1316,7 +2607,7 @@
                         }
                     } else if (st.special === 'hd189733b') {
                         const warp = fbmPeriodic(u, v, 5, 3, seed + 17) * 0.12;
-                        const streak = Math.sin((v * 14 + u * 2.5 + warp * 8) * Math.PI) * 0.5 + 0.5;
+                        const streak = Math.sin((v * 14 + u * 2 + warp * 8) * Math.PI) * 0.5 + 0.5;
                         const base = lerpColor([23, 37, 84], [37, 99, 235], 0.35 + streak * 0.65);
                         col = streak > 0.82 ? lerpColor(base, [224, 242, 254], (streak - 0.82) / 0.18) : base;
                     } else if (st.type === 'ocean') {
@@ -1374,7 +2665,7 @@
                         }
                     } else if (st.type === 'ice') {
                         const n = fbmPeriodic(u, v, 5, 3, seed);
-                        const crackN = fbmPeriodic(u * 1.2, v * 1.2, 6, 3, seed + 89);
+                        const crackN = fbmPeriodic(u, v * 1.2, 7, 3, seed + 89);
                         const crack = 1 - Math.abs(crackN * 2 - 1);
                         col = lerpColor(rgb2, rgb3, 0.35 + n * 0.65);
                         if (crack > 0.91) {
@@ -1591,6 +2882,7 @@
 
             const result = { surface: surf, clouds, night };
             textureCache.set(key, result);
+            if (textureCache.size > 140) textureCache.delete(textureCache.keys().next().value);
             return result;
         }
 
@@ -1679,14 +2971,14 @@
                 const u = rand() * S;
                 const offset = (rand() - 0.5) * 230;
                 const cx = u;
-                const cy = (u * 0.62 + 260 + offset) % S;
+                const cy = (u + 260 + offset + S) % S;
                 const rad = 75 + rand() * 135;
+                const tint = rand();
                 for (const ox of [0, -S, S]) {
                     for (const oy of [0, -S, S]) {
                         const x = cx + ox, y = cy + oy;
                         if (x < -rad || x > S + rad || y < -rad || y > S + rad) continue;
                         const mg = tctx.createRadialGradient(x, y, 4, x, y, rad);
-                        const tint = rand();
                         if (tint < 0.45) {
                             mg.addColorStop(0, 'rgba(42, 58, 96, 0.065)');
                         } else if (tint < 0.78) {
@@ -1739,7 +3031,7 @@
             for (let i = 0; i < 28; i++) {
                 const u = rand() * S;
                 const cx = u;
-                const cy = (u * 0.62 + 260 + (rand() - 0.5) * 90) % S;
+                const cy = (u + 260 + (rand() - 0.5) * 90 + S) % S;
                 const rad = 36 + rand() * 72;
                 for (const ox of [0, -S, S]) {
                     for (const oy of [0, -S, S]) {
@@ -1761,7 +3053,7 @@
                 const inBand = rand() < 0.58;
                 const x = rand() * S;
                 const y = inBand
-                    ? (((x * 0.62 + 260 + (rand() + rand() - 1) * 165) % S) + S) % S
+                    ? (((x + 260 + (rand() + rand() - 1) * 165) % S) + S) % S
                     : rand() * S;
                 const r = 0.35 + Math.pow(rand(), 2.8) * 0.9;
                 tctx.fillStyle = STAR_SPECTRUM[Math.floor(rand() * STAR_SPECTRUM.length)];
@@ -1815,6 +3107,13 @@
         // =====================================================================
         // 8. OYUN DURUMU VE VARLIK DİZİLERİ
         // =====================================================================
+        function newUpgrades() {
+            return { gravity: 0, armor: 0, boost: 0, moons: 0, pulse: 0, harvest: 0 };
+        }
+        function newStats() {
+            return { debrisCollected: 0, upgradesBought: 0, shipsDestroyed: 0, eaten: 0, maxCombo: 0, bosses: 0, wormholes: 0, golden: 0, escapes: 0 };
+        }
+
         const game = {
             state: 'menu',
             time: 0,
@@ -1829,8 +3128,14 @@
             storyIdx: 0,
             storyTimer: 0,
             evoToastTimer: 0,
-            upgrades: { gravity: 0, armor: 0, boost: 0, moons: 0, pulse: 0 },
-            stats: { debrisCollected: 0, upgradesBought: 0, shipsDestroyed: 0 },
+            upgrades: newUpgrades(),
+            stats: newStats(),
+            powers: { shield: 0, magnet: 0, double: 0, freeze: 0 },
+            combo: 0,
+            comboTimer: 0,
+            bossIdx: 0,
+            reviveUsed: false,
+            wasTorn: 0,
             camera: { x: 0, y: 0, zoom: 1.0 },
             player: null
         };
@@ -1847,6 +3152,17 @@
         let shipSpawnTimer = 9;
         let wormholeSpawnTimer = 26;
         let moonAccumTimer = 0;
+        let powerups = [];
+        let floatTexts = [];
+        let powerSpawnTimer = 12;
+        let eventTimer = 45;
+        let showerLeft = 0;
+        let showerTimer = 0;
+        let showerAngle = 0;
+        let slowTick = 0;
+        let saveTimer = 0;
+        const notifyQueue = [];
+        let notifyTimer = 0;
 
         const input = {
             keys: {},
@@ -1859,6 +3175,7 @@
             dirX: 0,
             dirY: 0,
             boostHeld: false,
+            boostId: null,
             tapStartTime: 0,
             tapStartX: 0,
             tapStartY: 0
@@ -1878,7 +3195,7 @@
             const p = game.player;
             if (!p) return 1.0;
             const targetScreenR = Math.min(W, H) * 0.062;
-            return Math.max(0.06, Math.min(2.6, targetScreenR / Math.max(8, p.visualRadius)));
+            return Math.max(0.0005, Math.min(2.6, targetScreenR / Math.max(8, p.visualRadius)));
         }
 
         function initPlayer() {
@@ -1897,6 +3214,8 @@
                 trail: [],
                 moons: [],
                 boostEnergy: 100,
+                boostLocked: false,
+                hitCd: 0,
                 pulseCd: 0,
                 inBlackHolePull: false,
                 morphTimer: 0,
@@ -1910,7 +3229,7 @@
             game.camera.zoom = computeBaseZoom();
         }
 
-        function resetGame() {
+        function resetGame(save) {
             game.time = 0;
             game.bgOffsetX = 0;
             game.bgOffsetY = 0;
@@ -1923,8 +3242,24 @@
             game.storyIdx = 0;
             game.storyTimer = 0;
             game.evoToastTimer = 0;
-            game.upgrades = { gravity: 0, armor: 0, boost: 0, moons: 0, pulse: 0 };
-            game.stats = { debrisCollected: 0, upgradesBought: 0, shipsDestroyed: 0 };
+            game.upgrades = newUpgrades();
+            game.stats = newStats();
+            game.powers = { shield: 0, magnet: 0, double: 0, freeze: 0 };
+            game.combo = 0;
+            game.comboTimer = 0;
+            game.bossIdx = 0;
+            game.reviveUsed = false;
+            game.wasTorn = 0;
+            powerups = [];
+            floatTexts = [];
+            powerSpawnTimer = 12;
+            eventTimer = 45;
+            showerLeft = 0;
+            saveTimer = 0;
+            notifyQueue.length = 0;
+            notifyTimer = 0;
+            notifyBox.classList.add('hidden');
+            clearInput();
 
             bodies = [];
             debris = [];
@@ -1940,6 +3275,7 @@
             moonAccumTimer = 0;
 
             initPlayer();
+            if (save) applySave(save);
 
             for (let i = 0; i < 82; i++) {
                 spawnBody(true);
@@ -1947,7 +3283,126 @@
 
             updateHUD();
             refreshPlanetInfoBar();
-            showStoryChapter(0);
+            if (game.storyIdx < STORY_CHAPTERS.length) showStoryChapter(game.storyIdx);
+            else storyBanner.classList.add('hidden');
+        }
+
+        // Kayıt: aşama, kütle, KP, geliştirmeler ve görev ilerlemesi
+        function saveRun() {
+            const p = game.player;
+            if (!p || (game.state !== 'playing' && game.state !== 'paused')) return;
+            writeStore(SAVE_KEY, {
+                stage: p.stage, mass: p.mass, moons: p.moons.length, kp: game.kp, storyIdx: game.storyIdx,
+                upgrades: game.upgrades, stats: game.stats, bossIdx: game.bossIdx, reviveUsed: game.reviveUsed, time: game.time
+            });
+            updateRecords();
+        }
+
+        function loadSave() {
+            const d = readStore(SAVE_KEY);
+            return d && Number.isFinite(d.stage) && Number.isFinite(d.mass) && d.stage >= 0 && d.mass > 2 ? d : null;
+        }
+
+        function applySave(d) {
+            const p = game.player;
+            const num = (v) => (Number.isFinite(v) && v > 0 ? v : 0);
+            p.stage = Math.floor(num(d.stage));
+            p.mass = num(d.mass);
+            const st = getStage(p.stage);
+            p.radius = p.visualRadius = p.prevRadius = st.radius;
+            p.prevStage = p.stage;
+            p.poly = st.type === 'meteor' ? makeIrregularPoly(10) : null;
+            game.kp = num(d.kp);
+            game.storyIdx = Math.min(STORY_CHAPTERS.length, Math.floor(num(d.storyIdx)));
+            game.bossIdx = Math.min(BOSSES.length, Math.floor(num(d.bossIdx)));
+            game.reviveUsed = !!d.reviveUsed;
+            game.time = num(d.time);
+            UPGRADE_DEFS.forEach((u) => {
+                game.upgrades[u.key] = Math.min(u.max, Math.floor(num(d.upgrades && d.upgrades[u.key])));
+            });
+            Object.keys(game.stats).forEach((k) => { game.stats[k] = num(d.stats && d.stats[k]); });
+            for (let i = 0; i < Math.min(8, num(d.moons)); i++) addPlayerMoon();
+            game.camera.zoom = computeBaseZoom();
+        }
+
+        function updateRecords() {
+            const p = game.player;
+            if (!p) return false;
+            const better = p.stage > meta.bestStage;
+            if (better || game.kp > meta.bestKP) {
+                meta.bestStage = Math.max(meta.bestStage, p.stage);
+                meta.bestKP = Math.max(meta.bestKP, Math.floor(game.kp));
+                saveMeta();
+            }
+            return better;
+        }
+
+        function refreshMenu() {
+            const d = loadSave();
+            continueBtn.classList.toggle('hidden', !d);
+            if (d) continueBtn.textContent = `DEVAM ET • ${getStage(d.stage).name} (${d.stage + 1})`;
+            startBtn.textContent = d ? 'YENİ OYUN' : 'HİKAYE MODUNA BAŞLA';
+            menuRecord.classList.toggle('hidden', meta.bestStage < 1);
+            menuRecord.textContent = `🏆 Rekor: ${meta.bestStage + 1}. aşama, ${getStage(meta.bestStage).name}`;
+        }
+
+        function notify(text) {
+            if (notifyQueue.length < 4) notifyQueue.push(text);
+        }
+
+        function updateNotify(dt) {
+            if (notifyTimer > 0) {
+                notifyTimer -= dt;
+                if (notifyTimer <= 0) notifyBox.classList.add('hidden');
+            } else if (notifyQueue.length) {
+                notifyBox.textContent = notifyQueue.shift();
+                notifyBox.classList.remove('hidden');
+                notifyTimer = 2.8;
+            }
+        }
+
+        function checkAchievements() {
+            for (const a of ACHIEVEMENTS) {
+                if (meta.ach[a.id] || !a.check()) continue;
+                meta.ach[a.id] = 1;
+                game.kp += 25;
+                saveMeta();
+                notify(`🏆 Başarım: ${a.name} (+25 KP)`);
+                SoundEngine.playUpgrade();
+            }
+        }
+
+        function addFloat(x, y, text, color) {
+            if (floatTexts.length > 24) floatTexts.shift();
+            floatTexts.push({ x, y, text, color, life: 0.9 });
+        }
+
+        function addCombo() {
+            game.combo++;
+            game.comboTimer = 3.2;
+            if (game.combo > game.stats.maxCombo) game.stats.maxCombo = game.combo;
+        }
+        function comboMult() {
+            return Math.min(3, 1 + Math.floor(game.combo / 5) * 0.25);
+        }
+
+        let powerRowKey = '';
+        function updatePowerRow() {
+            const chips = [];
+            if (game.combo >= 5) chips.push(['combo-chip', `KOMBO ${game.combo} • x${comboMult()} KP`]);
+            for (const k of POWER_KEYS) {
+                if (game.powers[k] > 0) chips.push(['', `${POWER_DEFS[k].icon} ${Math.ceil(game.powers[k])}s`]);
+            }
+            const key = chips.join('|');
+            if (key === powerRowKey) return;
+            powerRowKey = key;
+            powerRow.textContent = '';
+            for (const [cls, txt] of chips) {
+                const el = document.createElement('div');
+                el.className = 'power-chip ' + cls;
+                el.textContent = txt;
+                powerRow.appendChild(el);
+            }
         }
 
         // =====================================================================
@@ -1956,7 +3411,7 @@
         function showStoryChapter(idx) {
             if (idx >= STORY_CHAPTERS.length) return;
             const ch = STORY_CHAPTERS[idx];
-            storyChapterTag.textContent = `BÖLÜM ${idx + 1}/10`;
+            storyChapterTag.textContent = `BÖLÜM ${idx + 1}/${STORY_CHAPTERS.length}`;
             storyTitle.textContent = ch.title;
             storyText.textContent = ch.text;
             storyObjective.textContent = `${ch.objective} (+${ch.rewardKP} KP)`;
@@ -1990,20 +3445,23 @@
             const st = getStage(p.stage);
             const nextSt = getStage(p.stage + 1);
             if (game.evoToastTimer <= 0) {
-                hudStageName.textContent = st.name;
-                hudStageBadge.textContent = p.stage < STAGES.length ? `${p.stage + 1}/${STAGES.length}` : `∞+${p.stage - STAGES.length + 1}`;
+                setText(hudStageName, st.name);
+                setText(hudStageBadge, p.stage < STAGES.length ? `${p.stage + 1}/${STAGES.length}` : `∞+${p.stage - STAGES.length + 1}`);
             }
 
             const prevReq = st.reqMass;
             const span = Math.max(1, nextSt.reqMass - prevReq);
-            const pct = Math.max(4, Math.min(100, ((p.mass - prevReq) / span) * 100));
-            hudProgressBar.style.width = pct.toFixed(1) + '%';
-            hudKP.textContent = Math.floor(game.kp);
-            hudMoons.textContent = p.moons.length;
+            const pct = Math.max(4, Math.min(100, ((p.mass - prevReq) / span) * 100)).toFixed(0) + '%';
+            if (hudProgressBar.style.width !== pct) hudProgressBar.style.width = pct;
+            setText(hudKP, Math.floor(game.kp));
+            setText(hudMoons, p.moons.length);
 
-            boostText.textContent = p.boostEnergy > 15 ? `${Math.round(p.boostEnergy)}%` : 'DOLUYOR';
-            pulseCdText.textContent = p.pulseCd > 0.1 ? `${p.pulseCd.toFixed(1)}s` : 'DALGA';
-            pulseBtn.style.opacity = p.pulseCd > 0.1 ? '0.55' : '1';
+            setText(boostText, p.boostLocked ? 'DOLUYOR' : `${Math.round(p.boostEnergy)}%`);
+            const cooling = p.pulseCd > 0.1;
+            setText(pulseCdText, cooling ? `${p.pulseCd.toFixed(1)}s` : 'DALGA');
+            const op = cooling ? '0.55' : '1';
+            if (pulseBtn.style.opacity !== op) pulseBtn.style.opacity = op;
+            updatePowerRow();
         }
 
         function renderUpgradeModal() {
@@ -2051,6 +3509,7 @@
         function openCoreModal() {
             if (game.state !== 'playing') return;
             game.state = 'paused';
+            clearInput();
             renderUpgradeModal();
             coreModal.classList.remove('hidden');
         }
@@ -2062,8 +3521,16 @@
 
         function openGuideModal() {
             if (game.state === 'playing') game.state = 'paused';
-            const ch = STORY_CHAPTERS[Math.min(game.storyIdx, STORY_CHAPTERS.length - 1)];
-            guideStoryInfo.innerHTML = `<strong>Bölüm ${Math.min(game.storyIdx + 1, 10)}: ${ch.title}</strong><br>${ch.text}<br><span class="text-amber-300 font-semibold">${ch.objective}</span>`;
+            clearInput();
+            if (game.storyIdx >= STORY_CHAPTERS.length) {
+                guideStoryInfo.innerHTML = '<strong>Hikaye tamamlandı!</strong><br>Sonsuz evrende serbestçe büyümeye devam edebilirsin.';
+            } else {
+                const ch = STORY_CHAPTERS[game.storyIdx];
+                guideStoryInfo.innerHTML = `<strong>Bölüm ${game.storyIdx + 1}: ${ch.title}</strong><br>${ch.text}<br><span class="text-amber-300 font-semibold">${ch.objective}</span>`;
+            }
+            guideAchTitle.textContent = `🏆 Başarımlar (${ACHIEVEMENTS.filter(a => meta.ach[a.id]).length}/${ACHIEVEMENTS.length})`;
+            guideAchList.innerHTML = ACHIEVEMENTS.map(a =>
+                `<div class="${meta.ach[a.id] ? 'text-amber-200' : 'text-slate-400'}">${meta.ach[a.id] ? '✅' : '🔒'} <strong>${a.name}:</strong> ${a.desc}</div>`).join('');
 
             if (!guideStagesList.hasChildNodes()) {
                 STAGES.forEach((st, idx) => {
@@ -2081,13 +3548,72 @@
             if (game.state === 'paused') game.state = 'playing';
         }
 
+        function openPauseModal() {
+            if (game.state !== 'playing') return;
+            game.state = 'paused';
+            clearInput();
+            saveRun();
+            const m = Math.floor(game.time / 60), sec = Math.floor(game.time % 60);
+            pauseInfo.textContent = `${getStage(game.player.stage).name} • ${game.stats.eaten} cisim yutuldu • en iyi kombo ${game.stats.maxCombo} • süre ${m}:${String(sec).padStart(2, '0')}`;
+            pauseModal.classList.remove('hidden');
+        }
+
+        function closePauseModal() {
+            pauseModal.classList.add('hidden');
+            if (game.state === 'paused') game.state = 'playing';
+        }
+
+        function goToMenu() {
+            saveRun();
+            pauseModal.classList.add('hidden');
+            hudLayer.classList.add('hidden');
+            startOverlay.classList.remove('hidden');
+            game.state = 'menu';
+            refreshMenu();
+        }
+
         function triggerGameOver(reason) {
+            if (game.state !== 'playing') return;
             game.state = 'gameover';
+            clearInput();
+            buzz(120);
+            const isRecord = updateRecords();
             gameOverReason.textContent = reason;
             goStage.textContent = getStage(game.player.stage).name;
             goKP.textContent = Math.floor(game.kp);
+            goRecord.textContent = isRecord ? '🏆 Yeni rekor!' : `Rekor: ${meta.bestStage + 1}. aşama, ${getStage(meta.bestStage).name}`;
+            reviveBtn.classList.toggle('hidden', game.reviveUsed);
+            if (game.reviveUsed) writeStore(SAVE_KEY, null);
             gameOverModal.classList.remove('hidden');
             bhWarningEl.classList.add('hidden');
+        }
+
+        // Tur başına bir kez: kütlenin %85'i ile temiz bir bölgede, kalkanla geri dön
+        function revivePlayer() {
+            const p = game.player;
+            if (game.state !== 'gameover' || game.reviveUsed) return;
+            game.reviveUsed = true;
+            p.mass = Math.max(6, p.mass * 0.85);
+            devolveIfNeeded();
+            p.vx = p.vy = 0;
+            p.trail.length = 0;
+            p.boostEnergy = 100;
+            p.boostLocked = false;
+            bodies = [];
+            ships = ships.filter(s => s.boss);
+            for (const s of ships) { s.x = p.x + p.visualRadius * 14; s.y = p.y; }
+            projectiles = [];
+            game.bhProximity = 0;
+            game.wasTorn = 0;
+            game.shake = 0;
+            game.powers.shield = 6;
+            for (let i = 0; i < 82; i++) spawnBody(true);
+            gameOverModal.classList.add('hidden');
+            game.state = 'playing';
+            refreshPlanetInfoBar();
+            updateHUD();
+            saveRun();
+            SoundEngine.playEvolution();
         }
 
         // =====================================================================
@@ -2098,7 +3624,8 @@
             if (!p) return;
             const baseZ = computeBaseZoom();
             const viewSpan = Math.hypot(W, H) / baseZ;
-            const minR = isInitial ? p.visualRadius * 4.5 : viewSpan * 0.62;
+            let minR = isInitial ? p.visualRadius * 4.5 : viewSpan * 0.62;
+            const playerIsBH = getStage(p.stage).type === 'blackhole';
             const maxR = isInitial ? viewSpan * 1.65 : viewSpan * 1.95;
 
             const speedMag = Math.hypot(p.vx, p.vy);
@@ -2111,11 +3638,18 @@
 
             let stageIdx;
             const roll = Math.random();
-            if (p.stage >= 3 && roll < 0.065) {
+            const bhChance = p.stage < 8 ? 0 : (playerIsBH ? 0.12 : (p.stage < 40 ? 0.035 : 0.06));
+            const isHazardBH = roll < bhChance;
+            const isPrey = !isHazardBH && roll < 0.76;
+            if (isHazardBH) {
                 stageIdx = FIRST_BH_INDEX + Math.floor(Math.random() * (STAGES.length - FIRST_BH_INDEX));
-            } else if (roll < 0.76) {
-                const delta = Math.floor(Math.random() * 5);
-                stageIdx = Math.max(0, p.stage - delta);
+            } else if (playerIsBH) {
+                // Kara delikken avlar: ara sıra küçük kara delikler, çoğunlukla dev yıldızlar
+                stageIdx = Math.random() < 0.22
+                    ? FIRST_BH_INDEX + Math.floor(Math.random() * (STAGES.length - FIRST_BH_INDEX))
+                    : FIRST_BH_INDEX - 1 - Math.floor(Math.random() * 45);
+            } else if (isPrey) {
+                stageIdx = Math.max(0, p.stage - Math.floor(Math.random() * 5));
             } else {
                 stageIdx = Math.min(FIRST_BH_INDEX - 1, p.stage + 1 + Math.floor(Math.random() * 6));
             }
@@ -2134,6 +3668,15 @@
                 } else if (density >= 1.8) {
                     rad *= 0.8;
                 }
+            }
+            if (isHazardBH) minR = Math.max(minR, p.visualRadius * 14);
+            if (playerIsBH && !isHazardBH) rad = p.visualRadius * (0.4 + Math.random() * 0.5);
+
+            // Av olarak seçilen cisim gerçekten yutulabilir olsun (yoğun türler oyuncuyu kilitlemesin)
+            if (isPrey || (playerIsBH && !isHazardBH)) {
+                const maxPow = getPlayerPower() * 0.9;
+                const pow = calcEffectivePower(rad, density);
+                if (pow > maxPow) rad *= (maxPow / pow) * (0.78 + Math.random() * 0.22);
             }
 
             let chosenX = 0, chosenY = 0, ok = false;
@@ -2162,8 +3705,10 @@
             if (!ok) return;
 
             const vAng = Math.random() * Math.PI * 2;
-            const spd = (8 + Math.random() * 24) * Math.pow(Math.max(10, p.visualRadius) / 14, 0.35);
-            const stageStepMass = Math.max(3, getStage(stageIdx + 1).reqMass - st.reqMass);
+            const spd = (8 + Math.random() * 24) * worldScale();
+            const massStage = playerIsBH ? p.stage : stageIdx;
+            const stageStepMass = Math.max(3, getStage(massStage + 1).reqMass - getStage(massStage).reqMass);
+            const massDensity = Math.max(0.8, Math.min(1.6, density));
 
             bodies.push({
                 x: chosenX, y: chosenY,
@@ -2172,7 +3717,7 @@
                 stage: stageIdx,
                 radius: rad,
                 density: density,
-                mass: isBH ? Math.max(180, stageStepMass * 3.5) : Math.max(2.4, stageStepMass * 0.42 * density),
+                mass: isBH ? stageStepMass * (playerIsBH ? 0.7 : 3.5) : Math.max(2.2, stageStepMass * 0.42 * massDensity),
                 rot: Math.random(),
                 rotSpeed: (0.02 + Math.random() * 0.04) * (Math.random() < 0.5 ? 1 : -1),
                 cloudRot: Math.random(),
@@ -2186,7 +3731,7 @@
 
         function spawnSpaceship() {
             const p = game.player;
-            if (!p || ships.length >= 4) return;
+            if (!p || ships.length >= 4 || ships.some(s => s.boss)) return;
             const baseZ = computeBaseZoom();
             const span = Math.hypot(W, H) / baseZ;
             const ang = Math.random() * Math.PI * 2;
@@ -2206,7 +3751,7 @@
             }
 
             const flyAng = ang + Math.PI + (Math.random() - 0.5) * 0.9;
-            const spd = (55 + Math.random() * 45) * Math.pow(Math.max(10, p.visualRadius) / 14, 0.42);
+            const spd = (55 + Math.random() * 45) * worldScale();
             ships.push({
                 x, y,
                 vx: Math.cos(flyAng) * spd,
@@ -2214,8 +3759,71 @@
                 angle: flyAng,
                 shipClass, size: Math.max(8, size),
                 hp, maxHp: hp, kpVal, aggressive,
-                fireCd: 1.8, hitFlash: 0, life: 28
+                fireCd: 1.8, hitFlash: 0, contactCd: 0, life: 28
             });
+        }
+
+        function spawnBoss() {
+            const p = game.player;
+            const def = BOSSES[game.bossIdx];
+            const span = Math.hypot(W, H) / computeBaseZoom();
+            const ang = Math.random() * Math.PI * 2;
+            ships.push({
+                x: p.x + Math.cos(ang) * span * 0.8, y: p.y + Math.sin(ang) * span * 0.8,
+                vx: 0, vy: 0, angle: ang + Math.PI,
+                shipClass: 'mothership', size: p.visualRadius * 1.7,
+                hp: def.hp, maxHp: def.hp, kpVal: def.kp, aggressive: true, boss: true, name: def.name,
+                fireCd: 3, hitFlash: 0, contactCd: 0, life: Infinity
+            });
+            notify(`⚠️ Filo Amirali: ${def.name}! İtki ile çarp veya dalga at`);
+            SoundEngine.playPlanetaryExplosion(0.8, 1);
+            buzz(80);
+        }
+
+        function spawnPowerup(x, y) {
+            const p = game.player;
+            if (powerups.length >= 3) return;
+            if (x === undefined) {
+                const ang = Math.random() * Math.PI * 2;
+                const dist = p.visualRadius * (12 + Math.random() * 10);
+                x = p.x + Math.cos(ang) * dist;
+                y = p.y + Math.sin(ang) * dist;
+            }
+            powerups.push({ x, y, kind: POWER_KEYS[Math.floor(Math.random() * POWER_KEYS.length)], rMult: 0.75, life: 24 });
+        }
+
+        // Ekran dışından gelen, kolay yutulan hızlı cisim (meteor yağmuru / altın kuyrukluyıldız)
+        function spawnRunner(ang, golden) {
+            const p = game.player;
+            const span = Math.hypot(W, H) / computeBaseZoom();
+            const side = (Math.random() - 0.5) * span * 0.9;
+            const stageIdx = golden ? IDX_HALLEY : Math.floor(Math.random() * 5);
+            const step = Math.max(4, getStage(p.stage + 1).reqMass - getStage(p.stage).reqMass);
+            const spd = (golden ? 150 : 170 + Math.random() * 60) * worldScale();
+            bodies.push({
+                x: p.x - Math.cos(ang) * span * 0.62 - Math.sin(ang) * side,
+                y: p.y - Math.sin(ang) * span * 0.62 + Math.cos(ang) * side,
+                vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+                stage: stageIdx, density: 1, golden: !!golden,
+                radius: p.visualRadius * (golden ? 0.5 : 0.2 + Math.random() * 0.16),
+                mass: step * (golden ? 1.4 : 0.2),
+                rot: Math.random(), rotSpeed: 0.3, cloudRot: 0, tilt: 0,
+                seedKey: Math.floor(Math.random() * 5), trail: [], tidalDebrisCd: 0,
+                poly: golden ? null : makeIrregularPoly(9)
+            });
+        }
+
+        function startRandomEvent() {
+            const ang = Math.random() * Math.PI * 2;
+            if (Math.random() < 0.55) {
+                showerLeft = 22;
+                showerTimer = 0;
+                showerAngle = ang;
+                notify('☄️ Meteor yağmuru! Topla ve komboyu büyüt');
+            } else {
+                spawnRunner(ang, true);
+                notify('🌟 Altın kuyrukluyıldız geçiyor, yakala!');
+            }
         }
 
         function spawnWormhole() {
@@ -2241,7 +3849,7 @@
         function spawnMicroImpact(x, y, color, rad) {
             for (let i = 0; i < 6; i++) {
                 const a = Math.random() * Math.PI * 2;
-                const s = (25 + Math.random() * 70) * Math.max(0.6, rad / 14);
+                const s = (25 + Math.random() * 70) * Math.max(0.6, rad / 7);
                 pushParticle({
                     x, y,
                     vx: Math.cos(a) * s, vy: Math.sin(a) * s,
@@ -2378,12 +3986,14 @@
             const p = game.player;
             const maxMoons = 2 + game.upgrades.moons;
             if (p.moons.length >= maxMoons) return;
+            let freeSlot = 0;
+            while (p.moons.some(m => m.slot === freeSlot)) freeSlot++;
             const mIdx = Math.max(10, Math.min(24, p.stage - 2));
             p.moons.push({
                 angle: Math.random() * Math.PI * 2,
-                distMult: 1.75 + p.moons.length * 0.42,
+                distMult: 1.75 + freeSlot * 0.42, slot: freeSlot,
                 rMult: 0.16 + Math.random() * 0.08,
-                speed: (0.75 + Math.random() * 0.45) * (1 + game.upgrades.moons * 0.12) * (Math.random() < 0.5 ? 1 : -1),
+                speed: (0.75 + Math.random() * 0.45) * (Math.random() < 0.5 ? 1 : -1),
                 stage: mIdx,
                 color: getStage(mIdx).c2
             });
@@ -2391,8 +4001,9 @@
 
         function absorbMass(gain, kpGain) {
             const p = game.player;
-            p.mass += gain;
-            game.kp += kpGain;
+            const dbl = game.powers.double > 0 ? 2 : 1;
+            p.mass += gain * dbl * (1 + game.upgrades.harvest * 0.07);
+            game.kp += Math.round(kpGain * dbl * comboMult());
 
             let evolved = false;
             const prevStage = p.stage;
@@ -2420,8 +4031,35 @@
                 game.evoToastTimer = 0;
                 refreshPlanetInfoBar();
                 checkStoryProgress();
+                saveTimer = 0;
             }
-            updateHUD();
+        }
+
+        // Kütle kaybında aşama geri düşerse biçim ve yarıçap da birlikte güncellenir
+        function devolveIfNeeded() {
+            const p = game.player;
+            const from = p.stage;
+            while (p.stage > 0 && p.mass < getStage(p.stage).reqMass * 0.94) p.stage--;
+            if (p.stage === from) return;
+            const st = getStage(p.stage);
+            p.radius = st.radius;
+            p.poly = st.type === 'meteor' ? (p.poly || makeIrregularPoly(10)) : null;
+            p.morphTimer = 0;
+            if (game.evoToastTimer <= 0) refreshPlanetInfoBar();
+        }
+
+        // Tek temas tek hasar verir: kalkan ve kısa dokunulmazlık süresi burada denetlenir
+        function damagePlayer(fraction, msg) {
+            const p = game.player;
+            if (p.hitCd > 0) return;
+            p.hitCd = 0.7;
+            if (game.powers.shield > 0) {
+                SoundEngine.playBounce();
+                return;
+            }
+            game.combo = 0;
+            buzz(35);
+            erodePlayerMass(fraction, msg);
         }
 
         function erodePlayerMass(fraction, fatalMsg) {
@@ -2436,14 +4074,7 @@
                 triggerGameOver(fatalMsg);
                 return;
             }
-            let devolved = false;
-            while (p.stage > 0 && p.mass < getStage(p.stage).reqMass * 0.85) {
-                p.stage--;
-                p.radius = getStage(p.stage).radius;
-                devolved = true;
-            }
-            if (devolved && game.evoToastTimer <= 0) refreshPlanetInfoBar();
-            updateHUD();
+            devolveIfNeeded();
         }
 
         function triggerGravityPulse() {
@@ -2463,7 +4094,7 @@
                 const dx = p.x - b.x, dy = p.y - b.y;
                 const d = Math.hypot(dx, dy) || 1;
                 if (d < pulseR) {
-                    const f = (1 - d / pulseR) * 190 * Math.pow(p.visualRadius / 14, 0.4);
+                    const f = (1 - d / pulseR) * 190 * worldScale();
                     if (canPlayerEat(b) && getStage(b.stage).type !== 'blackhole') {
                         b.vx += (dx / d) * f;
                         b.vy += (dy / d) * f;
@@ -2490,10 +4121,21 @@
             if (!s) return;
             game.kp += s.kpVal;
             game.stats.shipsDestroyed++;
-            spawnPersistentDebris(s.x, s.y, s.size, Math.min(9, game.player.stage), 4, s.size * 2.2);
+            spawnPersistentDebris(s.x, s.y, s.size, game.player.stage, 4, s.size * 2.2);
             spawnMicroImpact(s.x, s.y, '#38bdf8', s.size * 1.4);
             SoundEngine.playPlanetaryExplosion(0.65, 0.8);
             ships.splice(idx, 1);
+            addFloat(s.x, s.y, `+${s.kpVal} KP`, '#fde68a');
+            if (s.boss) {
+                game.bossIdx++;
+                game.stats.bosses++;
+                game.shake = 8;
+                spawnPlanetaryCollisionFX(s.x, s.y, s.size, game.player.stage, true);
+                spawnPersistentDebris(s.x, s.y, s.size, game.player.stage, 10, s.size * 2);
+                spawnPowerup(s.x, s.y);
+                notify(`🏆 ${s.name} yenildi! +${s.kpVal} KP`);
+                saveTimer = 0;
+            }
             checkStoryProgress();
             updateHUD();
         }
@@ -2508,6 +4150,24 @@
             if (game.shake > 0) game.shake = Math.max(0, game.shake - dt * 16);
             if (game.bhMergerCooldown > 0) game.bhMergerCooldown = Math.max(0, game.bhMergerCooldown - dt);
             if (p.pulseCd > 0) p.pulseCd = Math.max(0, p.pulseCd - dt);
+            if (p.hitCd > 0) p.hitCd -= dt;
+            for (const k of POWER_KEYS) if (game.powers[k] > 0) game.powers[k] = Math.max(0, game.powers[k] - dt);
+            if (game.comboTimer > 0) {
+                game.comboTimer -= dt;
+                if (game.comboTimer <= 0) game.combo = 0;
+            }
+            updateNotify(dt);
+            slowTick += dt;
+            if (slowTick > 0.5) {
+                slowTick = 0;
+                checkStoryProgress();
+                checkAchievements();
+            }
+            saveTimer -= dt;
+            if (saveTimer <= 0) {
+                saveTimer = 6;
+                saveRun();
+            }
 
             if (game.storyTimer > 0) {
                 game.storyTimer -= dt;
@@ -2540,14 +4200,16 @@
                 ix /= m; iy /= m;
             }
 
-            const boosting = (input.boostHeld || input.keys['ShiftLeft'] || input.keys['Space']) && p.boostEnergy > 6;
+            const boosting = (input.boostHeld || input.keys['ShiftLeft'] || input.keys['ShiftRight'] || input.keys['Space']) && !p.boostLocked;
             if (boosting) {
                 p.boostEnergy = Math.max(0, p.boostEnergy - dt * 36);
+                if (p.boostEnergy <= 0) p.boostLocked = true; // titremeyi önler: %20 dolana dek bekle
             } else {
                 p.boostEnergy = Math.min(100, p.boostEnergy + dt * (18 + game.upgrades.boost * 2.5));
+                if (p.boostEnergy >= 20) p.boostLocked = false;
             }
 
-            const scaleFactor = Math.pow(Math.max(10, p.visualRadius) / 14, 0.44);
+            const scaleFactor = worldScale();
             const boostMult = boosting ? (1.72 + game.upgrades.boost * 0.14) : 1.0;
             const accel = 265 * scaleFactor * boostMult;
             const maxSpd = 185 * scaleFactor * boostMult;
@@ -2579,7 +4241,7 @@
             for (let i = 0; i < bodies.length; i++) {
                 const b = bodies[i];
                 if (getStage(b.stage).type !== 'blackhole') continue;
-                if (playerIsBH && p.visualRadius > b.radius * 1.25) continue;
+                if (playerIsBH && canPlayerEat(b)) continue;
                 const d = Math.hypot(p.x - b.x, p.y - b.y);
                 const dilRange = Math.max(b.radius * 10.5, p.visualRadius * 8.5);
                 if (d < dilRange) {
@@ -2589,10 +4251,12 @@
             }
             game.bhProximity += (maxProx - game.bhProximity) * Math.min(1, dt * 5.5);
             game.timeDilation = 1.0 + game.bhProximity * 2.5;
-            const worldDt = Math.min(0.14, dt * game.timeDilation);
+            const worldDt = Math.min(0.14, dt * game.timeDilation) * (game.powers.freeze > 0 ? 0.35 : 1);
 
-            game.bgOffsetX += p.vx * worldDt;
-            game.bgOffsetY += p.vy * worldDt;
+            // Arka plan kayması ekran hızına bağlı (dev aşamalarda yıldızlar çizgiye dönüşmesin)
+            const bgK = (dt * 0.55) * computeBaseZoom();
+            game.bgOffsetX += p.vx * bgK;
+            game.bgOffsetY += p.vy * bgK;
 
             const targetZoom = computeBaseZoom() * game.userZoomMult;
             game.camera.zoom += (targetZoom - game.camera.zoom) * Math.min(1, dt * 4.5);
@@ -2600,16 +4264,17 @@
             game.camera.y += (p.y - game.camera.y) * Math.min(1, dt * 8);
 
             moonAccumTimer += worldDt;
-            if (moonAccumTimer > 15) {
+            if (moonAccumTimer > 15 - game.upgrades.moons * 1.5) {
                 moonAccumTimer = 0;
                 if (p.stage >= 3 && Math.random() < 0.45) addPlayerMoon();
             }
-            for (const m of p.moons) m.angle += m.speed * worldDt;
+            for (const m of p.moons) m.angle += m.speed * (1 + game.upgrades.moons * 0.12) * worldDt;
 
             // Gök Cisimleri Fiziği
             p.inBlackHolePull = false;
             let playerBeingTorn = false;
-            const gravRange = p.visualRadius * (3.2 + game.upgrades.gravity * 0.72);
+            const magnetOn = game.powers.magnet > 0;
+            const gravRange = p.visualRadius * (3.2 + game.upgrades.gravity * 0.72) * (magnetOn ? 2.4 : 1);
             const baseZ = computeBaseZoom();
             const despawnR = (Math.hypot(W, H) / baseZ) * 2.35;
             let collisionsThisFrame = 0;
@@ -2638,17 +4303,17 @@
                 const canEat = canPlayerEat(b);
 
                 if (canEat && dist < gravRange) {
-                    const pull = (1 - dist / gravRange) * (135 + game.upgrades.gravity * 32) * scaleFactor;
+                    const pull = (1 - dist / gravRange) * (135 + game.upgrades.gravity * 32) * scaleFactor * (magnetOn ? 2.2 : 1);
                     b.vx += (dx / dist) * pull * worldDt;
                     b.vy += (dy / dist) * pull * worldDt;
                 }
 
-                if (bst.type === 'blackhole' && !(playerIsBH && p.visualRadius > b.radius * 1.15)) {
+                if (bst.type === 'blackhole' && !canEat) {
                     const bhRange = Math.max(b.radius * 9.5, (b.radius + p.visualRadius) * 4.8);
                     if (dist < bhRange) {
                         p.inBlackHolePull = true;
                         const k = Math.pow(1 - dist / bhRange, 1.35);
-                        const pull = k * 305 * Math.pow(Math.max(b.radius, p.visualRadius) / 22, 0.36);
+                        const pull = k * 330 * scaleFactor;
                         p.vx -= (dx / dist) * pull * dt;
                         p.vy -= (dy / dist) * pull * dt;
 
@@ -2657,15 +4322,15 @@
                             playerBeingTorn = true;
                             const tearK = Math.max(0.15, 1 - dist / rocheR);
                             const armorMult = Math.max(0.45, 1 - game.upgrades.armor * 0.1);
-                            p.mass -= p.mass * (0.055 + tearK * 0.14) * armorMult * dt;
+                            p.mass -= p.mass * (0.055 + tearK * 0.14) * armorMult * dt * (game.powers.shield > 0 ? 0.3 : 1);
 
                             if (Math.random() < 0.52) {
                                 const nx = dx / dist, ny = dy / dist;
                                 pushParticle({
                                     x: p.x - nx * p.visualRadius * 0.8 + (Math.random() - 0.5) * p.visualRadius * 0.5,
                                     y: p.y - ny * p.visualRadius * 0.8 + (Math.random() - 0.5) * p.visualRadius * 0.5,
-                                    vx: -nx * (130 + tearK * 165) - ny * 55,
-                                    vy: -ny * (130 + tearK * 165) + nx * 55,
+                                    vx: (-nx * (130 + tearK * 165) - ny * 55) * scaleFactor,
+                                    vy: (-ny * (130 + tearK * 165) + nx * 55) * scaleFactor,
                                     size: Math.max(1.5, p.visualRadius * 0.08),
                                     life: 0.45 + Math.random() * 0.25, maxLife: 0.7,
                                     kind: 'stream',
@@ -2679,13 +4344,7 @@
                                 triggerGameOver(`${bst.name} gelgit kuvvetiyle seni parçaladı!`);
                                 return;
                             }
-                            let devolvedTidal = false;
-                            while (p.stage > 0 && p.mass < getStage(p.stage).reqMass * 0.85) {
-                                p.stage--;
-                                p.radius = getStage(p.stage).radius;
-                                devolvedTidal = true;
-                            }
-                            if (devolvedTidal && game.evoToastTimer <= 0) refreshPlanetInfoBar();
+                            devolveIfNeeded();
                         }
                     }
                 }
@@ -2698,7 +4357,15 @@
                             radius: b.radius, stage: b.stage, rot: b.rot,
                             seedKey: b.seedKey, poly: b.poly, t: 0
                         });
-                        absorbMass(Math.max(2.2, b.mass * 0.88), Math.max(1, Math.round(1 + b.stage * 0.22)));
+                        addCombo();
+                        game.stats.eaten++;
+                        const kpBefore = game.kp;
+                        absorbMass(Math.max(2, b.mass * 0.88), b.golden ? 40 + Math.round(p.stage * 0.5) : Math.max(1, Math.round(1 + b.stage * 0.22)));
+                        if (b.golden) {
+                            game.stats.golden++;
+                            SoundEngine.playUpgrade();
+                        }
+                        if (b.golden || game.combo % 5 === 0) addFloat(b.x, b.y, `+${Math.round(game.kp - kpBefore)} KP`, '#fde68a');
                         if (bst.type === 'blackhole' && playerIsBH) {
                             spawnBlackHoleMergerFX(b.x, b.y, p.visualRadius);
                         } else {
@@ -2720,15 +4387,23 @@
 
                         const impactSpd = Math.hypot(p.vx - b.vx, p.vy - b.vy);
                         const massRatio = Math.min(0.28, p.mass / Math.max(1, b.mass));
-                        b.vx -= nx * Math.max(12, impactSpd * 0.45) * massRatio;
-                        b.vy -= ny * Math.max(12, impactSpd * 0.45) * massRatio;
+                        b.vx -= nx * Math.max(12 * scaleFactor, impactSpd * 0.45) * massRatio;
+                        b.vy -= ny * Math.max(12 * scaleFactor, impactSpd * 0.45) * massRatio;
                         p.vx = p.vx * 0.4 + nx * Math.max(44 * scaleFactor, impactSpd * 0.55);
                         p.vy = p.vy * 0.4 + ny * Math.max(44 * scaleFactor, impactSpd * 0.55);
 
-                        erodePlayerMass(0.032, `${bst.name} ile çarpışarak parçalandın.`);
+                        damagePlayer(0.032, `${bst.name} ile çarpışarak parçalandın.`);
+                        if (game.state !== 'playing') return;
                         spawnMicroImpact(p.x - nx * p.visualRadius, p.y - ny * p.visualRadius, pSt.c2, p.visualRadius * 0.6);
                     }
                 }
+            }
+
+            // Gelgit bölgesinden sağ çıkışı say
+            if (playerBeingTorn) game.wasTorn = 1.5;
+            else if (game.wasTorn > 0) {
+                game.wasTorn -= dt;
+                if (game.wasTorn <= 0) game.stats.escapes++;
             }
 
             if (p.inBlackHolePull || game.bhProximity > 0.14) {
@@ -2767,7 +4442,7 @@
                             const vst = isABH ? bst : ast;
                             const vnx = (bh.x - victim.x) / d, vny = (bh.y - victim.y) / d;
 
-                            const f = Math.pow(1 - d / gravLim, 1.25) * 285 * worldDt;
+                            const f = Math.pow(1 - d / gravLim, 1.25) * 285 * scaleFactor * worldDt;
                             victim.vx += vnx * f;
                             victim.vy += vny * f;
 
@@ -2782,8 +4457,8 @@
                                     pushParticle({
                                         x: victim.x + vnx * victim.radius * 0.7,
                                         y: victim.y + vny * victim.radius * 0.7,
-                                        vx: vnx * (130 + tearK * 145) - vny * 45,
-                                        vy: vny * (130 + tearK * 145) + vnx * 45,
+                                        vx: (vnx * (130 + tearK * 145) - vny * 45) * scaleFactor,
+                                        vy: (vny * (130 + tearK * 145) + vnx * 45) * scaleFactor,
                                         size: Math.max(1.4, victim.radius * 0.14),
                                         life: 0.42, maxLife: 0.65,
                                         kind: 'stream',
@@ -2797,15 +4472,16 @@
                                 }
                                 if (victim.radius < Math.max(3.5, bh.radius * 0.24) || d < bh.radius * 0.78) {
                                     bh.mass += victim.mass * 0.35;
-                                    bh.radius = Math.min(bh.radius * 1.015, Math.max(26, p.visualRadius * 1.55));
+                                    bh.radius = Math.max(bh.radius, Math.min(bh.radius * 1.015, p.visualRadius * 1.55));
                                     bodies.splice(vIdx, 1);
                                     if (vIdx === i) break;
+                                    i--; // j < i silindi: a bir geri kaydı, sonraki silme yanlış cisme gitmesin
                                     continue;
                                 }
                             }
                             continue;
                         } else {
-                            const f = (1 - d / gravLim) * ((isABH && isBBH) ? 220 : 50) * worldDt;
+                            const f = (1 - d / gravLim) * ((isABH && isBBH) ? 220 : 50) * scaleFactor * worldDt;
                             if (a.mass >= b.mass) {
                                 b.vx -= nx * f; b.vy -= ny * f;
                             } else {
@@ -2820,7 +4496,7 @@
                         if (isABH && isBBH) {
                             const big = a.radius >= b.radius ? a : b;
                             const delIdx = a.radius >= b.radius ? j : i;
-                            big.radius = Math.min(big.radius * 1.1, Math.max(32, p.visualRadius * 1.7));
+                            big.radius = Math.max(big.radius, Math.min(big.radius * 1.1, p.visualRadius * 1.7));
                             big.mass += (delIdx === j ? b.mass : a.mass);
                             if (game.bhMergerCooldown <= 0) {
                                 game.bhMergerCooldown = 1.6;
@@ -2828,6 +4504,7 @@
                             }
                             bodies.splice(delIdx, 1);
                             if (delIdx === i) break;
+                            i--;
                         } else if (!isABH && !isBBH) {
                             const aPow = calcEffectivePower(a.radius, a.density || getStageDensity(a.stage));
                             const bPow = calcEffectivePower(b.radius, b.density || getStageDensity(b.stage));
@@ -2835,13 +4512,14 @@
                             const sml = aPow >= bPow ? b : a;
                             const delIdx = aPow >= bPow ? j : i;
                             big.mass += sml.mass * 0.45;
-                            big.radius = Math.min(big.radius * 1.05, getStage(big.stage + 1).radius * 1.12);
+                            big.radius = Math.max(big.radius, Math.min(big.radius * 1.05, getStage(big.stage + 1).radius * 1.12));
                             if (sml.radius > p.visualRadius * 0.34) {
                                 spawnPersistentDebris(mx, my, sml.radius, sml.stage, 6, sml.radius * 2.3);
                                 spawnPlanetaryCollisionFX(mx, my, sml.radius * 1.15, sml.stage, true);
                             }
                             bodies.splice(delIdx, 1);
                             if (delIdx === i) break;
+                            i--;
                         }
                     }
                 }
@@ -2864,7 +4542,7 @@
                     continue;
                 }
                 if (dist < gravRange * 1.2) {
-                    const pull = (1 - dist / (gravRange * 1.2)) * 180 * scaleFactor;
+                    const pull = (1 - dist / (gravRange * 1.2)) * 180 * scaleFactor * (magnetOn ? 2 : 1);
                     dItem.vx += (dx / dist) * pull * worldDt;
                     dItem.vy += (dy / dist) * pull * worldDt;
                 }
@@ -2885,6 +4563,7 @@
 
             // Uzay Gemileri & UFO'lar
             shipSpawnTimer -= worldDt;
+            if (game.bossIdx < BOSSES.length && p.stage >= BOSSES[game.bossIdx].stage && !ships.some(s => s.boss)) spawnBoss();
             if (shipSpawnTimer <= 0) {
                 shipSpawnTimer = 11 + Math.random() * 6;
                 spawnSpaceship();
@@ -2892,24 +4571,43 @@
             for (let i = ships.length - 1; i >= 0; i--) {
                 const s = ships[i];
                 s.life -= worldDt;
+                if (s.contactCd > 0) s.contactCd -= dt;
                 if (s.hitFlash > 0) s.hitFlash = Math.max(0, s.hitFlash - dt);
                 const dx = p.x - s.x, dy = p.y - s.y;
                 const dist = Math.hypot(dx, dy) || 1;
 
-                if (s.aggressive && dist < p.visualRadius * 13) {
+                if (s.boss) {
+                    s.size = p.visualRadius * 1.7;
+                    if (dist > despawnR * 0.8) { // geride kalan amiral yeniden yaklaşır
+                        s.x = p.x - (dx / dist) * despawnR * 0.4;
+                        s.y = p.y - (dy / dist) * despawnR * 0.4;
+                        continue;
+                    }
+                }
+                if (s.aggressive && (s.boss || dist < p.visualRadius * 13)) {
                     s.vx += (dx / dist) * 42 * scaleFactor * worldDt;
                     s.vy += (dy / dist) * 42 * scaleFactor * worldDt;
                     s.fireCd -= worldDt;
-                    if (s.fireCd <= 0 && dist < p.visualRadius * 10.5) {
+                    const cap = (s.boss ? 95 : 130) * scaleFactor;
+                    const sv = Math.hypot(s.vx, s.vy);
+                    if (sv > cap) {
+                        const damp = Math.max(cap / sv, 1 - worldDt * 3);
+                        s.vx *= damp;
+                        s.vy *= damp;
+                    }
+                    if (s.fireCd <= 0 && dist < p.visualRadius * (s.boss ? 14 : 10.5)) {
                         s.fireCd = s.shipClass === 'mothership' ? 1.55 : 2.3;
                         const pSpd = 205 * scaleFactor;
-                        projectiles.push({
-                            x: s.x, y: s.y,
-                            vx: (dx / dist) * pSpd, vy: (dy / dist) * pSpd,
-                            radius: Math.max(2.5, p.visualRadius * 0.14),
-                            life: 3.0,
-                            color: s.shipClass === 'mothership' ? '#f87171' : '#38bdf8'
-                        });
+                        const aim = Math.atan2(dy, dx);
+                        for (const off of (s.boss ? [-0.32, 0, 0.32] : [0])) {
+                            projectiles.push({
+                                x: s.x, y: s.y,
+                                vx: Math.cos(aim + off) * pSpd, vy: Math.sin(aim + off) * pSpd,
+                                radius: Math.max(2.5, p.visualRadius * 0.14),
+                                life: 3.0,
+                                color: s.shipClass === 'mothership' ? '#f87171' : '#38bdf8'
+                            });
+                        }
                     }
                 }
                 s.x += s.vx * worldDt;
@@ -2917,7 +4615,10 @@
                 s.angle = Math.atan2(s.vy, s.vx);
 
                 if (dist < p.visualRadius + s.size * 0.85) {
-                    if (boosting || p.visualRadius > s.size * 1.35) {
+                    if (s.contactCd > 0) {
+                        // aynı temas her karede yeniden hasar yazmasın
+                    } else if (boosting || p.visualRadius > s.size * 1.35) {
+                        s.contactCd = 0.4;
                         s.hp -= boosting ? 2 : 1;
                         s.hitFlash = 0.25;
                         s.vx -= (dx / dist) * 140 * scaleFactor;
@@ -2929,10 +4630,14 @@
                             SoundEngine.playBounce();
                         }
                     } else {
-                        erodePlayerMass(0.03, 'Uzaylı gemisi kalkanına çarptın.');
+                        s.contactCd = 0.4;
+                        p.vx += (dx / dist) * 120 * scaleFactor;
+                        p.vy += (dy / dist) * 120 * scaleFactor;
+                        damagePlayer(0.03, 'Uzaylı gemisi kalkanına çarptın.');
+                        if (game.state !== 'playing') return;
                     }
                 }
-                if (s.life <= 0 || dist > despawnR) ships.splice(i, 1);
+                if (!s.boss && (s.life <= 0 || dist > despawnR)) ships.splice(i, 1);
             }
 
             for (let i = projectiles.length - 1; i >= 0; i--) {
@@ -2942,12 +4647,65 @@
                 pr.life -= worldDt;
                 const d = Math.hypot(p.x - pr.x, p.y - pr.y);
                 if (d < p.visualRadius + pr.radius) {
-                    erodePlayerMass(0.035, 'Uzaylı plazma ateşi seni parçaladı!');
                     spawnMicroImpact(pr.x, pr.y, pr.color, pr.radius * 2);
                     projectiles.splice(i, 1);
+                    if (game.powers.shield <= 0 && p.hitCd <= 0 && p.moons.length) {
+                        p.moons.pop(); // uydu atışı karşıladı
+                        p.hitCd = 0.3;
+                        addFloat(pr.x, pr.y, 'Uydu korudu', '#bae6fd');
+                        SoundEngine.playBounce();
+                    } else {
+                        damagePlayer(0.035, 'Uzaylı plazma ateşi seni parçaladı!');
+                        if (game.state !== 'playing') return;
+                    }
                     continue;
                 }
                 if (pr.life <= 0) projectiles.splice(i, 1);
+            }
+
+            // Güçlendirmeler
+            powerSpawnTimer -= dt;
+            if (powerSpawnTimer <= 0) {
+                powerSpawnTimer = 15 + Math.random() * 8;
+                spawnPowerup();
+            }
+            for (let i = powerups.length - 1; i >= 0; i--) {
+                const pu = powerups[i];
+                pu.life -= dt;
+                const r = p.visualRadius * pu.rMult;
+                const d = Math.hypot(p.x - pu.x, p.y - pu.y);
+                if (d < p.visualRadius + r) {
+                    const def = POWER_DEFS[pu.kind];
+                    game.powers[pu.kind] = def.dur;
+                    addFloat(p.x, p.y - p.visualRadius * 1.6, `${def.icon} ${def.name}`, def.color);
+                    shockwaves.push({ x: pu.x, y: pu.y, r, maxR: p.visualRadius * 3.5, life: 0.5, maxLife: 0.5, color: def.color });
+                    SoundEngine.playUpgrade();
+                    buzz(20);
+                    powerups.splice(i, 1);
+                } else if (pu.life <= 0 || d > despawnR) {
+                    powerups.splice(i, 1);
+                }
+            }
+
+            // Kozmik olaylar
+            eventTimer -= dt;
+            if (eventTimer <= 0) {
+                eventTimer = 45 + Math.random() * 25;
+                startRandomEvent();
+            }
+            if (showerLeft > 0) {
+                showerTimer -= dt;
+                if (showerTimer <= 0) {
+                    showerTimer = 0.28;
+                    showerLeft--;
+                    spawnRunner(showerAngle + (Math.random() - 0.5) * 0.2, false);
+                }
+            }
+            for (let i = floatTexts.length - 1; i >= 0; i--) {
+                const ft = floatTexts[i];
+                ft.life -= dt;
+                ft.y -= p.visualRadius * 1.6 * dt;
+                if (ft.life <= 0) floatTexts.splice(i, 1);
             }
 
             // Solucan Delikleri
@@ -2968,6 +4726,9 @@
                     p.y += Math.sin(jAng) * jumpDist;
                     game.camera.x = p.x;
                     game.camera.y = p.y;
+                    p.trail.length = 0; // eski konumdan çizgi çekilmesin
+                    game.stats.wormholes++;
+                    projectiles = [];
                     bodies = [];
                     for (let k = 0; k < 78; k++) spawnBody(true);
                     spawnPersistentDebris(p.x + p.visualRadius * 3.2, p.y, p.visualRadius * 0.85, p.stage, 9, p.visualRadius * 2.5);
@@ -2985,8 +4746,8 @@
                 if (pt.kind === 'stream' && pt.targetX !== undefined) {
                     const sdx = pt.targetX - pt.x, sdy = pt.targetY - pt.y;
                     const sd = Math.hypot(sdx, sdy) || 1;
-                    pt.vx += (sdx / sd) * 520 * worldDt;
-                    pt.vy += (sdy / sd) * 520 * worldDt;
+                    pt.vx += (sdx / sd) * 520 * scaleFactor * worldDt;
+                    pt.vy += (sdy / sd) * 520 * scaleFactor * worldDt;
                     pt.vx *= Math.pow(0.42, worldDt);
                     pt.vy *= Math.pow(0.42, worldDt);
                 } else if (pt.kind === 'plume' || pt.kind === 'ember') {
@@ -3053,9 +4814,10 @@
 
             // 3) Tayf Renkli Parıldayan Yıldızlar & Kırınım Işınlı Seçkin Yıldızlar
             const nowT = performance.now() * 0.001;
+            const starSpan = Math.max(2400, W + 40, H + 40);
             for (const s of bgStars) {
-                const sx = (((s.x - game.bgOffsetX * s.parallax) % 2400) + 2400) % 2400;
-                const sy = (((s.y - game.bgOffsetY * s.parallax) % 2400) + 2400) % 2400;
+                const sx = (((s.x - game.bgOffsetX * s.parallax) % starSpan) + starSpan) % starSpan;
+                const sy = (((s.y - game.bgOffsetY * s.parallax) % starSpan) + starSpan) % starSpan;
                 if (sx > W + 12 || sy > H + 12) continue;
                 const tw = 0.76 + 0.24 * Math.sin(nowT * s.twinkleSpd + s.phase);
                 ctx.globalAlpha = s.alpha * tw;
@@ -3308,16 +5070,23 @@
             }
 
             // Gezegen Gövdesi Kırpma (İkili loblu, elmas, uzamış Haumea, düzensiz meteor veya pürüzsüz küre)
+            // shapeRot: gövdeyle dönen biçimin açısı. Işık ve gölge dönmesin diye kırpmadan sonra geri alınır.
+            // ext: gövdenin merkeze en uzak noktası; doku ve gölge burayı da örtmeli.
+            let shapeRot = 0, spins = false, ext = radius;
             ctx.save();
             ctx.beginPath();
+            if (st.shape === 'bilobed' || st.shape === 'diamond' || (!st.stretchX && poly && poly.length > 3)) {
+                shapeRot = (rot || 0) * Math.PI * 2;
+                spins = true;
+                ext = radius * 1.12;
+                ctx.rotate(shapeRot);
+            }
             if (st.shape === 'bilobed') {
                 // 67P/Churyumov ve Arrokoth: kardan adam / ikili loblu form
-                ctx.rotate(rot * Math.PI * 2);
                 ctx.arc(-radius * 0.38, 0, radius * 0.68, 0, Math.PI * 2);
                 ctx.arc(radius * 0.42, 0, radius * 0.54, 0, Math.PI * 2);
             } else if (st.shape === 'diamond') {
                 // Ryugu ve Bennu: elmas / topaç şekilli asteroit
-                ctx.rotate(rot * Math.PI * 2);
                 ctx.moveTo(0, -radius * 0.96);
                 ctx.lineTo(radius * 0.98, -radius * 0.08);
                 ctx.lineTo(radius * 0.72, radius * 0.45);
@@ -3327,10 +5096,11 @@
                 ctx.closePath();
             } else if (st.stretchX) {
                 // Haumea: hızlı dönüşle yumurta gibi uzamış cüce gezegen
-                ctx.rotate(ringTilt);
+                shapeRot = ringTilt;
+                ext = radius * st.stretchX;
+                ctx.rotate(shapeRot);
                 ctx.ellipse(0, 0, radius * st.stretchX, radius * 0.74, 0, 0, Math.PI * 2);
             } else if (poly && poly.length > 3) {
-                ctx.rotate(rot * Math.PI * 2);
                 for (let i = 0; i < poly.length; i++) {
                     const px = Math.cos(poly[i].ang) * radius * poly[i].rad;
                     const py = Math.sin(poly[i].ang) * radius * poly[i].rad;
@@ -3341,22 +5111,26 @@
                 ctx.arc(0, 0, radius, 0, Math.PI * 2);
             }
             ctx.clip();
+            ctx.rotate(-shapeRot);
+            const shadeR = st.stretchX ? ext : radius;
+            const bodyTilt = st.fixedTilt !== undefined ? st.fixedTilt : (tilt || 0);
 
             // 360° Dönen 3D Yüzey Dokusu
             const tex = buildPlanetTexture(stageIdx, seedKey || 0);
             if (tex && tex.surface) {
                 ctx.save();
-                if (!poly) ctx.rotate(tilt || 0);
-                const d = radius * 2;
+                ctx.rotate(spins ? shapeRot : bodyTilt);
+                const d = ext * 2;
                 const stripW = d * 2;
-                const offsetX = -(((rot || 0) % 1 + 1) % 1) * stripW;
-                ctx.drawImage(tex.surface, offsetX - radius, -radius, stripW, d);
-                ctx.drawImage(tex.surface, offsetX - radius + stripW, -radius, stripW, d);
+                // Biçimi dönen cisimlerde doku gövdeye yapışık kalır, kürelerde yüzey kayar
+                const offsetX = spins ? 0 : -(((rot || 0) % 1 + 1) % 1) * stripW;
+                ctx.drawImage(tex.surface, offsetX - ext, -ext, stripW, d);
+                if (offsetX < 0) ctx.drawImage(tex.surface, offsetX - ext + stripW, -ext, stripW, d);
 
                 if (tex.clouds) {
                     const cOff = -(((cloudRot || 0) % 1 + 1) % 1) * stripW;
-                    ctx.drawImage(tex.clouds, cOff - radius, -radius, stripW, d);
-                    ctx.drawImage(tex.clouds, cOff - radius + stripW, -radius, stripW, d);
+                    ctx.drawImage(tex.clouds, cOff - ext, -ext, stripW, d);
+                    ctx.drawImage(tex.clouds, cOff - ext + stripW, -ext, stripW, d);
                 }
                 ctx.restore();
             } else {
@@ -3365,7 +5139,7 @@
                 bg.addColorStop(0.55, st.c2);
                 bg.addColorStop(1, st.c1);
                 ctx.fillStyle = bg;
-                ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+                ctx.fillRect(-ext, -ext, ext * 2, ext * 2);
             }
 
             // Sabit Güneş Işığı, Okyanus Parıltısı & 3D Küresel Gölge (Yıldızlar hariç)
@@ -3379,20 +5153,20 @@
                     ctx.fillRect(-radius * 1.6, -radius * 1.6, radius * 3.2, radius * 3.2);
                 }
 
-                const shade = ctx.createRadialGradient(-radius * 0.44, -radius * 0.4, radius * 0.14, radius * 0.22, radius * 0.18, radius * 1.42);
+                const shade = ctx.createRadialGradient(-shadeR * 0.44, -shadeR * 0.4, shadeR * 0.14, shadeR * 0.22, shadeR * 0.18, shadeR * 1.42);
                 shade.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
                 shade.addColorStop(0.46, 'rgba(0, 0, 0, 0)');
                 shade.addColorStop(0.72, st.atmo ? 'rgba(195, 84, 38, 0.24)' : 'rgba(6, 10, 22, 0.46)');
                 shade.addColorStop(0.88, 'rgba(3, 6, 16, 0.82)');
                 shade.addColorStop(1, 'rgba(2, 4, 12, 0.94)');
                 ctx.fillStyle = shade;
-                ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+                ctx.fillRect(-ext, -ext, ext * 2, ext * 2);
 
-                const limb = ctx.createRadialGradient(0, 0, radius * 0.72, 0, 0, radius);
+                const limb = ctx.createRadialGradient(0, 0, shadeR * 0.72, 0, 0, shadeR);
                 limb.addColorStop(0, 'rgba(0,0,0,0)');
                 limb.addColorStop(1, 'rgba(2, 5, 14, 0.38)');
                 ctx.fillStyle = limb;
-                ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+                ctx.fillRect(-ext, -ext, ext * 2, ext * 2);
 
                 // Gece tarafında parlayan şehir ışıkları
                 if (tex && tex.night) {
@@ -3424,7 +5198,7 @@
                 rim.addColorStop(0, 'rgba(0,0,0,0)');
                 rim.addColorStop(1, st.atmo);
                 ctx.fillStyle = rim;
-                ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+                ctx.fillRect(-ext, -ext, ext * 2, ext * 2);
             }
             ctx.restore(); // Kırpma sonu
 
@@ -3508,11 +5282,103 @@
             if (p.morphTimer > 0) {
                 const prog = 1 - p.morphTimer / p.morphDuration;
                 const ease = prog * prog * (3 - 2 * prog);
-                drawCelestialBody(p.x, p.y, p.visualRadius, p.prevStage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.prevPoly, 1 - ease);
-                drawCelestialBody(p.x, p.y, p.visualRadius, p.stage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.poly, ease);
+                drawCelestialBody(p.x, p.y, p.visualRadius, p.prevStage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.prevPoly, Math.min(1, 2 * (1 - ease)));
+                drawCelestialBody(p.x, p.y, p.visualRadius, p.stage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.poly, Math.min(1, 2 * ease));
             } else {
                 drawCelestialBody(p.x, p.y, p.visualRadius, p.stage, p.rot, p.cloudRot, p.tilt, p.seedKey, p.poly);
+                // Sıradaki aşamanın dokusunu önceden hazırla (evrim anında takılma olmasın)
+                buildPlanetTexture(p.stage + 1, p.seedKey);
             }
+
+            if (game.powers.shield > 0) {
+                const fade = game.powers.shield < 2 ? 0.45 + 0.55 * Math.abs(Math.sin(game.time * 8)) : 1;
+                ctx.save();
+                ctx.globalAlpha = fade;
+                const g = ctx.createRadialGradient(p.x, p.y, p.visualRadius * 1.1, p.x, p.y, p.visualRadius * 1.5);
+                g.addColorStop(0, 'rgba(56, 189, 248, 0)');
+                g.addColorStop(0.85, 'rgba(56, 189, 248, 0.35)');
+                g.addColorStop(1, 'rgba(224, 242, 254, 0.8)');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.visualRadius * 1.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function drawPowerups() {
+            const p = game.player;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            for (const pu of powerups) {
+                const def = POWER_DEFS[pu.kind];
+                const r = p.visualRadius * pu.rMult * (1 + 0.07 * Math.sin(game.time * 4));
+                ctx.save();
+                ctx.translate(pu.x, pu.y);
+                if (pu.life < 4) ctx.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(game.time * 6));
+                const g = ctx.createRadialGradient(0, 0, r * 0.2, 0, 0, r * 1.7);
+                g.addColorStop(0, def.color + 'cc');
+                g.addColorStop(1, def.color + '00');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(0, 0, r * 1.7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = 'rgba(8, 13, 28, 0.85)';
+                ctx.strokeStyle = def.color;
+                ctx.lineWidth = r * 0.1;
+                ctx.beginPath();
+                ctx.arc(0, 0, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.font = `${r * 1.05}px sans-serif`;
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText(def.icon, 0, r * 0.06);
+                ctx.restore();
+            }
+        }
+
+        // Ekran koordinatında çizilir: uçan yazılar ve ekran dışı hedef okları
+        function toScreen(x, y) {
+            const z = game.camera.zoom;
+            return [W * 0.5 + (x - game.camera.x) * z, H * 0.5 + (y - game.camera.y) * z];
+        }
+        function drawScreenHints() {
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = '700 14px -apple-system, "Segoe UI", sans-serif';
+            for (const ft of floatTexts) {
+                const [x, y] = toScreen(ft.x, ft.y);
+                ctx.globalAlpha = Math.min(1, ft.life * 2);
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = 'rgba(2, 6, 18, 0.85)';
+                ctx.strokeText(ft.text, x, y);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, x, y);
+            }
+            ctx.globalAlpha = 0.9;
+            const pointer = (x, y, color) => {
+                const [sx, sy] = toScreen(x, y);
+                if (sx > 0 && sx < W && sy > 0 && sy < H) return;
+                const a = Math.atan2(sy - H * 0.5, sx - W * 0.5);
+                const k = Math.min((W * 0.5 - 22) / Math.max(0.001, Math.abs(Math.cos(a))), (H * 0.5 - 150) / Math.max(0.001, Math.abs(Math.sin(a))));
+                ctx.save();
+                ctx.translate(W * 0.5 + Math.cos(a) * k, H * 0.5 + Math.sin(a) * k);
+                ctx.rotate(a);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(11, 0);
+                ctx.lineTo(-7, -8);
+                ctx.lineTo(-3, 0);
+                ctx.lineTo(-7, 8);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            };
+            for (const pu of powerups) pointer(pu.x, pu.y, POWER_DEFS[pu.kind].color);
+            for (const s of ships) if (s.boss) pointer(s.x, s.y, '#f87171');
+            for (const b of bodies) if (b.golden) pointer(b.x, b.y, '#fde047');
+            ctx.restore();
         }
 
         function drawDebrisAndAbsorbing() {
@@ -3553,7 +5419,9 @@
             for (const s of ships) {
                 ctx.save();
                 ctx.translate(s.x, s.y);
-                ctx.rotate(s.angle);
+                // UFO'nun kubbesi hep yukarıda kalır; diğer gemiler uçuş yönüne döner
+                const shipRot = s.shipClass === 'ufo' ? Math.cos(s.angle) * 0.22 : s.angle;
+                ctx.rotate(shipRot);
                 const r = s.size;
                 const flash = s.hitFlash > 0;
                 const thrust = 0.8 + 0.25 * Math.sin(now * 2.8 + s.x);
@@ -3720,7 +5588,7 @@
                 }
 
                 if (s.maxHp > 1 && s.hp < s.maxHp) {
-                    ctx.rotate(-s.angle);
+                    ctx.rotate(-shipRot);
                     ctx.fillStyle = 'rgba(15, 23, 42, 0.8)';
                     ctx.fillRect(-r * 0.7, -r * 1.15, r * 1.4, r * 0.18);
                     ctx.fillStyle = '#38bdf8';
@@ -3911,10 +5779,17 @@
                 const dx = (s.x - p.x) / radarRange * r;
                 const dy = (s.y - p.y) / radarRange * r;
                 if (dx * dx + dy * dy > (r - 3) * (r - 3)) continue;
-                ctx.fillStyle = '#fbbf24';
+                ctx.fillStyle = s.boss ? '#ef4444' : '#fbbf24';
                 ctx.beginPath();
-                ctx.arc(cx + dx, cy + dy, 2, 0, Math.PI * 2);
+                ctx.arc(cx + dx, cy + dy, s.boss ? 3.6 : 2, 0, Math.PI * 2);
                 ctx.fill();
+            }
+            for (const pu of powerups) {
+                const dx = (pu.x - p.x) / radarRange * r;
+                const dy = (pu.y - p.y) / radarRange * r;
+                if (dx * dx + dy * dy > (r - 3) * (r - 3)) continue;
+                ctx.fillStyle = '#4ade80';
+                ctx.fillRect(cx + dx - 2, cy + dy - 2, 4, 4);
             }
 
             // Oyuncu merkez noktası
@@ -4014,8 +5889,9 @@
             if (!p) return;
 
             ctx.save();
-            const sx = game.shake > 0 ? (Math.random() - 0.5) * game.shake : 0;
-            const sy = game.shake > 0 ? (Math.random() - 0.5) * game.shake : 0;
+            const shaking = game.shake > 0 && game.state === 'playing' && !REDUCED_MOTION;
+            const sx = shaking ? (Math.random() - 0.5) * game.shake : 0;
+            const sy = shaking ? (Math.random() - 0.5) * game.shake : 0;
             ctx.translate(W * 0.5 + sx, H * 0.5 + sy);
             ctx.scale(game.camera.zoom, game.camera.zoom);
             ctx.translate(-game.camera.x, -game.camera.y);
@@ -4023,13 +5899,27 @@
             drawWormholesAndProjectiles();
             drawDebrisAndAbsorbing();
 
+            // Yalnızca ekrana değen cisimler çizilir (çoğu cisim görüş dışındadır)
+            const halfW = W * 0.5 / game.camera.zoom, halfH = H * 0.5 / game.camera.zoom;
             for (const b of bodies) {
+                const pad = b.radius * 4;
+                if (Math.abs(b.x - game.camera.x) > halfW + pad || Math.abs(b.y - game.camera.y) > halfH + pad) continue;
                 const bst = getStage(b.stage);
-                if (bst.type === 'comet') drawCometTail(b.trail, b.radius, bst.tailColor);
+                if (bst.type === 'comet') drawCometTail(b.trail, b.radius, b.golden ? '#facc15' : bst.tailColor);
+                if (b.golden) {
+                    const gg = ctx.createRadialGradient(b.x, b.y, b.radius * 0.6, b.x, b.y, b.radius * 2.4);
+                    gg.addColorStop(0, 'rgba(253, 224, 71, 0.85)');
+                    gg.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                    ctx.fillStyle = gg;
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.radius * 2.4, 0, Math.PI * 2);
+                    ctx.fill();
+                }
                 drawCelestialBody(b.x, b.y, b.radius, b.stage, b.rot, b.cloudRot, b.tilt, b.seedKey, b.poly);
                 drawDensityIndicator(b, p);
             }
 
+            drawPowerups();
             drawShips();
             drawPlayerBody(p);
             drawParticlesAndShockwaves();
@@ -4037,6 +5927,7 @@
 
             drawTimeDilationOverlay();
             drawCollisionEdgeGlows();
+            drawScreenHints();
             drawRadar();
             drawDynamicJoystick();
         }
@@ -4044,6 +5935,16 @@
         // =====================================================================
         // 13. KULLANICI GİRİŞLERİ (SERBEST JOYSTICK + GEZEGENE TIKLAMA + KLAVYE)
         // =====================================================================
+        function clearInput() {
+            input.keys = {};
+            input.joyActive = false;
+            input.joyId = null;
+            input.dirX = 0;
+            input.dirY = 0;
+            input.boostHeld = false;
+            input.boostId = null;
+        }
+
         function startJoy(id, x, y) {
             input.joyActive = true;
             input.joyId = id;
@@ -4121,24 +6022,61 @@
         });
 
         window.addEventListener('keydown', (e) => {
+            if (e.code === 'Escape' || e.code === 'KeyP') {
+                if (e.repeat) return;
+                if (game.state === 'playing') openPauseModal();
+                else if (!pauseModal.classList.contains('hidden')) closePauseModal();
+                else if (!coreModal.classList.contains('hidden')) closeCoreModal();
+                else if (!guideModal.classList.contains('hidden')) closeGuideModal();
+                return;
+            }
+            if (game.state !== 'playing') return;
+            // Boşluk/ok tuşları odakta kalan düğmeye basmasın
+            if (e.code === 'Space' || e.code.indexOf('Arrow') === 0) e.preventDefault();
             input.keys[e.code] = true;
+            if (e.repeat) return;
             if (e.code === 'KeyE') triggerGravityPulse();
+            else if (e.code === 'KeyC') openCoreModal();
+            else if (e.code === 'KeyM') SoundEngine.toggle();
         });
         window.addEventListener('keyup', (e) => {
             input.keys[e.code] = false;
         });
 
-        function beginPlay() {
+        // Sekme/pencere arka plana gidince tuşlar takılı kalmasın, oyun dursun ve kaydedilsin
+        window.addEventListener('blur', clearInput);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (game.state === 'playing') openPauseModal();
+                if (SoundEngine.ctx) SoundEngine.ctx.suspend();
+            } else if (SoundEngine.ctx) {
+                SoundEngine.ctx.resume();
+            }
+        });
+        window.addEventListener('pagehide', saveRun);
+        window.addEventListener('contextmenu', (e) => e.preventDefault());
+        canvas.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const k = Math.exp(-e.deltaY * 0.0012);
+            game.userZoomMult = Math.max(0.45, Math.min(2.2, game.userZoomMult * k));
+        }, { passive: false });
+
+        function beginPlay(save) {
             SoundEngine.init();
             startOverlay.classList.add('hidden');
             gameOverModal.classList.add('hidden');
             hudLayer.classList.remove('hidden');
-            resetGame();
+            resetGame(save);
             game.state = 'playing';
         }
 
-        startBtn.addEventListener('click', beginPlay);
-        restartBtn.addEventListener('click', beginPlay);
+        startBtn.addEventListener('click', () => beginPlay(null));
+        restartBtn.addEventListener('click', () => beginPlay(null));
+        continueBtn.addEventListener('click', () => beginPlay(loadSave()));
+        reviveBtn.addEventListener('click', revivePlayer);
+        pauseBtn.addEventListener('click', openPauseModal);
+        resumeBtn.addEventListener('click', closePauseModal);
+        toMenuBtn.addEventListener('click', goToMenu);
         openCoreBtn.addEventListener('click', openCoreModal);
         closeCoreBtn.addEventListener('click', closeCoreModal);
         guideBtn.addEventListener('click', openGuideModal);
@@ -4155,18 +6093,38 @@
             game.userZoomMult = Math.max(0.45, game.userZoomMult / 1.2);
         });
 
-        pulseBtn.addEventListener('click', () => {
+        // pointerdown: joystick parmağı ekrandayken ikinci parmakta "click" oluşmaz
+        pulseBtn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
             SoundEngine.init();
             triggerGravityPulse();
         });
 
         boostBtn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
             e.stopPropagation();
             SoundEngine.init();
             input.boostHeld = true;
+            input.boostId = e.pointerId;
         });
-        window.addEventListener('pointerup', () => { input.boostHeld = false; });
-        window.addEventListener('pointercancel', () => { input.boostHeld = false; });
+        // Yalnızca itkiye basan parmak kalkınca dur (joystick parmağı itkiyi kesmesin)
+        const releaseBoost = (e) => {
+            if (e.pointerId === input.boostId) {
+                input.boostHeld = false;
+                input.boostId = null;
+            }
+        };
+        window.addEventListener('pointerup', releaseBoost);
+        window.addEventListener('pointercancel', releaseBoost);
+
+        document.getElementById('menuStageCount').textContent = STAGES.length;
+        document.getElementById('guideStagesTitle').textContent = `${STAGES.length} Aşamalık Evrim Yolu`;
+        if (meta.sound === false) {
+            SoundEngine.enabled = false;
+            soundBtn.textContent = '🔇';
+            menuSoundBtn.textContent = '🔇 Ses: Kapalı';
+        }
+        refreshMenu();
 
         // =====================================================================
         // 14. ANA OYUN DÖNGÜSÜ

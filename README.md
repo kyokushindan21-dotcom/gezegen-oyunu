@@ -1,0 +1,25 @@
+# Kozmik Evrim
+
+Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara deliğe evrildiğin Türkçe tarayıcı oyunu. Tek dosyadır; kurulum ve internet gerektirmez.
+
+## Oynamak için
+
+`index.html` dosyasını tarayıcıda aç.
+
+## Kontroller
+
+| İşlem | Telefon | Klavye |
+| --- | --- | --- |
+| Hareket | Boş alanda parmağını kaydır | WASD / ok tuşları |
+| İtki | ⚡ düğmesi | Boşluk / Shift |
+| Kütleçekim dalgası | 🌀 düğmesi | E |
+| Çekirdek menüsü | Gezegenine dokun | C |
+| Duraklat | ⏸ | P / Esc |
+| Ses | 🔊 | M |
+
+## İçerik
+
+- 264 evrim aşaması ve 10 bölümlük hikaye
+- 6 geliştirme, 4 geçici güçlendirme ve kombo sistemi
+- 60, 120, 180 ve 240. aşamalarda filo amiralleri
+- 12 başarım, rekor ve otomatik kayıt (kayıt yalnızca o tarayıcıda durur)
