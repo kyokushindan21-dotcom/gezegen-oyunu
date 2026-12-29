@@ -21,6 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .row b{display:block;font-size:17px}
 .row small{display:block;font-size:14px;color:#a9b4ca}
 .row em{font-style:normal;flex:none;width:44px;height:44px;border-radius:50%;background:#1c2942;display:grid;place-items:center}
+.row.old{background:transparent;border-style:dashed}
 .row.on{border-color:#ffd27a;background:#1a1c26}
 .row.on em{background:#ffd27a;color:#1b1204}
 button:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
@@ -29,32 +30,28 @@ button:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}
 </head>
 <body>
 <main>
-<h1>Ses denemesi</h1>
-<p>Bir gezegene dokun, anlatımını dinle. Durdurmak için yeniden dokun. <a href="./">Oyunu aç</a></p>
+<h1>Hangi ses daha doğal?</h1>
+<p>Hepsi Dünya'yı anlatıyor. Birine dokun, dinle, beğendiğinin numarasını yaz. <a href="./">Oyunu aç</a></p>
 <p id="msg" role="status"></p>
 <section lang="tr">
 <div class="top"><h2>Türkçe</h2><button class="all" type="button" data-l="tr">▶ Hepsini çal</button></div>
-<button class="row" type="button" data-l="tr" data-src="ses/tr/dunya.mp3"><i style="background:radial-gradient(circle at 32% 32%,#7cc4ff,#1d5fae 50%,#071225)"></i><span><b>Dünya</b><small>Dünya. Bildiğimiz tek yaşam yuvası. Yüzeyinin büyük bölümünü okyanuslar kaplar. Görünmez bir manyetik alan da bizi, Güneş&#x27;ten gelen zararlı parçacıklardan korur.</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="tr" data-src="ses/tr/ay.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f1efe9,#99958e 50%,#1b1a19)"></i><span><b>Ay</b><small>Ay. Dünya&#x27;nın sadık yol arkadaşı. Denizlerimizdeki gelgitleri o yaratır. Ve bize, hep aynı yüzünü gösterir.</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="tr" data-src="ses/tr/saturn.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f7e6b8,#c8a468 50%,#2c2010)"></i><span><b>Satürn</b><small>Satürn. Buzdan ve kayadan oluşan görkemli halkalarıyla ünlü bir gaz devi. Öylesine hafif ki, yeterince büyük bir havuz olsaydı, suyun üstünde yüzerdi.</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="tr" data-src="ses/tr/gunes.mp3"><i style="background:radial-gradient(circle at 32% 32%,#fffbe6,#ffc84a 50%,#d9691a)"></i><span><b>Güneş</b><small>Güneş. Bize yaşam veren yıldız. Kalbinde, her saniye milyonlarca ton hidrojen, helyuma dönüşür. Işığı bize yaklaşık sekiz dakikada ulaşır.</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="tr" data-src="ses/tr/karadelik.mp3"><i style="background:radial-gradient(circle at 50% 50%,#000 45%,#ffb25e 52%,#3a1605 72%)"></i><span><b>Kara delik</b><small>Kara delik. Kütleçekimi öylesine güçlü ki, çok yaklaşan ışık bile geri dönemez. Parlak görünen kısım, çevresinde hızla dönen sıcak gazdır.</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="tr" data-src="ses/adaylar/tr1.mp3"><span><b>1. Kadın</b><small>Sıcak, arkadaşça</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="tr" data-src="ses/adaylar/tr2.mp3"><span><b>2. Erkek</b><small>Derin sesli belgesel anlatıcısı</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="tr" data-src="ses/adaylar/tr3.mp3"><span><b>3. Genç kadın</b><small>Neşeli ve heyecanlı</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="tr" data-src="ses/adaylar/tr4.mp3"><span><b>4. Yaşlı erkek</b><small>Bilge bir masalcı</small></span><em aria-hidden="true">▶</em></button>
+<button class="row old" type="button" data-l="tr" data-src="ses/tr/dunya.mp3"><span><b>Önceki ses</b><small>Karşılaştırmak için, geçen sefer dinlediğin</small></span><em aria-hidden="true">▶</em></button>
 </section>
 <section lang="ja">
 <div class="top"><h2>日本語</h2><button class="all" type="button" data-l="ja">▶ すべて再生</button></div>
-<button class="row" type="button" data-l="ja" data-src="ses/ja/dunya.mp3"><i style="background:radial-gradient(circle at 32% 32%,#7cc4ff,#1d5fae 50%,#071225)"></i><span><b>地球</b><small>地球。わたしたちが知る、ただひとつの、いのちの星です。表面のほとんどは海におおわれ、目に見えない磁場が、太陽からの有害な粒子を防いでくれます。</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="ja" data-src="ses/ja/ay.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f1efe9,#99958e 50%,#1b1a19)"></i><span><b>月</b><small>月。地球にずっと寄りそう、たいせつな仲間です。海の満ち引きを起こし、いつも同じ顔を、わたしたちに見せています。</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="ja" data-src="ses/ja/saturn.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f7e6b8,#c8a468 50%,#2c2010)"></i><span><b>土星</b><small>土星。氷と岩でできた、みごとな環で知られるガスの惑星です。とても軽いので、もし大きなプールがあれば、水に浮かんでしまいます。</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="ja" data-src="ses/ja/gunes.mp3"><i style="background:radial-gradient(circle at 32% 32%,#fffbe6,#ffc84a 50%,#d9691a)"></i><span><b>太陽</b><small>太陽。わたしたちに、いのちを与えてくれる星です。その光は、およそ八分かけて、地球に届きます。</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="ja" data-src="ses/ja/karadelik.mp3"><i style="background:radial-gradient(circle at 50% 50%,#000 45%,#ffb25e 52%,#3a1605 72%)"></i><span><b>ブラックホール</b><small>ブラックホール。重力がとても強く、近づきすぎた光さえ、二度と戻れません。明るく見えるのは、まわりを高速で回る、熱いガスです。</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="ja" data-src="ses/adaylar/ja1.mp3"><span><b>1. 女性</b><small>やさしいプラネタリウムの案内役</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="ja" data-src="ses/adaylar/ja2.mp3"><span><b>2. 男性</b><small>落ち着いた深い声の語り手</small></span><em aria-hidden="true">▶</em></button>
+<button class="row old" type="button" data-l="ja" data-src="ses/ja/dunya.mp3"><span><b>前の声</b><small>くらべるための前回の声</small></span><em aria-hidden="true">▶</em></button>
 </section>
 <section lang="en">
 <div class="top"><h2>English</h2><button class="all" type="button" data-l="en">▶ Play all</button></div>
-<button class="row" type="button" data-l="en" data-src="ses/en/dunya.mp3"><i style="background:radial-gradient(circle at 32% 32%,#7cc4ff,#1d5fae 50%,#071225)"></i><span><b>Earth</b><small>Earth. The only home of life we know. Oceans cover most of its surface, and an invisible magnetic field shields us from harmful particles streaming from the Sun.</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="en" data-src="ses/en/ay.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f1efe9,#99958e 50%,#1b1a19)"></i><span><b>The Moon</b><small>The Moon. Earth&#x27;s faithful companion. It pulls the tides across our seas, and always shows us the very same face.</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="en" data-src="ses/en/saturn.mp3"><i style="background:radial-gradient(circle at 32% 32%,#f7e6b8,#c8a468 50%,#2c2010)"></i><span><b>Saturn</b><small>Saturn. A gas giant, famous for its magnificent rings of ice and rock. It is so light that, in a big enough pool, it would float.</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="en" data-src="ses/en/gunes.mp3"><i style="background:radial-gradient(circle at 32% 32%,#fffbe6,#ffc84a 50%,#d9691a)"></i><span><b>The Sun</b><small>The Sun. The star that gives us life. Deep in its heart, millions of tons of hydrogen turn into helium every second. Its light takes about eight minutes to reach us.</small></span><em aria-hidden="true">▶</em></button>
-<button class="row" type="button" data-l="en" data-src="ses/en/karadelik.mp3"><i style="background:radial-gradient(circle at 50% 50%,#000 45%,#ffb25e 52%,#3a1605 72%)"></i><span><b>A black hole</b><small>A black hole. Its gravity is so strong that even light, if it comes too close, can never return. The bright part you see is hot gas, racing around it.</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="en" data-src="ses/adaylar/en1.mp3"><span><b>1. Woman</b><small>Warm and friendly</small></span><em aria-hidden="true">▶</em></button>
+<button class="row" type="button" data-l="en" data-src="ses/adaylar/en2.mp3"><span><b>2. Man</b><small>Deep-voiced nature narrator</small></span><em aria-hidden="true">▶</em></button>
+<button class="row old" type="button" data-l="en" data-src="ses/en/dunya.mp3"><span><b>Previous voice</b><small>The one from last time, to compare</small></span><em aria-hidden="true">▶</em></button>
 </section>
 </main>
 <script>
