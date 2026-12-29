@@ -22,6 +22,8 @@ Kozmik tozdan başlayıp küçük cisimleri yutarak gezegene, yıldıza ve kara 
 - Gerçek yarıçapa göre dizilmiş 264 evrim aşaması ve 10 bölümlük hikaye
 - Yanından geçilen dev dünyalar: Satürn, Jüpiter, Güneş, Betelgeuse ve diğerleri
 - Gerçek eksen eğikliği, halka, renk ve şekiller (uzak ötegezegenlerin yüzeyi tahminidir)
+- 6 dil: Türkçe, İngilizce, Japonca, Almanca, İspanyolca, Fransızca
+- Gezegenleri ve soruları sesli okuyan anlatıcı (cihazın kendi sesleriyle)
 - Keşif atlası, bilgi kartları ve 32 bilgi sorusu
 - Kütleçekim sapanı ve yan görevler
 - 6 geliştirme, 4 geçici güçlendirme ve kombo sistemi
