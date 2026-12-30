@@ -47,4 +47,4 @@ Oyun sırasında ekranda yalnızca ad şeridi, KP, ⚙, küçük radar ve iki ha
 - **iPhone (Safari):** Daha Fazla (•••) → Paylaş → Ana Ekrana Ekle → "Web Uygulaması Olarak Aç" açık → Ekle
 - **Android (Chrome):** ⋮ → Yükle ve kısayol oluştur (eski sürümlerde Ana ekrana ekle) → Yükle
 
-Bir kez açıldıktan sonra internet olmadan da açılır; anlatım kayıtları için internet gerekir.
+Bir kez açıldıktan sonra internet olmadan da açılır. Bir kez dinlenen anlatımlar da internetsiz çalar.

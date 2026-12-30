@@ -1353,7 +1353,7 @@
     <div id="startOverlay" class="ortu fixed inset-0 z-20 flex items-center justify-center bg-slate-950/45">
         <div class="glass-panel rounded-3xl p-6 max-w-md w-full text-center border border-indigo-400/25 max-h-full overflow-y-auto modal-scroll">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-[11px] font-semibold mb-3">
-                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v19.0 • <span id="menuStageCount">264</span> AŞAMA
+                <span>✦</span> TEKİLLİK GÜNLÜĞÜ • v19.1 • <span id="menuStageCount">264</span> AŞAMA
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-sky-300 via-indigo-200 to-amber-200 bg-clip-text text-transparent">
                 KOZMİK EVRİM
@@ -1736,7 +1736,7 @@
             "İlk Kıvılcım",
             "DALGA",
             "İTKİ",
-            "TEKİLLİK GÜNLÜĞÜ • v19.0 •",
+            "TEKİLLİK GÜNLÜĞÜ • v19.1 •",
             "AŞAMA",
             "KOZMİK EVRİM",
             "Bir kozmik toz zerresinden kendi ekseninde dönen gerçekçi dünyalara, yıldızlara ve zamanı büken kara deliklere evril. Gezegenine dokunup çekirdeğini geliştir, gök olaylarının peşine düş.",
@@ -2546,7 +2546,7 @@
             "First Spark",
             "WAVE",
             "BOOST",
-            "SINGULARITY LOG • v19.0 •",
+            "SINGULARITY LOG • v19.1 •",
             "STAGES",
             "COSMIC EVOLUTION",
             "Grow from a speck of cosmic dust into realistic spinning worlds, stars and black holes that bend time. Tap your planet to upgrade its core and chase the wonders of the sky.",
@@ -3355,7 +3355,7 @@
             "最初の火花",
             "波動",
             "加速",
-            "特異点の記録 • v19.0 •",
+            "特異点の記録 • v19.1 •",
             "段階",
             "宇宙進化",
             "小さな宇宙のちりから、自転するリアルな惑星、恒星、そして時間をゆがめるブラックホールへと進化しよう。自分の惑星をタップしてコアを強化し、空の不思議を追いかけよう。",
@@ -4164,7 +4164,7 @@
             "Der erste Funke",
             "WELLE",
             "SCHUB",
-            "LOGBUCH DER SINGULARITÄT • v19.0 •",
+            "LOGBUCH DER SINGULARITÄT • v19.1 •",
             "STUFEN",
             "KOSMISCHE EVOLUTION",
             "Werde vom kosmischen Staubkorn zu realistischen Welten, zu Sternen und zu Schwarzen Löchern, die die Zeit krümmen. Tippe auf deinen Planeten, um den Kern zu verbessern, und folge den Wundern am Himmel.",
@@ -4973,7 +4973,7 @@
             "La primera chispa",
             "ONDA",
             "IMPULSO",
-            "DIARIO DE LA SINGULARIDAD • v19.0 •",
+            "DIARIO DE LA SINGULARIDAD • v19.1 •",
             "ETAPAS",
             "EVOLUCIÓN CÓSMICA",
             "Pasa de mota de polvo cósmico a mundos realistas, estrellas y agujeros negros que curvan el tiempo. Toca tu planeta para mejorar su núcleo y persigue las maravillas del cielo.",
@@ -5782,7 +5782,7 @@
             "La première étincelle",
             "ONDE",
             "ÉLAN",
-            "JOURNAL DE LA SINGULARITÉ • v19.0 •",
+            "JOURNAL DE LA SINGULARITÉ • v19.1 •",
             "ÉTAPES",
             "ÉVOLUTION COSMIQUE",
             "Pars d'un grain de poussière cosmique et deviens un monde réaliste, une étoile, puis un trou noir qui courbe le temps. Touche ta planète pour améliorer son noyau et poursuis les merveilles du ciel.",
@@ -8020,7 +8020,7 @@
 
         // Bilgi yazısı yeni dünyada kısa süre görünür, sonra ekran yine oyuna kalır.
         // Anlatıcı kendiliğinden okuyorsa yazı kapalı başlar; oyuncu ayarlardan seçerse onun dediği olur.
-        const textsOn = () => typeof meta.texts === 'boolean' ? meta.texts : meta.narr !== 'auto' || (lang !== 'tr' && !Narrator.synth);
+        const textsOn = () => typeof meta.texts === 'boolean' ? meta.texts : meta.narr !== 'auto' || !Narrator.able();
         let factT = 0;
         function showFact(always) {
             factT = always || textsOn() ? Math.min(6.5, Math.max(3.5, evoToastFact.textContent.length / (lang === 'ja' ? 12 : 24))) : 0;
@@ -9220,6 +9220,8 @@
             powerSpawnTimer = 12;
             sky = null;
             skyPast = [];
+            skyNext = null;
+            bigSoon = -1;
             skyIdle = 19; // ilk olay, oyuna alışınca
             dayPrev = null;
             chunks = [];
@@ -9561,16 +9563,22 @@
 
         const SILENT_WAV = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
 
+        const CLIP_BOX = 'kozmik-ses-1'; // telefonda saklanan kayıtlar (kayıtlar değişirse sayı artar)
         const Narrator = {
             player: null,
             synth: window.speechSynthesis || null,
             token: 0,
             speaking: false,
-            about: -1,    // şu an anlatılan aşama
+            about: -1,     // şu an anlatılan aşama
             ending: false, // son parça çalıyor
-            later: [],    // sırada bekleyen gök olayları: [kayıt, son geçerlilik]
+            later: [],     // sırada bekleyen gök olayları: [kayıt, son geçerlilik]
             waiting: null,
-            keep: [],
+            talk: null,    // telefonun sesiyle söylenen söz (bellekte tutulmazsa bazı tarayıcılar yarıda keser)
+            hushAt: -1e9,  // telefonun sesi en son ne zaman susturuldu
+            offAt: -1e9,   // bir kayıt en son ne zaman indirilemedi
+            fetching: 0,   // kaydı inen anlatımın sıra numarası
+            wake: null,    // telefon dokunuş bekliyor: ilk dokunuşta kaldığı yerden sürer
+            clips: new Map(), // bellekteki kayıtlar: dosya → { src, p }
 
             voicesFor(l) {
                 if (!this.synth) return [];
@@ -9606,27 +9614,36 @@
                     .replace(/\s*[(（]([^)）]*)[)）]/g, ', $1')
                     .replace(/[•×]/g, ',').replace(/\s+/g, ' ').trim();
             },
+            // Telefonun sesini susturur. iPhone bu komutu geç işler ve o arada söylenen yeni sözü de siler;
+            // bu yüzden yalnızca gerçekten konuşurken gönderilir, yeni söz de biraz bekler
+            hush() {
+                if (!this.talk) return;
+                this.talk = null;
+                this.synth.cancel();
+                this.hushAt = performance.now();
+            },
             stop() {
                 this.token++;
-                this.waiting = null;
+                this.waiting = this.wake = null;
                 this.later = [];
                 this.about = -1;
                 if (this.player) this.player.pause();
-                if (this.synth) this.synth.cancel();
+                this.hush();
                 this.setState(false);
             },
-            setState(on) {
+            // Konuşma sürerken oyun sesleri kısılır. Kayıt daha iniyorsa (soon) kısılmaz
+            setState(on, soon) {
                 this.speaking = on;
                 speakBtn.classList.toggle('speaking', on);
-                // Konuşma sürerken oyun sesleri kısılır
                 const a = SoundEngine;
-                if (a.master && a.enabled) a.master.gain.setTargetAtTime(on ? 0.1 : 0.42, a.ctx.currentTime, 0.12);
+                if (a.master && a.enabled) a.master.gain.setTargetAtTime(on && !soon ? 0.1 : 0.42, a.ctx.currentTime, 0.12);
             },
             // Bu dünyanın hikayesi sürüyor mu? Son saniyesinde dönüşüme izin verilir, geçiş akıcı olur
             telling(i) {
                 if (meta.narr !== 'auto') return false;
                 if (this.waiting === i) return true;
                 if (!this.speaking || this.about !== i) return false;
+                if (this.fetching === this.token) return true;
                 const a = this.player;
                 return !(this.ending && a && a.duration > 0 && (a.duration - a.currentTime) / (a.playbackRate || 1) < 0.9);
             },
@@ -9634,7 +9651,7 @@
             cut() {
                 const a = this.player, i = this.about;
                 if (!this.speaking || i < 0) return;
-                if (this.ending && a && a.duration > 0 && a.currentTime / a.duration > 0.6) return;
+                if (this.fetching !== this.token && this.ending && a && a.duration > 0 && a.currentTime / a.duration > 0.6) return;
                 game.spoken.delete(i);
                 for (const f of this.filesOf(i) || [getStageFact(i)]) game.told.delete(f);
             },
@@ -9654,26 +9671,29 @@
                 if (w !== null) this.tellStage(w);
             },
             tellEvent(key, ttl) {
-                if (meta.narr !== 'auto' || !this.hasClip(key) || game.told.has(key)) return false;
+                if (meta.narr !== 'auto' || !this.hasClip(key) || game.told.has(key) || this.offline()) return false;
                 this.prefetch([key]);
                 if (this.speaking) {
                     if (!this.later.some(l => l[0] === key)) this.later.push([key, performance.now() + (ttl || 9000)]);
                     return false;
                 }
                 game.told.add(key);
-                this.playFiles([key], () => this.nextUp());
+                this.playFiles([key], () => this.silent([key]));
                 return true;
             },
+
+            // --- Telefonun kendi sesi: masalcı kaydı olmayan dillerde ---
             say(parts) {
-                if (!this.synth) return this.setState(false);
-                const mine = ++this.token;
+                const s = this.synth;
+                if (!s) return this.setState(false);
+                const mine = ++this.token, alive = () => mine === this.token;
                 this.about = -1;
                 this.ending = false;
-                if (this.player) this.player.pause();
-                this.synth.cancel();
-                const text = parts.map(q => this.clean(q)).filter(Boolean);
+                this.wake = null;
+                if (this.player && !this.player.paused) this.player.pause();
+                this.hush();
                 const lines = [];
-                for (const q of text) {
+                for (const q of parts.map(t => this.clean(t)).filter(Boolean)) {
                     // Cümle sonlarından böl; "2.5" ve "4,2" gibi sayılar bütün kalır
                     let buf = '';
                     for (const c of q.replace(/([.!?;。！？])(\s+|(?=[^\s\d.!?;。！？,)]))/g, '$1\n').split('\n')) {
@@ -9685,14 +9705,14 @@
                     }
                     if (buf.trim()) lines.push(buf.trim());
                 }
-                const voice = this.pick();
-                const next = (i) => {
-                    if (mine !== this.token) return;
+                const voice = this.pick(), speed = lang === 'ja' ? 6.5 : 13; // saniyedeki harf, aşağı yukarı
+                const next = (i, from, tries) => {
+                    if (!alive()) return;
                     if (i >= lines.length) {
-                        this.nextUp();
-                        return;
+                        this.talk = null;
+                        return this.nextUp();
                     }
-                    const u = new SpeechSynthesisUtterance(lines[i]);
+                    const text = lines[i].slice(from), u = new SpeechSynthesisUtterance(text), sent = performance.now();
                     u.lang = LANG_INFO[lang][1];
                     if (voice) {
                         u.voice = voice;
@@ -9701,22 +9721,49 @@
                     // Hafif değişen ton ve hız, düz okumayı kırar; başlık daha ağır okunur
                     u.rate = meta.rate * (i === 0 ? 0.94 : 1 + (i % 2 ? 0.02 : -0.01));
                     u.pitch = i === 0 ? 1.04 : i % 2 ? 1 : 0.98;
-                    let done = false;
-                    const go = () => {
+                    const guess = text.length / speed / u.rate * 1000;
+                    let done = false, begun = 0, word = 0;
+                    const leave = (then) => {
                         if (done) return;
                         done = true;
-                        setTimeout(() => next(i + 1), i === 0 ? 260 : 130); // nefes payı
+                        clearInterval(guard);
+                        if (alive()) then();
                     };
-                    u.onend = go;
-                    u.onerror = go;
-                    this.keep = [u]; // bazı tarayıcılar bellekte tutulmayan konuşmayı yarıda keser
-                    this.synth.speak(u);
+                    const go = () => leave(() => setTimeout(next, i === 0 ? 260 : 130, i + 1, 0, 0)); // nefes payı
+                    // Söz yarıda kesildi: baştan değil, kaldığı sözcükten sürer
+                    const again = (wait) => leave(() => (tries >= 3 ? next(i + 1, 0, 0) : setTimeout(next, wait || 250, i, from + (word > 3 ? word : 0), tries + 1)));
+                    u.onstart = () => { begun = performance.now(); };
+                    u.onboundary = (e) => { word = Math.max(word, e.charIndex || 0); };
+                    u.onend = () => (guess > 1500 && performance.now() - (begun || sent) < guess * 0.3 ? again() : go());
+                    u.onerror = (e) => (/interrupted|canceled/.test(e.error) ? again(450) : go());
+                    // Nöbetçi: telefon bittiğini haber vermezse ya da sözü yutarsa anlatım takılı kalmaz
+                    const guard = setInterval(() => {
+                        if (!alive()) return clearInterval(guard);
+                        const now = performance.now(), idle = !s.speaking && !s.pending;
+                        if (s.paused) s.resume();
+                        if (!begun) {
+                            if (idle && now - sent > 700) again();
+                        } else if (idle) {
+                            if (now - begun > 400) (now - begun > guess * 0.55 ? go : again)();
+                        } else if (now - begun > guess * 2.4 + 4000) {
+                            s.cancel();
+                            again(450);
+                        }
+                    }, 200);
+                    this.talk = u;
+                    s.speak(u);
                 };
                 this.setState(true);
-                setTimeout(() => next(0), 60);
+                const wait = 420 - (performance.now() - this.hushAt);
+                if (wait > 0) setTimeout(next, wait, 0, 0, 0);
+                else next(0, 0, 0);
             },
-            // Kayıt varsa onu çalar; yoksa ya da açılmazsa verilen yedeği (telefonun sesi) kullanır
+
+            // --- Masalcı kayıtları ---
             hasClip: (f) => !!VOICED[lang] && !VOICED[lang].includes(f),
+            offline() { return performance.now() - this.offAt < 15000; },
+            // Şu an sesli anlatabiliyor mu? Anlatamıyorsa bilgi yazısı görünür
+            able() { return VOICED[lang] ? !this.offline() : !!this.synth; },
             filesOf(i) {
                 const files = RECORDED[getStage(i).name] || (i >= STAGES.length ? ['sonsuz'] : null);
                 if (!files || !VOICED[lang]) return null;
@@ -9724,43 +9771,163 @@
                 const f = files[files.length - 1];
                 return this.hasClip(f) ? [f] : null;
             },
+            // Kaydı çalmadan önce bütünüyle indirir: ses başlayınca internet beklenmez, yarıda kesilmez.
+            // Bir kez inen kayıt telefonda da saklanır, sonraki oyunda hemen başlar
+            load(file) {
+                const url = `ses/${lang}/${file}.mp3`, old = this.clips.get(url);
+                if (old && !old.bad) {
+                    this.clips.delete(url);
+                    this.clips.set(url, old); // son kullanılan en sona
+                    return old;
+                }
+                const c = { url, src: '', bad: false };
+                c.p = (async () => {
+                    if (location.protocol === 'file:') return (c.src = url);
+                    let box = null, b = null;
+                    try {
+                        box = await caches.open(CLIP_BOX);
+                        const hit = await box.match(url);
+                        b = hit ? await hit.blob() : null;
+                    } catch (_) { box = null; }
+                    for (let n = 0; n < 4 && !b; n++) {
+                        if (n) await new Promise(r => setTimeout(r, [0, 300, 900, 2000][n]));
+                        const cut = new AbortController(), late = setTimeout(() => cut.abort(), 20000); // kopmuş bağlantıda asılı kalmasın
+                        try {
+                            const r = await fetch(url, { signal: cut.signal });
+                            if (r.status === 404) break;
+                            if (r.ok) b = await r.blob();
+                            if (b && b.size < 500) b = null;
+                            if (b && box) {
+                                box.put(url, new Response(b, { headers: { 'Content-Type': 'audio/mpeg' } })).catch(() => {});
+                                if (Math.random() < 0.04) box.keys().then(k => k.slice(0, Math.max(0, k.length - 700)).forEach(q => box.delete(q))).catch(() => {});
+                            }
+                        } catch (_) {
+                            if (navigator.onLine === false) break;
+                        } finally {
+                            clearTimeout(late);
+                        }
+                    }
+                    if (b) c.src = URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' }));
+                    c.bad = !c.src;
+                    return c.src;
+                })();
+                this.clips.set(url, c);
+                for (const [k, v] of this.clips) { // en eskiler bellekten çıkar
+                    if (this.clips.size <= 36) break;
+                    if (v === c || (this.player && v.src && this.player.src === v.src)) continue;
+                    if (v.src.startsWith('blob:')) URL.revokeObjectURL(v.src);
+                    this.clips.delete(k);
+                }
+                return c;
+            },
+            prefetch(files) {
+                if (location.protocol !== 'file:') for (const f of files || []) this.load(f);
+            },
+            // Birazdan gerekecek olay ve soru kayıtları
+            soon(files) {
+                if (meta.narr === 'auto' && !this.offline()) this.prefetch(files.filter(f => this.hasClip(f)));
+            },
+            // Önce gereken kayıt, o inince sonrakiler: yavaş internette sırayı bozmaz
+            async prepare(i) {
+                if (location.protocol === 'file:') return;
+                for (const n of [i, i + 1, i + 2]) for (const f of this.filesOf(n) || []) {
+                    await this.load(f).p;
+                    if (this.offline()) return;
+                }
+            },
+            // Menüdeyken ilk hikaye hazırlanır: düğmeye basınca hemen başlar
+            warm() {
+                if (meta.narr !== 'auto' || location.protocol === 'file:' || !VOICED[lang]) return;
+                const d = loadSave();
+                (d ? this.prepare(Math.floor(d.stage)) : Promise.resolve()).then(() => this.prepare(0));
+            },
             playRecorded(i, fallback) {
                 this.playFiles(this.filesOf(i), fallback);
             },
             playFiles(files, fallback) {
                 if (!files) return fallback();
-                let part = 0;
-                const mine = ++this.token;
+                const mine = ++this.token, alive = () => mine === this.token;
+                this.hush();
                 this.about = -1;
-                this.ending = files.length === 1;
-                if (this.synth) this.synth.cancel();
+                this.wake = null;
                 const a = this.player || (this.player = new Audio());
-                const done = () => {
-                    if (mine === this.token) this.nextUp();
-                };
-                const playPart = () => {
-                    const now = part;
-                    // Aynı parçanın hatası iki yoldan (error olayı ve play() reddi) gelebilir; bir kez sayılır
-                    const failed = () => {
-                        if (mine !== this.token || now !== part) return;
-                        part = files.length;
-                        if (now === 0) fallback();
-                        else done();
-                    };
-                    a.onended = () => {
-                        if (mine !== this.token || now !== part) return;
-                        if (++part < files.length) playPart();
-                        else done();
-                    };
-                    a.onerror = failed;
-                    this.ending = part === files.length - 1;
-                    a.src = `ses/${lang}/${files[part]}.mp3`;
-                    a.playbackRate = Math.max(0.75, Math.min(1.3, meta.rate / 0.95));
+                let part = 0, loading = true, src = '', last = -1, still = 0, tries = 0;
+                this.load(files[0]).p.then(() => { if (alive()) files.slice(1).forEach(f => this.load(f)); });
+                const play = () => {
                     const pr = a.play();
-                    if (pr) pr.catch(failed);
+                    if (pr) pr.then(() => { this.playerReady = true; }, (e) => {
+                        if (alive() && e.name === 'NotAllowedError') this.wake = play;
+                    });
                 };
-                this.setState(true);
+                const start = (at) => {
+                    last = -1;
+                    a.src = src;
+                    a.defaultPlaybackRate = a.playbackRate = Math.max(0.75, Math.min(1.3, meta.rate / 0.95));
+                    if (at > 0) a.addEventListener('loadedmetadata', () => { if (alive()) a.currentTime = at; }, { once: true });
+                    play();
+                };
+                const finish = () => {
+                    clearInterval(guard);
+                    if (alive()) this.nextUp();
+                };
+                const partDone = () => {
+                    if (!alive() || loading) return;
+                    if (++part < files.length) playPart();
+                    else finish();
+                };
+                // Nöbetçi: ses kendiliğinden durursa (bildirim, arama, takılma) kaldığı yerden sürdürür
+                const guard = setInterval(() => {
+                    if (!alive()) return clearInterval(guard);
+                    if (loading || this.wake || document.hidden) return;
+                    const t = a.currentTime;
+                    if (t !== last) {
+                        last = t;
+                        still = 0;
+                        return;
+                    }
+                    if (++still < (!t ? 10 : a.paused ? 2 : 4)) return;
+                    still = 0;
+                    if (a.ended || (a.duration > 0 && t > a.duration - 0.2) || ++tries > 5) partDone();
+                    else if (a.paused) play();
+                    else start(t);
+                }, 250);
+                const playPart = async () => {
+                    const now = part, c = this.load(files[now]);
+                    this.ending = now === files.length - 1;
+                    loading = true;
+                    this.fetching = mine;
+                    if (!c.src) await Promise.race([c.p, new Promise(r => setTimeout(r, 10000))]);
+                    if (!alive()) return;
+                    if (!c.src) {
+                        if (now) return finish();
+                        clearInterval(guard);
+                        return fallback();
+                    }
+                    loading = false;
+                    this.fetching = 0;
+                    still = tries = 0;
+                    src = c.src;
+                    a.onended = partDone;
+                    a.onerror = () => {
+                        if (!alive() || loading) return;
+                        if (src === c.url) return partDone();
+                        src = c.url; // bellekteki kopya açılmadıysa asıl dosya denenir
+                        start(0);
+                    };
+                    this.setState(true);
+                    start(0);
+                };
+                this.setState(true, true);
                 playPart();
+            },
+            // Kayıt inmedi (internet yok): kötü bir sesle okumak yerine yazısı görünür, bağlantı gelince yine anlatır
+            silent(files) {
+                this.offAt = performance.now();
+                for (const f of files) game.told.delete(f);
+                if (this.about >= 0) game.spoken.delete(this.about);
+                this.waiting = null;
+                this.nextUp();
+                if (game.state === 'playing') showFact(true);
             },
             // Düğmeyle: her zaman baştan sona okur
             sayStage(i) {
@@ -9772,8 +9939,9 @@
             // Kendiliğinden: küçülüp yeniden büyüyünce aynı cismi ve daha önce duyulan hikayeyi tekrarlamaz
             tellStage(i) {
                 if (game.spoken.has(i)) return;
-                game.spoken.add(i);
                 const files = this.filesOf(i);
+                if (files && this.offline()) return;
+                game.spoken.add(i);
                 if (!files) {
                     const fact = getStageFact(i), known = game.told.has(fact);
                     game.told.add(fact);
@@ -9782,7 +9950,7 @@
                 const fresh = files.filter(f => !game.told.has(f));
                 for (const f of fresh) game.told.add(f);
                 if (!fresh.length) return;
-                this.playFiles(fresh, () => this.sayStageDevice(i));
+                this.playFiles(fresh, () => this.silent(fresh));
                 this.about = i;
             },
             sayStageDevice(i, nameOnly) {
@@ -9793,8 +9961,7 @@
             // Art arda dönüşümlerde sözünü kesmez, bitince yalnızca en son dünyayı anlatır
             autoStage(i) {
                 if (meta.narr !== 'auto' || game.spoken.has(i)) return;
-                this.prefetch(this.filesOf(i));
-                this.prefetch(this.filesOf(i + 1));
+                if (!this.offline()) this.prepare(i);
                 if (this.speaking) this.waiting = i;
                 else this.tellStage(i);
             },
@@ -9805,7 +9972,7 @@
             // Telefonlar sesi ancak bir dokunuşla başlatır: kayıt çalar ilk dokunuşta sessizce açılır,
             // sonra gezegen değişince kendiliğinden konuşabilir
             unlockPlayer() {
-                if (this.playerReady || this.playerTrying || this.speaking) return;
+                if (this.playerReady || this.playerTrying || this.speaking || !VOICED[lang]) return;
                 const a = this.player || (this.player = new Audio());
                 this.playerTrying = true;
                 a.onended = a.onerror = null;
@@ -9815,20 +9982,17 @@
                 if (pr) pr.then(ok, () => { this.playerTrying = false; });
                 else ok();
             },
-            // Sıradaki kayıtları önceden indirir, anlatım gecikmeden başlar
-            fetched: {},
-            prefetch(files) {
-                if (location.protocol === 'file:') return;
-                for (const f of files || []) {
-                    const url = `ses/${lang}/${f}.mp3`;
-                    if (this.fetched[url]) continue;
-                    this.fetched[url] = true;
-                    fetch(url).catch(() => { this.fetched[url] = false; });
-                }
+            // Her dokunuşta: telefonun durdurduğu ses varsa kaldığı yerden sürer
+            touch() {
+                const w = this.wake, c = SoundEngine.ctx;
+                this.wake = null;
+                if (w) w();
+                else this.unlockPlayer();
+                if (c && c.state !== 'running' && !document.hidden) c.resume().catch(() => {});
             },
             unlock() {
                 // iOS ilk konuşmayı ancak dokunuşla başlatır
-                if (!this.synth || this.unlocked || meta.narr !== 'auto') return;
+                if (!this.synth || this.unlocked || meta.narr !== 'auto' || VOICED[lang]) return;
                 this.unlocked = true;
                 const u = new SpeechSynthesisUtterance(' ');
                 u.volume = 0;
@@ -9836,7 +10000,7 @@
             }
         };
 
-        for (const ev of ['touchend', 'click', 'keydown']) document.addEventListener(ev, () => Narrator.unlockPlayer(), { capture: true, passive: true });
+        for (const ev of ['touchend', 'click', 'keydown']) document.addEventListener(ev, () => Narrator.touch(), { capture: true, passive: true });
 
         const langModal = $id('langModal'), langSelect = $id('langSelect'), narrSelect = $id('narrSelect'), voiceSelect = $id('voiceSelect'), rateRange = $id('rateRange'), speakBtn = $id('speakBtn');
         function fillVoices() {
@@ -9847,7 +10011,7 @@
                 o.textContent = 'Masalcı (kayıtlı ses)';
                 voiceSelect.appendChild(o);
                 voiceSelect.disabled = true;
-                $id('voiceNote').textContent = 'Bütün anlatımlar masalcının sesiyle kaydedildi. İnternet yoksa telefonunun kendi sesi okur.';
+                $id('voiceNote').textContent = 'Bütün anlatımlar masalcının sesiyle kaydedildi. Bir kez duyduğun kayıtlar internetsiz de çalar.';
                 return;
             }
             const cur = Narrator.pick();
@@ -9939,9 +10103,10 @@
         // --- Sorular ---
         let quizSpeech = [], quizFiles = null;
         const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
-        function speakQuiz() {
-            const device = () => Narrator.say(quizSpeech);
-            if (quizFiles) Narrator.playFiles(quizFiles, device);
+        const quizNoOf = (q) => QUIZ.indexOf(q) + 1 || 'boy';
+        function speakQuiz(self) {
+            const files = quizFiles, device = () => Narrator.say(quizSpeech);
+            if (files) Narrator.playFiles(files, self === true ? () => Narrator.silent(files) : device);
             else device();
         }
         let quizTold = false;
@@ -9971,7 +10136,7 @@
             if (!quizReady || game.state !== 'playing') return;
             Narrator.cut();
             const [q, opts, why] = quizReady;
-            const quizNo = QUIZ.indexOf(quizReady) + 1 || 'boy';
+            const quizNo = quizNoOf(quizReady);
             const recorded = Narrator.hasClip(`soru-${quizNo}`) && Narrator.hasClip(`cevap-${quizNo}`);
             quizReady = null;
             quizTimer = 80;
@@ -10008,7 +10173,7 @@
                     res.classList.remove('hidden');
                     quizSpeech = [ok ? T('Doğru!') : T('Doğrusu: {0}.', T(opts[0])), T(why)];
                     if (recorded) quizFiles = [pickOne(ok ? ['dogru-1', 'dogru-2', 'dogru-3'] : ['yanlis-1', 'yanlis-2']), `cevap-${quizNo}`];
-                    if (meta.narr === 'auto' && (recorded || lang !== 'tr')) speakQuiz();
+                    if (meta.narr === 'auto' && (recorded || lang !== 'tr')) speakQuiz(true);
                     done.classList.remove('hidden');
                 });
                 box.appendChild(b);
@@ -10016,7 +10181,7 @@
             });
             quizSpeech.push(btns.map(b => b.textContent).join(', '));
             openSheet(quizModal);
-            if (meta.narr === 'auto' && (recorded || lang !== 'tr')) speakQuiz();
+            if (meta.narr === 'auto' && (recorded || lang !== 'tr')) speakQuiz(true);
         }
 
         // --- Yan görevler ---
@@ -10049,6 +10214,7 @@
                 quizTimer -= dt;
                 if (quizTimer <= 0) {
                     quizReady = makeQuiz();
+                    Narrator.soon(['soru-', 'cevap-'].map(a => a + quizNoOf(quizReady)).concat(['dogru-1', 'dogru-2', 'dogru-3', 'yanlis-1', 'yanlis-2']));
                     quizBtn.classList.remove('invisible');
                     quizBtn.title = T('Soru: +{0} KP', quizReward());
                     if (!quizTold) notify('🎓 ' + T('Soru: +{0} KP', quizReward()), 2.8);
@@ -10228,6 +10394,7 @@
             startOverlay.classList.remove('hidden');
             game.state = 'menu';
             refreshMenu();
+            Narrator.warm();
         }
 
         function triggerGameOver(reason) {
@@ -11822,8 +11989,7 @@
                 icon: '🛰️', dur: 19, w: 3,
                 when: (t) => t !== 'blackhole',
                 start(e) {
-                    const left = Object.keys(CRAFT).filter(k => !game.skySeen['arac_' + k]), all = left.length ? left : Object.keys(CRAFT);
-                    e.kind = all[Math.floor(Math.random() * all.length)];
+                    e.kind = e.kind || pickCraft();
                     game.skySeen['arac_' + e.kind] = 1;
                     const p = game.player, s = spanOf(), a = Math.random() * TAU, side = (Math.random() < 0.5 ? -1 : 1) * p.visualRadius * 3.8;
                     e.a = a;
@@ -13851,6 +14017,10 @@
         // Büyük anlar: belli aşamalarda gelen, ödülü büyük gösteriler [aşama, olay, KP]
         const BIG_MOMENTS = [[60, 'theia', 120], [120, 'halka', 220], [180, 'kilonova', 340], [240, 'gokada', 500]];
 
+        const pickCraft = () => {
+            const all = Object.keys(CRAFT), left = all.filter(k => !game.skySeen['arac_' + k]);
+            return pickOne(left.length ? left : all);
+        };
         const skyFits = (id) => {
             const d = SKY[id], i = game.player.stage;
             return i >= (d.from || 0) && i <= (d.to || 1e9) && (!d.when || d.when(getStage(i).type, i));
@@ -13882,10 +14052,17 @@
                 return 0;
             }
         }
-        function startSky(id, big) {
+        let skyNext = null, bigSoon = -1;
+        function planSky() {
+            const id = pickSky(), kind = id === 'arac' ? pickCraft() : '';
+            if (!id) return;
+            skyNext = { id, kind };
+            Narrator.soon(['olay-' + (kind || id)].concat(id === 'dalga' ? 'olay-ikili' : id === 'uydu' ? 'olay-ay' : []));
+        }
+        function startSky(id, big, craft) {
             id = id || pickSky();
             if (!id) return endSky();
-            sky = { id, t: 0, big };
+            sky = { id, t: 0, big, kind: craft };
             const d = SKY[id];
             skyCall('start');
             if (!sky) return;
@@ -13926,8 +14103,17 @@
                     startSky(next[1], next[2]);
                     return;
                 }
+                if (next && bigSoon !== game.bigIdx && game.player.stage + 3 >= next[0]) {
+                    bigSoon = game.bigIdx;
+                    Narrator.soon(['olay-' + next[1]]);
+                }
                 skyIdle -= dt;
-                if (skyIdle <= 0) startSky();
+                if (skyIdle < 8 && !skyNext) planSky();
+                if (skyIdle > 0) return;
+                const n = skyNext;
+                skyNext = null;
+                if (n && skyFits(n.id)) startSky(n.id, 0, n.kind);
+                else startSky();
             }
         }
 
@@ -15934,6 +16120,7 @@
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) {
                 if (game.state === 'playing') openPauseModal();
+                else Narrator.stop();
                 if (SoundEngine.ctx) SoundEngine.ctx.suspend();
             } else if (SoundEngine.ctx) {
                 SoundEngine.ctx.resume();
@@ -15949,7 +16136,6 @@
 
         function beginPlay(save) {
             SoundEngine.init();
-            Narrator.unlock();
             startOverlay.classList.add('hidden');
             gameOverModal.classList.add('hidden');
             hudLayer.classList.remove('hidden');
@@ -15996,6 +16182,7 @@
             saveMeta();
             applyLanguage(meta.lang);
             fillVoices();
+            Narrator.warm();
         });
         const showNarr = () => {
             for (const id of ['speakBtn', 'cardSpeakBtn', 'quizSpeakBtn']) $id(id).classList.toggle('hidden', meta.narr === 'off');
@@ -16006,6 +16193,7 @@
             showNarr();
             if (meta.narr === 'off') Narrator.stop();
             Narrator.unlock();
+            Narrator.warm();
         });
         voiceSelect.addEventListener('change', () => {
             meta.voices[lang] = voiceSelect.value;
@@ -16084,8 +16272,10 @@
         const firstTime = !readStore(META_KEY);
         meta.lang = meta.lang || (meta.bestStage > 0 ? 'tr' : LANG_INFO[deviceLang] ? deviceLang : 'en');
         applyLanguage(meta.lang);
-        if (firstTime && lang === 'tr') meta.narr = 'auto'; // Türkçede masalcı kayıtlı: ilk oyunda kendiliğinden anlatır
+        if (firstTime && VOICED[lang]) meta.narr = 'auto'; // masalcının kaydı olan dillerde ilk oyunda kendiliğinden anlatır
         showNarr();
+        setTimeout(() => Narrator.warm(), 250);
+        if (window.caches) caches.keys().then(k => k.filter(x => x.startsWith('kozmik-ses-') && x !== CLIP_BOX).forEach(x => caches.delete(x))).catch(() => {});
 
         // =====================================================================
         // 14. ANA OYUN DÖNGÜSÜ
