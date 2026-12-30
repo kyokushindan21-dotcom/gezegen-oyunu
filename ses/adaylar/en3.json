@@ -1,0 +1,105 @@
+{
+ "dil": "en",
+ "tarif": "An older British man, wise storyteller, soft husky voice, speaking slowly and tenderly",
+ "ref": null,
+ "denemeler": [
+  {
+   "k": 0,
+   "sure": 319,
+   "heard": "This is Earth, our home. As far as we know, it's the only place in the whole universe with life. Do you know why it looks so blue from space? Because most of it is ocean.",
+   "score": 1.0,
+   "f0": 165,
+   "sec": 14.2,
+   "mos": 3.86,
+   "tr4": 0.467,
+   "dil": [
+    "en",
+    0.953
+   ]
+  },
+  {
+   "k": 1,
+   "sure": 295,
+   "heard": "This is Earth, our home. As far as we know, it's the only place in the whole universe with life. Do you know why it looks so blue from space? Because most of it is ocean.",
+   "score": 1.0,
+   "f0": 98,
+   "sec": 13.6,
+   "mos": 1.73,
+   "tr4": 0.543,
+   "dil": [
+    "en",
+    0.982
+   ]
+  },
+  {
+   "k": 2,
+   "sure": 291,
+   "heard": "This is Earth, our home. As far as we know, it's the only place in the whole universe with life. Do you know why it looks so blue from space? Because most of it is ocean.",
+   "score": 1.0,
+   "f0": 119,
+   "sec": 13.4,
+   "mos": 3.5,
+   "tr4": 0.522,
+   "dil": [
+    "en",
+    0.987
+   ]
+  },
+  {
+   "k": 3,
+   "sure": 321,
+   "heard": "This is Earth, our home. As far as we know, it's the only place in the whole universe with life. Do you know why it looks so blue from space? Because most of it is ocean.",
+   "score": 1.0,
+   "f0": 118,
+   "sec": 14.7,
+   "mos": 3.59,
+   "tr4": 0.49,
+   "dil": [
+    "en",
+    0.97
+   ]
+  }
+ ],
+ "secilen": 0,
+ "ornek": {
+  "saturn": {
+   "sure": 329,
+   "heard": "This is Saturn. The King of Rings. Those magnificent rings are made of ice and rock, and Saturn is so light, that in a big enough pool, it would float.",
+   "score": 1.0,
+   "f0": 166,
+   "sec": 14.7,
+   "mos": 2.84,
+   "tr4": 0.519,
+   "dil": [
+    "en",
+    0.993
+   ]
+  },
+  "karbonlu-kondrit": {
+   "sure": 253,
+   "heard": "A carbonaceous chondrite. One of the oldest stones in the solar system. Inside, it hides water and even the building blocks of life.",
+   "score": 1.0,
+   "f0": 140,
+   "sec": 11.0,
+   "mos": 3.17,
+   "tr4": 0.549,
+   "dil": [
+    "en",
+    0.984
+   ]
+  },
+  "olay-gelgit": {
+   "sure": 163,
+   "heard": "A star came too close to a black hole. The black hole stretched it like a thread and tore it apart. Catch the flying pieces!",
+   "score": 1.0,
+   "f0": 171,
+   "sec": 7.8,
+   "mos": 2.41,
+   "tr4": 0.529,
+   "dil": [
+    "en",
+    0.988
+   ]
+  }
+ }
+}

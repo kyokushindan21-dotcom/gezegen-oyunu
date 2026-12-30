@@ -1,1 +1,47 @@
-{"score": 1.0, "sec": 9.8, "take": 0, "heard": "This is Earth, our home. As far as we know, it's the only place in the whole universe with life. Do you know why it looks so blue from space? Because most of it is ocean."}
+{
+ "dil": "en",
+ "tarif": null,
+ "ref": "ses/adaylar/en2.mp3",
+ "denemeler": [],
+ "ornek": {
+  "saturn": {
+   "sure": 190,
+   "heard": "This is Saturn, the king of rings. Those magnificent rings are made of ice and rock, and Saturn is so light that in a big enough pool, it would float.",
+   "score": 1.0,
+   "f0": 104,
+   "sec": 8.6,
+   "mos": 3.35,
+   "tr4": 0.582,
+   "dil": [
+    "en",
+    0.995
+   ]
+  },
+  "karbonlu-kondrit": {
+   "sure": 194,
+   "heard": "a carbonaceous chondrite, one of the oldest stones in the solar system. Inside, it hides water, and even the building blocks of life.",
+   "score": 1.0,
+   "f0": 115,
+   "sec": 7.4,
+   "mos": 3.61,
+   "tr4": 0.62,
+   "dil": [
+    "en",
+    0.996
+   ]
+  },
+  "olay-gelgit": {
+   "sure": 181,
+   "heard": "A star came too close to a black hole. The black hole stretched it like a thread and tore it apart. Catch the flying pieces.",
+   "score": 1.0,
+   "f0": 109,
+   "sec": 6.7,
+   "mos": 3.5,
+   "tr4": 0.597,
+   "dil": [
+    "en",
+    0.998
+   ]
+  }
+ }
+}

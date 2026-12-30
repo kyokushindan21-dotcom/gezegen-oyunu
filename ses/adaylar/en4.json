@@ -1,0 +1,119 @@
+{
+ "dil": "en",
+ "tarif": "An elderly English grandfather with a warm, gently raspy voice, telling a bedtime story to a child, slow and tender, full of wonder",
+ "ref": null,
+ "denemeler": [
+  {
+   "k": 0,
+   "sure": 228,
+   "heard": "This is Earth, our home. As far as we know, it's the only place in the whole universe with life. Do you know why it looks so blue from space? Because most of it is ocean.",
+   "score": 1.0,
+   "f0": 116,
+   "sec": 12.5,
+   "mos": null,
+   "tr4": 0.44,
+   "dil": [
+    "en",
+    0.984
+   ]
+  },
+  {
+   "k": 1,
+   "sure": 275,
+   "heard": "This is Earth, our home. As far as we know, it's the only place in the whole universe with life. Do you know why it looks so blue from space? Because most of it is ocean.",
+   "score": 1.0,
+   "f0": 118,
+   "sec": 14.9,
+   "mos": null,
+   "tr4": 0.517,
+   "dil": [
+    "en",
+    0.994
+   ]
+  },
+  {
+   "k": 2,
+   "sure": 252,
+   "heard": "This is Earth, our home. As far as we know, it's the only place in the whole universe with life. Do you know why it looks so blue from space? Because most of it is ocean.",
+   "score": 1.0,
+   "f0": 185,
+   "sec": 13.9,
+   "mos": null,
+   "tr4": 0.575,
+   "dil": [
+    "en",
+    0.993
+   ]
+  },
+  {
+   "k": 3,
+   "sure": 257,
+   "heard": "This is Earth, our home. As far as we know, it's the only place in the whole universe with life. Do you know why it looks so blue from space? Because most of it is ocean.",
+   "score": 1.0,
+   "f0": 131,
+   "sec": 14.1,
+   "mos": null,
+   "tr4": 0.567,
+   "dil": [
+    "en",
+    0.98
+   ]
+  },
+  {
+   "k": 4,
+   "sure": 262,
+   "heard": "This is Earth, our home. As far as we know, it's the only place in the whole universe with life. Do you know why it looks so blue from space? Because most of it is ocean.",
+   "score": 1.0,
+   "f0": 106,
+   "sec": 14.6,
+   "mos": null,
+   "tr4": 0.453,
+   "dil": [
+    "en",
+    0.993
+   ]
+  }
+ ],
+ "secilen": 2,
+ "ornek": {
+  "saturn": {
+   "sure": 223,
+   "heard": "This is Saturn, the king of rings. Those magnificent rings are made of ice and rock, and Saturn is so light that in a big enough pool, it would float.",
+   "score": 1.0,
+   "f0": 171,
+   "sec": 12.3,
+   "mos": null,
+   "tr4": 0.608,
+   "dil": [
+    "en",
+    0.998
+   ]
+  },
+  "karbonlu-kondrit": {
+   "sure": 163,
+   "heard": "A carbonaceous chondrite, one of the oldest stones in the solar system, inside it hides water and even the building blocks of life.",
+   "score": 1.0,
+   "f0": 134,
+   "sec": 8.6,
+   "mos": null,
+   "tr4": 0.588,
+   "dil": [
+    "en",
+    0.999
+   ]
+  },
+  "olay-gelgit": {
+   "sure": 158,
+   "heard": "A star came too close to a black hole. The black hole stretched it like a thread and tore it apart. Catch the flying pieces.",
+   "score": 1.0,
+   "f0": 216,
+   "sec": 8.3,
+   "mos": null,
+   "tr4": 0.597,
+   "dil": [
+    "en",
+    0.998
+   ]
+  }
+ }
+}

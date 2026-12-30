@@ -1,0 +1,47 @@
+{
+ "dil": "en",
+ "tarif": null,
+ "ref": "ses/adaylar/tr4.mp3",
+ "denemeler": [],
+ "ornek": {
+  "saturn": {
+   "sure": 256,
+   "heard": "This is Saturn, the king of rings. Those magnificent rings are made of ice and rock. And Saturn is so light that in a big enough pool it would float.",
+   "score": 1.0,
+   "f0": 175,
+   "sec": 8.5,
+   "mos": 3.54,
+   "tr4": 0.94,
+   "dil": [
+    "en",
+    0.997
+   ]
+  },
+  "karbonlu-kondrit": {
+   "sure": 209,
+   "heard": "A carbonaceous chondrite, one of the oldest stones in the solar system, inside it hides water and even the building blocks of life.",
+   "score": 1.0,
+   "f0": 203,
+   "sec": 7.2,
+   "mos": 3.28,
+   "tr4": 0.909,
+   "dil": [
+    "en",
+    0.997
+   ]
+  },
+  "olay-gelgit": {
+   "sure": 183,
+   "heard": "A star came too close to a black hole. The black hole stretched it like a thread and tore it apart. Catch the flying pieces.",
+   "score": 1.0,
+   "f0": 173,
+   "sec": 6.4,
+   "mos": 3.59,
+   "tr4": 0.89,
+   "dil": [
+    "en",
+    0.99
+   ]
+  }
+ }
+}
