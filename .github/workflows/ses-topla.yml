@@ -1,0 +1,25 @@
+name: Biten kayıtları topla
+# Kayıt işi sürerken bitmiş parçaları dala koyar; denetim beklemeden başlasın diye
+on:
+  push:
+    branches: [ses-deneme]
+    paths: ['ses/topla.txt']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$(head -1 ses/topla.txt)" -D /tmp/parca || true
+          ls /tmp/parca | wc -l
+          mkdir -p ses/erken
+          for d in /tmp/parca/*/; do cp -r "$d". ses/erken/; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ses/erken && git commit -m "Biten kayıtlar (denetim için)" && git pull --rebase && git push
