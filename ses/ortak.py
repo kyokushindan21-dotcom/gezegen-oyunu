@@ -27,7 +27,7 @@ def ffmpeg(*a):
 
 
 TEMIZ = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
-         "silenceremove=start_periods=1:start_threshold=-50dB,areverse,loudnorm=I=-17:TP=-1.5:LRA=11,apad=pad_dur=0.2")
+         "silenceremove=start_periods=1:start_threshold=-50dB,areverse,adelay=60:all=1,loudnorm=I=-17:TP=-1.5:LRA=11,apad=pad_dur=0.2")  # baştaki kısa boşluk: telefon ilk heceyi yutmasın
 
 
 def mp3(wav, hedef, hiz="96k"):
@@ -97,7 +97,7 @@ _EB = dict(zip("zero oh one two three four five six seven eight nine ten eleven 
                [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]))
 _ET = dict(zip("twenty thirty forty fifty sixty seventy eighty ninety".split(), range(20, 100, 10)))
 _EY = [("colour", "color"), ("neighbour", "neighbor"), ("metre", "meter"), ("centre", "center"), ("grey", "gray"), ("favour", "favor"), ("sulphur", "sulfur"),
-       ("aluminium", "aluminum"), ("travell", "travel"), ("ise ", "ize "), ("odour", "odor"), ("harbour", "harbor"), ("mould", "mold"), ("okay", "ok")]
+       ("aluminium", "aluminum"), ("travell", "travel"), ("ise ", "ize "), ("odour", "odor"), ("harbour", "harbor"), ("mould", "mold"), ("okay", "ok"), ("eye-oh", "io"), ("see-tee", "ceti"), ("karon", "charon")]
 def _en(t):
     """Yazıyla ve rakamla yazılmış sayılar aynı biçime gelir: "four oh three" = 403, "one hundred and ten" = 110"""
     t = t.lower()
