@@ -9578,6 +9578,7 @@
             offAt: -1e9,   // bir kayıt en son ne zaman indirilemedi
             fetching: 0,   // kaydı inen anlatımın sıra numarası
             wake: null,    // telefon dokunuş bekliyor: ilk dokunuşta kaldığı yerden sürer
+            direct: false, // bu telefonda kayıtlar bellekten değil, asıl dosyadan çalıyor
             clips: new Map(), // bellekteki kayıtlar: dosya → { src, p }
 
             voicesFor(l) {
@@ -9866,6 +9867,12 @@
                     if (at > 0) a.addEventListener('loadedmetadata', () => { if (alive()) a.currentTime = at; }, { once: true });
                     play();
                 };
+                // Bellekteki kopya bu telefonda çalmıyorsa asıl dosyaya geçer (ya da tersi), sonrakilerde de onu kullanır
+                const swap = () => {
+                    const c = this.load(files[part]);
+                    src = src === c.url && c.src ? c.src : c.url;
+                    this.direct = src === c.url;
+                };
                 const finish = () => {
                     clearInterval(guard);
                     if (alive()) this.nextUp();
@@ -9887,9 +9894,12 @@
                     }
                     if (++still < (!t ? 10 : a.paused ? 2 : 4)) return;
                     still = 0;
-                    if (a.ended || (a.duration > 0 && t > a.duration - 0.2) || ++tries > 5) partDone();
+                    if (a.ended || (a.duration > 0 && t > a.duration - 0.2) || ++tries > (a.paused ? 16 : 5)) partDone();
                     else if (a.paused) play();
-                    else start(t);
+                    else {
+                        swap();
+                        start(t);
+                    }
                 }, 250);
                 const playPart = async () => {
                     const now = part, c = this.load(files[now]);
@@ -9906,12 +9916,12 @@
                     loading = false;
                     this.fetching = 0;
                     still = tries = 0;
-                    src = c.src;
+                    src = this.direct ? c.url : c.src;
                     a.onended = partDone;
                     a.onerror = () => {
                         if (!alive() || loading) return;
-                        if (src === c.url) return partDone();
-                        src = c.url; // bellekteki kopya açılmadıysa asıl dosya denenir
+                        if (++tries > 4) return partDone();
+                        swap();
                         start(0);
                     };
                     this.setState(true);
