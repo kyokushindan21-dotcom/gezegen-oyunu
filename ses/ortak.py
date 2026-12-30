@@ -60,7 +60,14 @@ def dogallik_kur():
     """Dinleyici puanı tahmini (UTMOS, 1-5): düşükse ses yapay ya da bozuk"""
     try:
         import librosa, torch
-        m = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
+        for n in range(4):  # yoğunlukta GitHub bazen geri çevirir
+            try:
+                m = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True, skip_validation=True)
+                break
+            except Exception as e:
+                if n == 3: raise
+                print("doğallık yeniden", repr(e), flush=True)
+                time.sleep(8 + 9 * n)
 
         def puan(f):
             y, sr = librosa.load(f, sr=16000, mono=True)
